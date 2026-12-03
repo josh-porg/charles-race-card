@@ -785,5 +785,241 @@
   "id": "marymoor",
   "page": "https://mar-c.org/a/r/szz/rc/public?p265_type=C&p265_id=27185",
   "label": "Marymoor RC Club field camera, Marymoor Park, about 1 km north of the lake, looking east"
+ },
+ "fog_filter": {
+  "spin_up_h": 6,
+  "sensors": {
+   "buoy_air": {
+    "with_reading": {
+     "mean": [
+      1.74063,
+      1.9529,
+      -4.11523
+     ],
+     "sd": [
+      3.8628,
+      1.76382,
+      1.70286
+     ],
+     "coef": [
+      0.06963,
+      -1.15761,
+      2.10402
+     ],
+     "intercept": -5.68557
+    },
+    "forecast_only": {
+     "mean": [
+      -4.11523
+     ],
+     "sd": [
+      1.70286
+     ],
+     "coef": [
+      2.2187
+     ],
+     "intercept": -5.16903
+    },
+    "n": 33465,
+    "events": 1372
+   },
+   "buoy_air_1h": {
+    "with_reading": {
+     "mean": [
+      1.7386,
+      1.95298,
+      -4.1159
+     ],
+     "sd": [
+      3.85907,
+      1.76364,
+      1.70272
+     ],
+     "coef": [
+      0.12579,
+      -1.06512,
+      2.07415
+     ],
+     "intercept": -5.60557
+    },
+    "forecast_only": {
+     "mean": [
+      -4.1159
+     ],
+     "sd": [
+      1.70272
+     ],
+     "coef": [
+      2.2168
+     ],
+     "intercept": -5.16779
+    },
+    "n": 33448,
+    "events": 1370
+   },
+   "airport": {
+    "with_reading": {
+     "mean": [
+      0.95005,
+      0.00621,
+      0.06965,
+      0.09836,
+      -4.10596
+     ],
+     "sd": [
+      0.16994,
+      0.07857,
+      0.25456,
+      0.2978,
+      1.70836
+     ],
+     "coef": [
+      -0.24623,
+      -0.06869,
+      0.19032,
+      -1.58582,
+      1.95846
+     ],
+     "intercept": -5.35555
+    },
+    "forecast_only": {
+     "mean": [
+      -4.10596
+     ],
+     "sd": [
+      1.70836
+     ],
+     "coef": [
+      2.22678
+     ],
+     "intercept": -5.15345
+    },
+    "n": 32361,
+    "events": 1347
+   },
+   "buoy_rh": {
+    "with_reading": {
+     "mean": [
+      -7.35453,
+      -4.11523
+     ],
+     "sd": [
+      3.10594,
+      1.70286
+     ],
+     "coef": [
+      15.91845,
+      0.23435
+     ],
+     "intercept": -38.13259
+    },
+    "forecast_only": {
+     "mean": [
+      -4.11523
+     ],
+     "sd": [
+      1.70286
+     ],
+     "coef": [
+      2.2187
+     ],
+     "intercept": -5.16903
+    },
+    "n": 33465,
+    "events": 1372
+   },
+   "buoy_rh_1h": {
+    "with_reading": {
+     "mean": [
+      -7.35441,
+      -4.1159
+     ],
+     "sd": [
+      3.10619,
+      1.70272
+     ],
+     "coef": [
+      3.01754,
+      0.913
+     ],
+     "intercept": -9.0203
+    },
+    "forecast_only": {
+     "mean": [
+      -4.1159
+     ],
+     "sd": [
+      1.70272
+     ],
+     "coef": [
+      2.2168
+     ],
+     "intercept": -5.16779
+    },
+    "n": 33448,
+    "events": 1370
+   }
+  },
+  "detector": {
+   "features": [
+    "rh_def",
+    "buoy_wind",
+    "dT_buoy"
+   ],
+   "mean": [
+    18.4728,
+    1.802,
+    3.5348
+   ],
+   "sd": [
+    9.0724,
+    1.7941,
+    3.1179
+   ],
+   "coef": [
+    -5.3444,
+    -0.56,
+    0.454
+   ],
+   "intercept": -9.232,
+   "saturation_rh": {
+    "2023": 98.35,
+    "2024": 98.0,
+    "2025": 97.675,
+    "2026": 97.975
+   }
+  },
+  "test": {
+   "issues": 8679,
+   "model_alone": {
+    "lead 1h": 0.0401,
+    "lead 2h": 0.0401,
+    "lead 3h": 0.0401,
+    "lead 6h": 0.0401,
+    "fog in next 3 h": 0.054
+   },
+   "live_without_buoy_humidity": {
+    "lead 1h": 0.0386,
+    "lead 2h": 0.0389,
+    "lead 3h": 0.0394,
+    "lead 6h": 0.0399,
+    "fog in next 3 h": 0.0526
+   },
+   "with_buoy_humidity_1h_old": {
+    "lead 1h": 0.0307,
+    "lead 2h": 0.0338,
+    "lead 3h": 0.036,
+    "lead 6h": 0.0391,
+    "fog in next 3 h": 0.0457
+   },
+   "persistence": {
+    "lead 1h": 0.0292,
+    "lead 2h": 0.0459,
+    "lead 3h": 0.0578,
+    "lead 6h": 0.0885,
+    "fog in next 3 h": 0.05
+   }
+  },
+  "label": "hidden Markov forward filter (research/lakes/fog_filter.py): the chain from 6 h before now, then each live reading's likelihood ratio given the forecast score; open water only (the north line starts from the river station, as good in the test)"
  }
 }

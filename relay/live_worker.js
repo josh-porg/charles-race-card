@@ -73,10 +73,58 @@ function parseKingCounty(txt){
     if (f.length < 10 || f[0] !== "Sammamish") continue;
     const tw = f[5] && f[6] ? kcTime(f[6]) : null;
     if (tw) Object.assign(res, {water_c: parseFloat(f[5]), water_t: tw});
-    const t = f[1] ? kcTime(f[1]) : null, d = COMPASS[f[4].replace("from", "").trim().toUpperCase()];
-    if (t && d != null && f[3]) res.obs.push([t, parseFloat(f[3]) / 0.44704, d, null]);
+    const t = f[1] ? kcTime(f[1]) : null, d = COMPASS[f[4].replace("from", "").trim().toUpperCase()], ta = parseFloat(f[2]);
+    if (t && d != null && f[3]) res.obs.push([t, parseFloat(f[3]) / 0.44704, d, null, null, isFinite(ta) ? ta * 1.8 + 32 : null, null]);
   }
   return res;
+}
+
+// The buoy's 15-minute weather (humidity, sunlight, wind, air temperature) from King County's download page, the
+// same page research/lakes/sammamish/fetch_buoy.py reads: an ASP.NET form, three requests (the page, choose "Met",
+// download this month). Kept ten minutes. Each reading: [time, mph, direction, null, humidity, temperature F, null, sunlight W/m2].
+const KC_DATA = "https://green2.kingcounty.gov/lake-buoy/Data.aspx", KC_P = "ctl00$kcMasterPagePlaceHolder$", KC_MET_KEEP_MS = 600e3;
+function kcHidden(page){
+  const out = {};
+  for (const m of page.matchAll(/<input type="hidden" name="(__[A-Z]+)" id="[^"]*" value="([^"]*)"/g))
+    out[m[1]] = m[2].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  return out;
+}
+function kcCookies(r, jar){
+  const sc = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : (r.headers.get("Set-Cookie") || "").split(/,(?=\s*[A-Za-z0-9_.-]+=)/);
+  for (const c of sc){ const kv = c.split(";")[0].trim(); const i = kv.indexOf("="); if (i > 0) jar[kv.slice(0, i)] = kv.slice(i + 1); }
+  return Object.entries(jar).map(([k, v]) => k + "=" + v).join("; ");
+}
+async function kcPost(fields, cookie){
+  return fetch(KC_DATA, {method: "POST", headers: Object.assign({"Content-Type": "application/x-www-form-urlencoded", "Cookie": cookie}, UA),
+                         body: new URLSearchParams(fields).toString(), signal: AbortSignal.timeout(15000)});
+}
+async function kcMet(buoy){
+  const jar = {};
+  let r = await fetch(KC_DATA, {headers: UA, signal: AbortSignal.timeout(15000)});
+  if (!r.ok) throw new Error("buoy page HTTP " + r.status);
+  let cookie = kcCookies(r, jar), f = kcHidden(await r.text());
+  Object.assign(f, {"__EVENTTARGET": KC_P + "c_TypeDropDownList", "__EVENTARGUMENT": "", [KC_P + "c_TypeDropDownList"]: "Met", [KC_P + "c_BuoyDropDownList"]: buoy});
+  r = await kcPost(f, cookie);
+  if (!r.ok) throw new Error("buoy form HTTP " + r.status);
+  cookie = kcCookies(r, jar); f = kcHidden(await r.text());
+  const pt = new Date(Date.now() - 8 * 3600e3), from = new Date(Date.now() - 20 * 3600e3);      // Pacific standard time, near enough
+  const y = pt.getUTCFullYear(), m1 = from.getUTCFullYear() === y ? from.getUTCMonth() + 1 : 1;
+  Object.assign(f, {"__EVENTTARGET": "", "__EVENTARGUMENT": "", [KC_P + "c_TypeDropDownList"]: "Met", [KC_P + "c_BuoyDropDownList"]: buoy, [KC_P + "c_YearDropDownList"]: String(y),
+                    [KC_P + "c_MonthStartDropDownList"]: String(m1), [KC_P + "c_EndMonthDropDownList"]: String(pt.getUTCMonth() + 1), [KC_P + "c_DownloadButton"]: "Download"});
+  r = await kcPost(f, cookie);
+  if (!r.ok) throw new Error("buoy download HTTP " + r.status);
+  const txt = await r.text();
+  if (/<html/i.test(txt.slice(0, 500))) throw new Error("buoy download returned a page");
+  const lines = txt.split(/\r?\n/), head = lines[0].split("\t").map(h => h.split(" (")[0].trim());
+  const col = n => head.indexOf(n), iRH = col("Relative Humidity"), iS = col("Solar Radiation"), iW = col("Wind Speed"), iD = col("Wind Direction"), iT = col("Air Temperature");
+  const cut = Date.now() - WINDOW_MS, out = [];
+  for (const line of lines.slice(1)){
+    const c = line.split("\t"); const t = kcTime((c[0] || "").trim()); if (!t || Date.parse(t) < cut) continue;
+    const num = i => { const v = i >= 0 ? parseFloat(c[i]) : NaN; return isFinite(v) ? v : null; };
+    const w = num(iW), ta = num(iT);
+    out.push([t, w == null ? null : w / 0.44704, num(iD), null, num(iRH), ta == null ? null : ta * 1.8 + 32, null, num(iS)]);
+  }
+  return out;
 }
 
 function merge(a, b){                                    // union of [time, mph, dir, gust, humidity, temp F, rain 1 h] by time, oldest first, last 6 h
@@ -99,7 +147,9 @@ async function lakeLive(lake){
     try {
       if (meta.source === "kingcounty"){
         const k = parseKingCounty(await text("https://green2.kingcounty.gov/lake-buoy/GenerateMapData.aspx"));
-        const s = Object.assign({}, meta, {obs: merge(old.obs, k.obs)});
+        let met = [];
+        try { met = await cached("kcmet:" + (meta.buoy || "Sammamish"), KC_MET_KEEP_MS, () => kcMet(meta.buoy || "Sammamish")); } catch (e) {}
+        const s = Object.assign({}, meta, {obs: merge(merge(old.obs, k.obs), met)});      // the 15-minute readings (with humidity) win
         if (k.water_c != null) Object.assign(s, {water_c: k.water_c, water_t: k.water_t});
         else if (old.water_c != null) Object.assign(s, {water_c: old.water_c, water_t: old.water_t});
         live.stations[call] = s;

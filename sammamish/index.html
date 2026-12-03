@@ -327,6 +327,8 @@ async function loadFog(){
     if (o && o[4] != null && Date.now() - Date.parse(o[0]) < 40 * 60000)
       NORTHNOW = {rh: o[4], tf: o[5], mph: o[1], t: Date.parse(o[0]), rain: o[6] != null && o[6] > 0, sat: o[4] >= 98 && o[1] <= 2};
   } catch (e) {}
+  BUOYNOW = null;
+  if (CFG.fog_filter && L) try { BUOYNOW = buoyReadings((await stationFeed()).d.stations[L.water_station]); } catch (e) {}
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
   const lat = m.point[0], lon = m.point[1], el_ = t => sunElev(t, lat, lon);
   const memo = {};
@@ -410,7 +412,7 @@ function practice(C, seq, w0, w1, start, n, seed){
   for (let k = 0; k < n; k++){
     let f = null, lastFog = null;
     for (const q of H){
-      f = f === null ? (q.ms === R0.known ? R0.fog : (R() < sig(q.z) ? 1 : 0)) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);
+      f = f === null ? (R() < (q.ms === R0.known ? R0.fog : sig(q.z)) ? 1 : 0) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);   // start.fog: 0, 1 or a chance
       if (f && inW(q)) lastFog = q.ms;
     }
     if (lastFog != null){ any++; if (lastFog === lastMs) end++; else clear.push(lastFog + HOUR_MS); }
@@ -431,7 +433,7 @@ function timeline(C, seq, start, n, seed){
     let f = null, prevMs = null;
     for (const q of H){
       if (prevMs != null && q.ms - prevMs !== HOUR_MS) f = null;
-      f = f === null ? (q.ms === H[0].ms && nowI >= 0 && start.fog != null ? start.fog : (R() < sig(q.z) ? 1 : 0)) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);
+      f = f === null ? (R() < (q.ms === H[0].ms && nowI >= 0 && start.fog != null ? start.fog : sig(q.z)) ? 1 : 0) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);
       P[q.ms] += f; prevMs = q.ms;
     }
   }
@@ -449,6 +451,59 @@ function dayName(ms){
 }
 function fogWord(p){ return p >= 0.7 ? "very likely" : p >= 0.4 ? "likely" : p >= 0.15 ? "possible" : "unlikely"; }
 function fogColour(p){ return p >= 0.7 ? css("--off") : p >= 0.4 ? css("--rough") : p >= 0.15 ? css("--ok") : css("--calm"); }
+// ---- the open water now: a hidden Markov forward filter (lake.json fog_filter; research/lakes/fog_filter.py). The chain
+// from 6 hours ago to now on the forecast alone, then each live reading's likelihood ratio given the forecast score:
+// the buoy's air temperature and wind, Renton's report, and the buoy's fog detector from its humidity (the buoy's
+// stamps are PDT all year, so in winter its latest reading is about an hour old; the "_1h" fits are for that).
+let BUOYNOW = null, OPENNOW = null;
+const clampP = p => Math.min(Math.max(p, 1e-4), 1 - 1e-4);
+function linP(M, x){ let z = M.intercept; x.forEach((v, k) => { z += M.coef[k] * (v - M.mean[k]) / M.sd[k]; }); return sig(z); }
+function buoyReadings(s){
+  // the buoy's last hour of readings: air temperature and wind (map feed and download page), humidity (download page)
+  if (!s || !s.obs || !s.obs.length) return null;
+  const now = Date.now(), recent = s.obs.filter(o => now - Date.parse(o[0]) < 150 * 60000 && o[1] != null && o[5] != null);
+  const lastHour = a => { if (!a.length) return null; const t1 = Date.parse(a[a.length - 1][0]); return a.filter(o => t1 - Date.parse(o[0]) < HOUR_MS); };
+  const mean = (a, k) => a.reduce((x, o) => x + o[k], 0) / a.length;
+  const A = lastHour(recent), H = lastHour(recent.filter(o => o[4] != null));
+  if (!A) return null;
+  return {t: Date.parse(A[A.length - 1][0]), tair: (mean(A, 5) - 32) / 1.8, wind: mean(A, 1) * 0.44704,
+          rh: H ? mean(H, 4) : null, tRH: H ? Date.parse(H[H.length - 1][0]) : null, tairRH: H ? (mean(H, 5) - 32) / 1.8 : null, windRH: H ? mean(H, 1) * 0.44704 : null};
+}
+function airportFeatures(ap){
+  // as lake_fog_data.airports reads the METAR history: visibility (miles), fog (under 0.62 mi or FG), ceiling at or under 1500 ft, rain or snow
+  if (!ap || ap.vis == null) return null;
+  // weather codes from the observation's present-weather list (its raw METAR is often empty), else from the METAR
+  let wx = (ap.wx || []).map(w => w.rawString || "").filter(Boolean);
+  if (!wx.length) wx = (ap.metar || "").split(" RMK")[0].split(" ").filter(t => /^[-+]?(VC)?(MI|PR|BC|DR|BL|SH|TS|FZ)?(DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)+$/.test(t));
+  const mi = ap.vis / 1609.34, fog = mi < 0.62 || wx.some(t => t.includes("FG")), rain = wx.some(t => t.includes("RA") || t.includes("SN"));
+  const ceil = (ap.clouds || []).filter(c => ["BKN", "OVC", "VV"].includes(c.amount) && c.base && c.base.value != null).reduce((m, c) => Math.min(m, c.base.value * 3.2808), Infinity);
+  return {x: [Math.log10(Math.min(Math.max(mi, 0.06), 10)), fog ? 1 : 0, ceil <= 1500 ? 1 : 0, rain ? 1 : 0], fog, rain};
+}
+function openNow(ap){
+  const F = CFG.fog_filter, C = CFG.fog_chain;
+  if (!F || !C || !FOG || !FOG.length || !FOGINFO || FOGINFO.c == null) return null;
+  const now = Date.now(), i0 = FOG.findIndex(q => q.ms <= now && now < q.ms + HOUR_MS);
+  if (i0 < F.spin_up_h) return null;
+  let pf = sig(FOG[i0 - F.spin_up_h].z);
+  for (let i = i0 - F.spin_up_h + 1; i <= i0; i++){ const q = FOG[i]; pf = pf * chainP(C, q.z, q.hs, 1) + (1 - pf) * chainP(C, q.z, q.hs, 0); }
+  const prior = pf, z = FOG[i0].z, used = [], Tw = FOGINFO.c;
+  const lr = (S, x) => { const p1 = clampP(linP(S.with_reading, x.concat([z]))), p0 = clampP(linP(S.forecast_only, [z])); return (p1 / (1 - p1)) / (p0 / (1 - p0)); };
+  let o = pf / (1 - pf), det = null, rainSet = false;
+  const af = airportFeatures(ap);
+  if (af){ o *= lr(F.sensors.airport, af.x); used.push(CFG.airport.name); }
+  const B = BUOYNOW;
+  if (B && now - B.t < 150 * 60000){
+    o *= lr(F.sensors[now - B.t >= 30 * 60000 ? "buoy_air_1h" : "buoy_air"], [Tw - B.tair, Math.min(B.wind, 15)]); used.push("the buoy's air and wind");
+    if (B.rh != null && now - B.tRH < 150 * 60000){
+      const A = F.detector, sats = A.saturation_rh, yr = String(new Date().getFullYear()), sat = sats[yr] != null ? sats[yr] : sats[Object.keys(sats).sort().pop()];
+      det = linP(A, [Math.max(sat - B.rh, 0), B.windRH, Tw - B.tairRH]);
+      if (af && af.rain && !af.fog){ det = 0; rainSet = true; }   // rain saturates the buoy's air too (as in the fit)
+      o *= lr(F.sensors[now - B.tRH >= 30 * 60000 ? "buoy_rh_1h" : "buoy_rh"], [Math.log(Math.max(det, 1e-4) / Math.max(1 - det, 1e-4))]); used.push("the buoy's humidity");
+    }
+  }
+  if (!used.length) return null;
+  return {p: o / (1 + o), prior, det, used, B, rainSet};
+}
 // the rows: the north end (Sammamish: the lake model recalibrated to the river station) and the open water, or one row
 function fogRows(){
   const NF = CFG.north_fog;
@@ -458,7 +513,7 @@ function fogRows(){
     {key: "north", where: "North end, by the river (where crews launch)", short: "North end", what: "Mist or fog", seed: 1000,
      seq: FOG.map(q => Object.assign({}, q, {z: NF.a + NF.b * q.z, zm: q.zm.map(z => NF.a + NF.b * z)})),
      start: {ms: now, fog: NORTHNOW && !raining ? (NORTHNOW.sat ? 1 : 0) : null}},
-    {key: "open", where: "Open water, south half (King County's buoy)", short: "Open water", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: null}}];
+    {key: "open", where: "Open water, south half (King County's buoy)", short: "Open water", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: OPENNOW ? OPENNOW.p : null}}];
   return [{key: "lake", where: "On the lake", short: "Lake", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: null}}];
 }
 function fogRow(card, R, w0, w1){
@@ -562,6 +617,7 @@ function renderPractice(){
 function savePractice(){ try { localStorage.setItem("fogpractice" + location.pathname, JSON.stringify({min: PRACTICE.min, dur: PRACTICE.dur})); } catch (e) {} }
 function renderFog(airportNow){
   FOGAIR = airportNow || null;
+  OPENNOW = openNow(FOGAIR);
   const box = document.getElementById("fog"); box.textContent = "";
   box.appendChild(el("h2", null, "Fog"));
   const bar = el("div", "fogbar");
@@ -583,6 +639,19 @@ function renderFog(airportNow){
     const a = el("a", null, "Marymoor RC field camera"); a.href = camLink || "https://mar-c.org/a/r/szz/rc/public?p265_type=C&p265_id=27185"; a.target = "_blank"; a.rel = "noopener";
     live.appendChild(document.createTextNode("Look for yourself: the ")); live.appendChild(a); live.appendChild(document.createTextNode(" (a field 1 km north of the lake, looking east over the park). "));
     box.appendChild(live);
+    if (OPENNOW){
+      const on = el("p", "note"), B = OPENNOW.B, F = CFG.fog_filter.test;
+      on.appendChild(el("b", null, "Open water now: "));
+      let t = "";
+      if (B && B.rh != null) t += "buoy humidity " + Math.round(B.rh) + "% at " + clock(B.tRH) + " (air " + B.tairRH.toFixed(1) + " °C over water at " + FOGINFO.c.toFixed(1) + " °C, wind " + B.windRH.toFixed(1) + " m/s): "
+        + (OPENNOW.rainSet ? "it is raining at " + CFG.airport.name + ", and rain saturates the buoy's air too, so the buoy's fog detector is set to 0 (as in its fit). " : "the buoy's fog detector says " + Math.round(100 * OPENNOW.det) + "%. ");
+      else if (B) t += "buoy air " + B.tair.toFixed(1) + " °C over water at " + FOGINFO.c.toFixed(1) + " °C, wind " + B.wind.toFixed(1) + " m/s at " + clock(B.t) + " (its humidity is not in the feed just now). ";
+      t += "Putting together " + OPENNOW.used.join(", ") + " with the forecast, the chance of fog on the open water now is " + Math.round(100 * OPENNOW.p) + "% (the forecast alone: " + Math.round(100 * OPENNOW.prior) + "%); the open-water chances start from that. "
+        + "Tested on 2025-26, starting this way with the buoy's humidity an hour old scored " + Math.round(100 * (1 - F.with_buoy_humidity_1h_old["fog in next 3 h"] / F.model_alone["fog in next 3 h"])) + "% better than the forecast alone for fog in the next 3 hours"
+        + " (without the humidity, " + Math.round(100 * (1 - F.live_without_buoy_humidity["fog in next 3 h"] / F.model_alone["fog in next 3 h"])) + "%).";
+      on.appendChild(document.createTextNode(t));
+      box.appendChild(on);
+    }
     const camBox = el("div", "camnow"); box.appendChild(camBox);
     if (CAMNOW){
       // the picture as the page read and measured it (848 x 480, the time-lapse's size); tap for full size
@@ -666,7 +735,7 @@ async function loadAlerts(){
 async function loadAirport(){
   try { const o = (await getJSON("https://api.weather.gov/stations/" + CFG.airport.id + "/observations/latest", {headers: {Accept: "application/geo+json"}})).properties;
     return o.windSpeed.value == null ? null : {speed: o.windSpeed.value / 3.6, dir: o.windDirection.value, gust: o.windGust.value == null ? null : o.windGust.value / 3.6, at: o.timestamp,
-            vis: o.visibility ? o.visibility.value : null, text: o.textDescription || ""};
+            vis: o.visibility ? o.visibility.value : null, text: o.textDescription || "", metar: o.rawMessage || "", clouds: o.cloudLayers || [], wx: o.presentWeather || []};
   } catch (e) { return null; }
 }
 let RELAY = null, FEED = null;
