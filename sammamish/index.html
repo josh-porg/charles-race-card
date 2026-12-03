@@ -85,6 +85,8 @@ td.n{text-align:right;font-family:var(--mono)}
 .fogtl-col.win .fogtl-hr{color:var(--ink);font-weight:700}
 .fogtl-col:focus-visible{outline:2px solid var(--accent);border-radius:4px}
 #fogpractice{display:flex;flex-direction:column;gap:8px}
+.campic{width:100%;max-width:640px;border-radius:8px;display:block;cursor:zoom-in}
+.camnow{display:flex;flex-direction:column;gap:6px}
 .windbadge{position:absolute;right:12px;top:12px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center}
 .windbadge svg{width:38px;height:38px;color:var(--accent)}
 .windbadge b{font:600 22px/1 var(--display);display:block}
@@ -259,6 +261,52 @@ function hourInputs(h, i, d){
   return {Ta, Td, wind, vis, low, cloud, rh};
 }
 let NORTHNOW = null;
+// ---- the field camera now (lake.json camera; the Worker's ?cam= hands the latest still to the page with leave to read
+// its pixels). The same measures as relay/marymoor_cam.py on the daily time-lapse, on the picture shrunk to 848 x 480.
+let CAMNOW = null;
+const CAMBANDS = {sky_l: [90, 140, 0, 200], sky_r: [90, 140, 640, 848], horizon: [150, 185, 0, 848], tree: [178, 200, 0, 848], far: [205, 260, 150, 750], near: [300, 400, 100, 500]};
+function camURL(){ if (!CFG.camera || !CFG.live) return null; const u = new URL(CFG.live); u.search = "?cam=" + encodeURIComponent(CFG.camera.id); return u.toString(); }
+function camMeasure(img){                  // img: ImageData 848 x 480
+  const W = img.width, H = img.height, d = img.data, g = new Float32Array(W * H);
+  let satSum = 0;
+  for (let i = 0, p = 0; i < W * H; i++, p += 4){
+    const r = d[p], gg = d[p + 1], b = d[p + 2];
+    g[i] = (r * 4899 + gg * 9617 + b * 1868 + 8192) >> 14;                           // OpenCV's BGR2GRAY, fixed point
+    const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b); satSum += mx ? Math.round(255 * (mx - mn) / mx) : 0;
+  }
+  const rf = (k, n) => k < 0 ? -k : k >= n ? 2 * n - 2 - k : k;                       // BORDER_REFLECT_101
+  const lap = (y, x) => 2 * (g[rf(y - 1, H) * W + rf(x - 1, W)] + g[rf(y - 1, H) * W + rf(x + 1, W)] + g[rf(y + 1, H) * W + rf(x - 1, W)] + g[rf(y + 1, H) * W + rf(x + 1, W)]) - 8 * g[y * W + x];
+  const vals = (k, f) => { const [y0, y1, x0, x1] = CAMBANDS[k], out = []; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) out.push(f(y, x)); return out; };
+  const median = a => { const s = a.slice().sort((p, q) => p - q), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  const variance = a => { let m = 0; a.forEach(v => m += v); m /= a.length; let v2 = 0; a.forEach(v => v2 += (v - m) * (v - m)); return v2 / a.length; };
+  const px = (y, x) => g[y * W + x];
+  const sky = median(vals("sky_l", px).concat(vals("sky_r", px))), tree = median(vals("tree", px));
+  const sh = {}; ["horizon", "far", "near"].forEach(k => sh[k] = variance(vals(k, lap)));
+  let lum = 0; g.forEach(v => lum += v);
+  return {lum: lum / g.length, sat: satSum / (W * H), sky, tree, c_tree: (sky - tree) / Math.max(sky, 1), sharp_horizon: sh.horizon, sharp_far: sh.far, sharp_near: sh.near,
+          ratio_horizon_near: sh.horizon / Math.max(sh.near, 1e-3), ratio_far_near: sh.far / Math.max(sh.near, 1e-3)};
+}
+async function readCamera(pt){
+  // daylight only: at night the camera is on grey infrared and the measures mean something else (false: dark now)
+  if (!camURL()) return null;
+  if (sunElev(Date.now(), pt[0], pt[1]) < -3) return false;
+  const r = await fetch(camURL(), {signal: AbortSignal.timeout(20000)});
+  if (!r.ok) throw new Error("camera " + r.status);
+  const blob = await r.blob(), time = Date.parse(r.headers.get("X-Picture-Time") || "") || Date.now();
+  const bmp = await createImageBitmap(blob);
+  const canvas = document.createElement("canvas"); canvas.width = 848; canvas.height = 480;
+  const cx = canvas.getContext("2d", {willReadFrequently: true}); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+  cx.drawImage(bmp, 0, 0, 848, 480);
+  const m = camMeasure(cx.getImageData(0, 0, 848, 480));
+  if (m.sat < 5) return false;                                                         // still on infrared
+  return {time, m, canvas, url: URL.createObjectURL(blob)};
+}
+// Interim reading, from one foggy morning (2 December 2026): only a washed-out treeline in colour daylight is called.
+function camVerdict(m){
+  if (m.c_tree < 0.2) return "the treeline is washed out against the sky: fog or thick mist at the field, or low sun in the lens (look at the picture).";
+  if (m.c_tree < 0.4) return "the treeline is hazy.";
+  return "the treeline stands out clearly.";
+}
 const HOUR_MS = 3600000;
 function dayShift(day, k){ const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
 async function loadFog(){
@@ -267,6 +315,7 @@ async function loadFog(){
   const q = "https://api.open-meteo.com/v1/forecast?latitude=" + m.point[0] + "&longitude=" + m.point[1]
     + "&hourly=visibility,temperature_2m,dew_point_2m,relative_humidity_2m,cloud_cover_low,cloud_cover,wind_speed_10m,weather_code,temperature_925hPa,temperature_850hPa"
     + "&models=gfs_seamless&timezone=America%2FLos_Angeles&past_days=1&forecast_days=3";
+  const camP = readCamera(m.point).catch(() => null);
   const [resp, ENS] = await Promise.all([getJSON(q), loadEnsemble(m.point).catch(() => null)]);
   const h = resp.hourly, off = resp.utc_offset_seconds * 1000;
   const W = every ? await lakeWater(L) : null;
@@ -330,6 +379,8 @@ async function loadFog(){
     out.push({t, ms, day, hour: hr, hs, z, zm, p: 1 / (1 + Math.exp(-z)), vis: h.visibility[i], ta: h.temperature_2m[i], inv: T925 != null ? T925 - h.temperature_2m[i] : null});
   });
   FOGINFO = W;
+  if (CAMNOW && CAMNOW.url) URL.revokeObjectURL(CAMNOW.url);
+  CAMNOW = await camP;
   return out;
 }
 // ---- fog comes in spells (lake.json fog_chain: the chance of fog this hour given last hour, the model's score and the
@@ -528,19 +579,37 @@ function renderFog(airportNow){
       live.appendChild(document.createTextNode("humidity " + Math.round(NORTHNOW.rh) + "%" + (NORTHNOW.tf != null ? ", " + ((NORTHNOW.tf - 32) / 1.8).toFixed(1) + " °C" : "") + ", wind " + Math.round(NORTHNOW.mph) + " mph by the river in Redmond (" + ago + " min ago): "
         + (NORTHNOW.sat && raining ? "saturated, but it is raining, so that says nothing about fog. " : NORTHNOW.sat ? "saturated air, so mist or fog is there or forming. The north-end chances start from that. " : "not saturated. ")));
     }
-    const a = el("a", null, "Marymoor RC field camera"); a.href = "https://mar-c.org/a/r/szz/rc/public?p265_type=C&p265_id=27185"; a.target = "_blank"; a.rel = "noopener";
-    live.appendChild(document.createTextNode("Look for yourself: the ")); live.appendChild(a); live.appendChild(document.createTextNode(" (a field 1 km north of the lake, looking east; the time is printed on the picture). "));
-    const show = el("button", "seg", "Show the latest picture"); show.type = "button"; show.style.cssText = "padding:4px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px;cursor:pointer";
-    live.appendChild(show);
+    const camLink = CFG.camera && CFG.camera.page;
+    const a = el("a", null, "Marymoor RC field camera"); a.href = camLink || "https://mar-c.org/a/r/szz/rc/public?p265_type=C&p265_id=27185"; a.target = "_blank"; a.rel = "noopener";
+    live.appendChild(document.createTextNode("Look for yourself: the ")); live.appendChild(a); live.appendChild(document.createTextNode(" (a field 1 km north of the lake, looking east over the park). "));
     box.appendChild(live);
-    const camBox = el("div"); box.appendChild(camBox);
-    show.addEventListener("click", () => {
-      if (camBox.firstChild){ camBox.textContent = ""; show.textContent = "Show the latest picture"; return; }
-      const img = el("img"); img.alt = "Marymoor RC field camera, latest picture (its time is printed on it)"; img.referrerPolicy = "no-referrer";
-      img.style.cssText = "width:100%;max-width:848px;border-radius:8px;display:block"; img.src = "https://mar-c.org/clubs/mar-c_org/field.jpeg?" + Date.now();
-      img.onerror = () => { camBox.textContent = ""; camBox.appendChild(el("p", "note", "The camera's picture did not load; try the link above.")); };
-      camBox.appendChild(img); show.textContent = "Hide the picture";
-    });
+    const camBox = el("div", "camnow"); box.appendChild(camBox);
+    if (CAMNOW){
+      // the picture as the page read and measured it (848 x 480, the time-lapse's size); tap for full size
+      const c = CAMNOW.canvas; c.className = "campic"; c.title = "Tap for the full-size picture"; c.setAttribute("role", "img");
+      c.setAttribute("aria-label", "Marymoor RC field camera at " + clock(CAMNOW.time));
+      c.addEventListener("click", () => window.open(CAMNOW.url, "_blank", "noopener"));
+      camBox.appendChild(c);
+      const m = CAMNOW.m, mins = Math.round((Date.now() - CAMNOW.time) / 60000);
+      const cap = el("p", "note");
+      cap.appendChild(el("b", null, "Camera at " + clock(CAMNOW.time) + " (" + mins + " min ago): "));
+      // contrast only: medians of sky and treeline survive the browser's shrinking and the time-lapse's video coding; sharpness does not
+      cap.appendChild(document.createTextNode(camVerdict(m) + " Measured on the picture: treeline contrast against the sky " + m.c_tree.toFixed(2)
+        + " (0 = treeline lost in the sky, about 0.6–0.8 on a clear morning; 2 December in the fog bank at 8:10–8:20: 0.07–0.11). "
+        + "These measures are recorded every 10 minutes from the camera's daily time-lapse and will be calibrated against fog after a few weeks; until then trust your eyes on the picture."));
+      camBox.appendChild(cap);
+    } else {
+      const show = el("button", "seg", "Show the latest picture"); show.type = "button"; show.style.cssText = "padding:4px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px;cursor:pointer";
+      live.appendChild(show);
+      show.addEventListener("click", () => {
+        if (camBox.firstChild){ camBox.textContent = ""; show.textContent = "Show the latest picture"; return; }
+        const img = el("img", "campic"); img.alt = "Marymoor RC field camera, latest picture (its time is printed on it)"; img.referrerPolicy = "no-referrer";
+        img.src = "https://mar-c.org/clubs/mar-c_org/field.jpeg?" + Date.now();       // shown, not measured: no need for the Worker
+        img.onerror = () => { camBox.textContent = ""; camBox.appendChild(el("p", "note", "The camera's picture did not load; try the link above.")); };
+        camBox.appendChild(img); show.textContent = "Hide the picture";
+      });
+      if (CAMNOW === false) live.appendChild(el("span", "muted", " (Dark now: the camera is on infrared, so the page does not measure it.)"));
+    }
   }
   if (!FOG || !FOG.length){ box.appendChild(el("p", "note", "The fog outlook is not available just now.")); return; }
   renderTimeline(box);
