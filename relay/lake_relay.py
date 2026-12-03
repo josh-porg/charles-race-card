@@ -16,6 +16,8 @@ from datetime import datetime, timedelta, timezone
 LAKES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lakes.json")))
 UA = {"User-Agent": "Lake rowing conditions relay (github.com/josh-porg/charles-race-card); a few stations every 15 min"}
 FIELDS = ["t", "temp_f", "dir", "mph", "gust_mph"]
+# humidity (findu's ninth column) goes to its own file, history/<call>_rh.csv, so the older files keep their columns:
+# the north end's humidity labels saturated air for the lake fog model (research/lakes/fog_window.py)
 WATER = {}                                           # the buoy's latest water temperature, per lake buoy
 
 
@@ -54,7 +56,7 @@ def readings(call, hours=4):
     for line in re.sub(r"<[^>]+>", " ", html).splitlines():
         f = line.split()
         if len(f) >= 5 and re.fullmatch(r"\d{14}", f[0]):
-            out.append(dict(zip(FIELDS, f[:5])))
+            out.append(dict(zip(FIELDS, f[:5]), rh=f[8] if len(f) > 8 else "", rain=f[5] if len(f) > 5 else ""))
     return sorted(out, key=lambda r: r["t"])
 
 
@@ -76,7 +78,10 @@ def relay_lake(outdir, stations):
         for r in rows:
             try:
                 t = datetime.strptime(r["t"], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).isoformat()
-                obs.append([t, float(r["mph"]), float(r["dir"]), float(r["gust_mph"]) if r["gust_mph"] else None])
+                o = [t, float(r["mph"]), float(r["dir"]), float(r["gust_mph"]) if r["gust_mph"] else None]
+                if r.get("rh"):
+                    o += [float(r["rh"]), float(r["temp_f"]) if r.get("temp_f") else None, float(r["rain"]) if r.get("rain") else None]
+                obs.append(o)
             except ValueError:
                 pass
         obs = [o for o in obs if datetime.fromisoformat(o[0]) > datetime.now(timezone.utc) - timedelta(hours=6)]
@@ -95,10 +100,18 @@ def relay_lake(outdir, stations):
         if new:
             exists = os.path.exists(path)
             with open(path, "a", newline="") as fh:
-                w = csv.DictWriter(fh, fieldnames=FIELDS)
+                w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
                 if not exists:
                     w.writeheader()
                 w.writerows(new)
+            hum = [r for r in new if r.get("rh")]
+            if hum:
+                hp = os.path.join(outdir, "history", call + "_rh.csv")
+                hexists = os.path.exists(hp)
+                with open(hp, "a", newline="") as fh:
+                    if not hexists:
+                        fh.write("t,rh,rain_1h_in\n")
+                    fh.writelines("%s,%s,%s\n" % (r["t"], r["rh"], r.get("rain", "")) for r in hum)
         time.sleep(3)
     json.dump(live, open(os.path.join(outdir, "live.json"), "w"), separators=(",", ":"))
     return {c: (len(s["obs"]), s["obs"][-1][0] if s["obs"] else None) for c, s in live["stations"].items()}

@@ -34,7 +34,8 @@ async function text(url, timeoutMs){
   return r.text();
 }
 
-// findu's weather table: time (UTC, yyyymmddhhmmss), temperature (F), direction, speed (mph), gust (mph), ...
+// findu's weather table: time (UTC, yyyymmddhhmmss), temperature (F), direction, speed (mph), gust (mph), rain 1 h,
+// rain 24 h, rain since midnight, humidity (%), pressure. Each reading: [time, mph, direction, gust, humidity, temperature F, rain in the last hour (in)].
 function parseFindu(html){
   const out = [];
   for (const line of html.replace(/<[^>]+>/g, " ").split("\n")){
@@ -42,7 +43,8 @@ function parseFindu(html){
     if (f.length < 5 || !/^\d{14}$/.test(f[0])) continue;
     const t = Date.UTC(+f[0].slice(0, 4), +f[0].slice(4, 6) - 1, +f[0].slice(6, 8), +f[0].slice(8, 10), +f[0].slice(10, 12), +f[0].slice(12, 14));
     const mph = parseFloat(f[3]), dir = parseFloat(f[2]), gust = parseFloat(f[4]);
-    if (isFinite(mph) && isFinite(dir)) out.push([new Date(t).toISOString(), mph, dir, isFinite(gust) ? gust : null]);
+    const rh = f.length > 8 ? parseFloat(f[8]) : NaN, tf = parseFloat(f[1]), rain = f.length > 5 ? parseFloat(f[5]) : NaN;
+    if (isFinite(mph) && isFinite(dir)) out.push([new Date(t).toISOString(), mph, dir, isFinite(gust) ? gust : null, isFinite(rh) ? rh : null, isFinite(tf) ? tf : null, isFinite(rain) ? rain : null]);
   }
   return out;
 }
@@ -69,7 +71,7 @@ function parseKingCounty(txt){
   return res;
 }
 
-function merge(a, b){                                    // union of [time, mph, dir, gust] by time, oldest first, last 6 h
+function merge(a, b){                                    // union of [time, mph, dir, gust, humidity, temp F, rain 1 h] by time, oldest first, last 6 h
   const by = new Map();
   for (const o of [...(a || []), ...(b || [])]) by.set(Date.parse(o[0]), o);
   const cut = Date.now() - WINDOW_MS;

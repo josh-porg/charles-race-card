@@ -1,7 +1,7 @@
 {
  "key": "sammamish",
  "name": "Lake Sammamish",
- "place": "Redmond \u00b7 Bellevue \u00b7 Issaquah",
+ "place": "Redmond · Bellevue · Issaquah",
  "origin": [
   47.605,
   -122.09
@@ -188,51 +188,110 @@
    "inv850"
   ],
   "mean": [
-   5.13803,
-   0.0215,
-   3.78377,
-   1.44705,
-   0.50677,
-   0.61361,
-   4.21315,
-   5.55948,
-   -7.16991,
-   0.33543,
-   0.01109,
-   -1.63296,
-   -5.00134
+   4.66497,
+   0.02099,
+   3.88141,
+   1.50232,
+   0.52577,
+   0.63358,
+   4.2143,
+   5.09867,
+   -7.08261,
+   0.3136,
+   0.01083,
+   -1.9921,
+   -5.53119
   ],
   "sd": [
-   3.65588,
-   0.0772,
-   2.00466,
-   1.00095,
-   0.46484,
-   0.44062,
-   0.34147,
-   2.91107,
-   1.93168,
-   2.38257,
-   0.04106,
-   3.60726,
-   4.47877
+   3.86404,
+   0.07716,
+   2.15386,
+   1.04914,
+   0.46081,
+   0.43352,
+   0.34988,
+   2.6986,
+   1.92097,
+   2.38364,
+   0.04109,
+   3.53369,
+   4.56215
   ],
   "coef": [
-   -0.15052,
-   0.16053,
-   -0.3588,
-   -0.17845,
-   0.09114,
-   -0.12857,
-   0.02967,
-   -0.68689,
-   0.74092,
-   -0.19765,
-   0.04889,
-   0.59834,
-   0.24676
+   -0.13838,
+   0.13278,
+   -0.3094,
+   -0.17363,
+   0.09842,
+   -0.09837,
+   0.06725,
+   -0.69169,
+   0.80809,
+   -0.07021,
+   0.08338,
+   0.54816,
+   0.27908
   ],
-  "intercept": -3.48878,
+  "intercept": -3.38232,
+  "test": {
+   "stage_A": {
+    "C": 3.0,
+    "auc_test": 0.984,
+    "features": [
+     "rh_def",
+     "buoy_wind",
+     "dT_buoy"
+    ],
+    "mean": [
+     18.7298,
+     1.802,
+     3.541
+    ],
+    "sd": [
+     9.0867,
+     1.7939,
+     3.108
+    ],
+    "coef": [
+     -5.321,
+     -0.5609,
+     0.4529
+    ],
+    "intercept": -9.2002,
+    "saturation_rh": {
+     "2023": 98.623375,
+     "2024": 98.347,
+     "2025": 97.9,
+     "2026": 98.125
+    }
+   },
+   "stage_B": {
+    "C": 0.03,
+    "brier": {
+     "lake_model": 0.02054,
+     "airport_model": 0.04098,
+     "climatology": 0.04265
+    },
+    "skill_vs_climatology": 0.519,
+    "skill_vs_airport_model": 0.499,
+    "fog_hours_test": 478.0,
+    "daylight_label": {
+     "n": 1885,
+     "fog": 60,
+     "auc_lake": 0.956,
+     "auc_airport": 0.931,
+     "brier_lake": 0.01956,
+     "brier_airport": 0.02484
+    }
+   },
+   "foggy_practice_mornings_per_year": {
+    "2023": 60,
+    "2024": 40,
+    "2025": 41,
+    "2026": 41
+   }
+  },
+  "label": "fog on the water at the buoy: a detector from the buoy's humidity (against its saturation reading), wind and water-air temperature, calibrated in daylight on sun dimmed to <= 55% of clear sky with no airport ceiling below 5000 ft (or airport fog), applied to every practice hour",
   "water_station": "KCSAMM",
   "water_weekly_clim": [
    8.5,
@@ -287,21 +346,258 @@
    9.5,
    9.1,
    8.9
+  ]
+ },
+ "fog_chain": {
+  "features": [
+   "z",
+   "prev",
+   "prev_x_sun",
+   "clear_x_sun"
   ],
-  "test": {
-   "years": "2025-2026",
-   "skill_vs_airport_model": 0.485,
-   "skill_vs_climatology": 0.502,
-   "daylight_auc": 0.956,
-   "daylight_auc_airport": 0.932,
-   "buoy_detector_auc": 0.983,
-   "foggy_mornings_per_year": {
-    "2023": 59,
-    "2024": 37,
-    "2025": 39,
-    "2026": 28
+  "coef": [
+   0.8551,
+   4.3174,
+   -0.1118,
+   -0.1647
+  ],
+  "intercept": -2.069,
+  "test_2025_26_fog_season": {
+   "5:00-7:30": {
+    "mornings": 363,
+    "foggy": 72,
+    "brier_any": {
+     "chain": 0.0971,
+     "largest_hour": 0.0957,
+     "independent_hours": 0.132,
+     "climatology": 0.159
+    },
+    "brier_last_hour": {
+     "chain": 0.0822
+    },
+    "reliability_any": [
+     {
+      "range": "0-10%",
+      "n": 145,
+      "forecast": 0.047,
+      "observed": 0.007
+     },
+     {
+      "range": "10-25%",
+      "n": 105,
+      "forecast": 0.157,
+      "observed": 0.143
+     },
+     {
+      "range": "25-50%",
+      "n": 60,
+      "forecast": 0.368,
+      "observed": 0.317
+     },
+     {
+      "range": "50-75%",
+      "n": 30,
+      "forecast": 0.626,
+      "observed": 0.567
+     },
+     {
+      "range": "75-100%",
+      "n": 23,
+      "forecast": 0.886,
+      "observed": 0.87
+     }
+    ]
+   },
+   "8:30-10:30": {
+    "mornings": 363,
+    "foggy": 56,
+    "brier_any": {
+     "chain": 0.0834,
+     "largest_hour": 0.0867,
+     "independent_hours": 0.1065,
+     "climatology": 0.1305
+    },
+    "brier_last_hour": {
+     "chain": 0.0391
+    },
+    "reliability_any": [
+     {
+      "range": "0-10%",
+      "n": 227,
+      "forecast": 0.034,
+      "observed": 0.048
+     },
+     {
+      "range": "10-25%",
+      "n": 58,
+      "forecast": 0.153,
+      "observed": 0.103
+     },
+     {
+      "range": "25-50%",
+      "n": 39,
+      "forecast": 0.351,
+      "observed": 0.282
+     },
+     {
+      "range": "50-75%",
+      "n": 23,
+      "forecast": 0.606,
+      "observed": 0.652
+     },
+     {
+      "range": "75-100%",
+      "n": 16,
+      "forecast": 0.907,
+      "observed": 0.812
+     }
+    ]
    }
   },
-  "label": "fog on the water at the buoy: a detector from the buoy's humidity (against its saturation reading), wind and water-air temperature, calibrated in daylight on sun dimmed to <= 55% of clear sky with no airport ceiling below 5000 ft (or airport fog), applied to every practice hour"
+  "label": "the buoy detector's fog (>= 50%) hour to hour, hours 3-10; fitted on all years after the 2023-24/2025-26 test"
+ },
+ "north_fog": {
+  "station": "GW8062",
+  "a": 3.1847,
+  "b": 1.3698,
+  "test": {
+   "hours": 302,
+   "saturated": 166,
+   "mornings": 52,
+   "brier": {
+    "recalibrated_cv": 0.1403,
+    "page_as_is": 0.2863,
+    "climatology_cv": 0.2589
+   },
+   "reliability_cv": [
+    {
+     "range": "0-10%",
+     "n": 43,
+     "forecast": 0.044,
+     "observed": 0.023
+    },
+    {
+     "range": "10-25%",
+     "n": 36,
+     "forecast": 0.16,
+     "observed": 0.139
+    },
+    {
+     "range": "25-50%",
+     "n": 53,
+     "forecast": 0.363,
+     "observed": 0.453
+    },
+    {
+     "range": "50-75%",
+     "n": 66,
+     "forecast": 0.645,
+     "observed": 0.636
+    },
+    {
+     "range": "75-100%",
+     "n": 104,
+     "forecast": 0.931,
+     "observed": 0.904
+    }
+   ],
+   "page_mean": 0.214,
+   "observed_mean": 0.55
+  },
+  "since": "2026-10-11",
+  "until": "2026-12-02",
+  "label": "air saturated at the north end (GW8062, Redmond by the river: humidity >= 98%, wind <= 2 mph, no rain): mist or fog; interim, to be relabelled with the Marymoor RC field camera's fog once its record is long enough",
+  "window_test_in_sample": {
+   "5:00-7:30": {
+    "mornings": 34,
+    "foggy": 23,
+    "brier_any": {
+     "chain": 0.1187,
+     "largest_hour": 0.1142,
+     "independent_hours": 0.1508,
+     "climatology": 0.2189
+    },
+    "brier_last_hour": {
+     "chain": 0.1174
+    },
+    "reliability_any": [
+     {
+      "range": "0-10%",
+      "n": 3,
+      "forecast": 0.056,
+      "observed": 0.0
+     },
+     {
+      "range": "10-25%",
+      "n": 4,
+      "forecast": 0.185,
+      "observed": 0.25
+     },
+     {
+      "range": "25-50%",
+      "n": 2,
+      "forecast": 0.409,
+      "observed": 0.5
+     },
+     {
+      "range": "50-75%",
+      "n": 4,
+      "forecast": 0.673,
+      "observed": 0.5
+     },
+     {
+      "range": "75-100%",
+      "n": 21,
+      "forecast": 0.966,
+      "observed": 0.905
+     }
+    ]
+   },
+   "8:30-10:30": {
+    "mornings": 39,
+    "foggy": 24,
+    "brier_any": {
+     "chain": 0.1104,
+     "largest_hour": 0.1086,
+     "independent_hours": 0.1223,
+     "climatology": 0.2367
+    },
+    "brier_last_hour": {
+     "chain": 0.2569
+    },
+    "reliability_any": [
+     {
+      "range": "0-10%",
+      "n": 6,
+      "forecast": 0.024,
+      "observed": 0.0
+     },
+     {
+      "range": "10-25%",
+      "n": 3,
+      "forecast": 0.171,
+      "observed": 0.0
+     },
+     {
+      "range": "25-50%",
+      "n": 2,
+      "forecast": 0.484,
+      "observed": 1.0
+     },
+     {
+      "range": "50-75%",
+      "n": 6,
+      "forecast": 0.607,
+      "observed": 0.5
+     },
+     {
+      "range": "75-100%",
+      "n": 22,
+      "forecast": 0.938,
+      "observed": 0.864
+     }
+    ]
+   }
+  }
  }
 }

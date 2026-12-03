@@ -1,0 +1,48 @@
+# Lake Sammamish fog: measure the Marymoor RC field camera's daily time-lapse (relay/marymoor_cam.py) and keep
+# only the numbers (and a small horizon strip) as sammamish/camera/<date>.csv on the lakes-data branch. The
+# club replaces the time-lapse each night about 23:17 Pacific, so one run a day is enough; GitHub runs only a
+# few of the scheduled times, so it is scheduled often and each run stops at once when that day is already done.
+# To stop it: disable "Marymoor field camera" in the repository's Actions tab, or delete this file.
+name: Marymoor field camera
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: marymoor-cam
+  cancel-in-progress: false
+jobs:
+  camera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Is there a day not yet measured?
+        id: check
+        run: |
+          lm=$(curl -fsSI -A "Lake rowing conditions page (github.com/${{ github.repository }}); once a day" https://mar-c.org/clubs/mar-c_org/field-timelapse-webcam1.mp4 | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: //p')
+          day=$(TZ=America/Los_Angeles date -d "$lm - 70 minutes" +%F)
+          echo "video $lm -> $day"
+          if curl -fsS -o /dev/null "https://raw.githubusercontent.com/${{ github.repository }}/lakes-data/sammamish/camera/$day.csv"; then echo "todo=no" >> "$GITHUB_OUTPUT"; else echo "todo=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.check.outputs.todo == 'yes'
+        with:
+          path: main
+      - name: Measure
+        if: steps.check.outputs.todo == 'yes'
+        run: |
+          pip install --quiet opencv-python-headless numpy
+          git clone --quiet --depth 1 --branch lakes-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          python3 main/relay/marymoor_cam.py data/sammamish
+      - name: Publish
+        if: steps.check.outputs.todo == 'yes'
+        run: |
+          cd data
+          git config user.name "lakes-relay"
+          git config user.email "lakes-relay@users.noreply.github.com"
+          git add -A sammamish/camera
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Marymoor camera $(ls sammamish/camera | tail -1 | cut -c1-10)"
+          for i in 1 2 3; do git pull --quiet --rebase origin lakes-data && git push --quiet origin HEAD:lakes-data && exit 0; sleep 10; done
+          exit 1
