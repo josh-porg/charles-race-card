@@ -5,13 +5,13 @@ The Marymoor RC Club (mar-c.org, "WebCams and Weather") serves its field camera'
 one frame every 2 minutes, midnight to midnight, replaced each night about 23:17 Pacific. The camera looks east
 across the model airfield in Marymoor Park, about 1 km north of the lake: grass in front, a treeline a few hundred
 metres off, hills several kilometres behind. Fog hides the far hills first, then the treeline; the near grass stays
-sharp. So for every 10 minutes from 03:00 to 11:00 this measures, on the grey image:
+sharp. So for every 10 minutes of the day (03:00 to 11:00 until 3 December 2026) this measures, on the grey image:
 * contrast of the treeline against the sky (Koschmieder: apparent contrast falls as exp(-3.9 d / visibility));
 * sharpness (variance of the Laplacian) of the horizon band, the far field and the near field, and the ratio
   horizon / near (lens droplets and darkness blur both; fog blurs the far one first);
 * brightness and colour saturation (the camera switches to grey infrared at night).
 It saves only those numbers, as camera/<date>.csv in OUTDIR (the sammamish folder of the lakes-data branch), plus a
-small strip of the horizon band (no people can be made out at that distance) for checking labels later.
+small strip of the horizon band for 03:00-11:00 (no people can be made out at that distance) for checking labels later.
 No images of the near field are kept. Standard library plus opencv-python-headless and numpy.
 
 Timing: the video carries no clock but the one burnt into the picture. The last frame is about 4.4 minutes before
@@ -60,15 +60,16 @@ def measure(frame):
                 ratio_horizon_near=round(sh["horizon"] / max(sh["near"], 1e-3), 4), ratio_far_near=round(sh["far"] / max(sh["near"], 1e-3), 4)), f
 
 
-def process(video, modified, outdir, every_min=10, hours=(3, 11)):
+def process(video, modified, outdir, every_min=10, hours=(0, 24), strip_hours=(3, 11)):
     v = cv2.VideoCapture(video)
     n = int(v.get(cv2.CAP_PROP_FRAME_COUNT))
     last = modified - timedelta(seconds=LAST_BEFORE_MODIFIED_S)
     t_of = lambda i: last - timedelta(seconds=STEP_S * (n - 1 - i))                # noqa: E731
     day = (last - timedelta(hours=1)).date()                                       # the morning this video holds
     rows, strip = [], []
-    t = datetime(day.year, day.month, day.day, hours[0], tzinfo=PT)
-    while t <= datetime(day.year, day.month, day.day, hours[1], tzinfo=PT):
+    day0 = datetime(day.year, day.month, day.day, tzinfo=PT)
+    t = day0 + timedelta(hours=hours[0])
+    while t < day0 + timedelta(hours=hours[1]):
         i = int(round((n - 1) - (last - t).total_seconds() / STEP_S))
         if 0 <= i < n:
             v.set(cv2.CAP_PROP_POS_FRAMES, i)
@@ -76,9 +77,10 @@ def process(video, modified, outdir, every_min=10, hours=(3, 11)):
             if ok:
                 m, f = measure(fr)
                 rows.append(dict(t_local=t_of(i).strftime("%Y-%m-%d %H:%M"), frame=i, **m))
-                s = cv2.resize(f[140:260, :], (424, 60), interpolation=cv2.INTER_AREA)
-                cv2.putText(s, t_of(i).strftime("%H:%M"), (2, 12), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 255, 255), 1)
-                strip.append(s)
+                if strip_hours[0] <= t.hour < strip_hours[1] or (t.hour == strip_hours[1] and t.minute == 0):
+                    s = cv2.resize(f[140:260, :], (424, 60), interpolation=cv2.INTER_AREA)
+                    cv2.putText(s, t_of(i).strftime("%H:%M"), (2, 12), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 255, 255), 1)
+                    strip.append(s)
         t += timedelta(minutes=every_min)
     os.makedirs(os.path.join(outdir, "camera"), exist_ok=True)
     path = os.path.join(outdir, "camera", day.isoformat() + ".csv")

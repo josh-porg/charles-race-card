@@ -65,19 +65,26 @@ th{font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;col
 td.n{text-align:right;font-family:var(--mono)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .note{font-size:13.5px;color:var(--muted)}
-.fogdays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .fogday{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.fogstrip{display:flex;gap:3px}
-.fogstrip div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
-.fogstrip .sw{width:100%;height:22px;border-radius:4px}
 .fogbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
 .fogbar select{font:inherit;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .fogrow{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
 .fogday h3 + .fogrow{border-top:0;padding-top:0}
 .fogrow .where{font-size:13px;color:var(--muted)}
 .fogrow .note{margin:0}
-.fogstrip div.win{color:var(--ink);font-weight:600}
-.fogstrip div.win .sw{outline:2px solid var(--ink);outline-offset:1px}
+.fogtl{display:flex;gap:6px;align-items:stretch}
+.fogtl-lab{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);flex:0 0 auto}
+.fogtl-lab span{height:22px;line-height:22px;white-space:nowrap}
+.fogtl-lab span:first-child{height:15px}
+.fogtl-scroll{display:flex;gap:2px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.fogtl-col{flex:0 0 30px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;scroll-snap-align:start}
+.fogtl-day{height:15px;font-size:10.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.fogtl-cell{width:28px;height:22px;line-height:22px;border-radius:4px;font-size:11px;text-align:center}
+.fogtl-hr{font-size:11px}
+.fogtl-col.win .fogtl-cell{outline:2px solid var(--ink);outline-offset:0}
+.fogtl-col.win .fogtl-hr{color:var(--ink);font-weight:700}
+.fogtl-col:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+#fogpractice{display:flex;flex-direction:column;gap:8px}
 .windbadge{position:absolute;right:12px;top:12px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center}
 .windbadge svg{width:38px;height:38px;color:var(--accent)}
 .windbadge b{font:600 22px/1 var(--display);display:block}
@@ -96,7 +103,7 @@ td.n{text-align:right;font-family:var(--mono)}
     <div class="live"><i></i><span id="updated">Loading the forecast…</span></div>
   </div>
   <div class="alerts" id="alerts"></div>
-  <div class="card" id="fog"><h2>Fog at practice</h2><p class="muted">Loading the fog outlook…</p></div>
+  <div class="card" id="fog"><h2>Fog</h2><p class="muted">Loading the fog outlook…</p></div>
   <div class="routes" id="routes"></div>
   <div class="card mapcard">
     <div style="position:relative"><div id="map" role="application" aria-label="Map of the lake coloured by chop or wind"></div>
@@ -187,9 +194,10 @@ function corrU(u, d){
   const s = C.sectors[i] * (1 - w) + C.sectors[(i + 1) % 8] * w;
   return C.k * s * Math.pow(u, C.beta);
 }
-// ---- fog: the calibrated morning model (lake.json fog_model; research/lakes/fog_calibrate.py), the lake's own water-aware
-// model (lake_fog_model; lake_fog.py), the north end (north_fog) and fog over a practice (fog_chain; fog_window.py) ----
-let FOG = null, WIN = (() => { try { const w = JSON.parse(localStorage.getItem("fogwin")); if (Array.isArray(w) && w.length === 2 && w[1] > w[0]) return w; } catch (e) {} return [5, 7.5]; })();
+// ---- fog: the lake's own every-hour model (lake.json lake_fog_model; research/lakes/lake_fog.py), the north end (north_fog)
+// and fog over a practice (fog_chain; fog_window.py); lakes without a buoy: the airport-trained morning model (fog_model) ----
+// The practice: a start time and a length; picked on the fog timeline or the hour slider, remembered as a time of day.
+let FOG = null, PRACTICE = (() => { try { const p = JSON.parse(localStorage.getItem("fogpractice" + location.pathname)); if (p && p.min >= 0 && p.min < 1440 && p.dur > 0) return {min: p.min, dur: p.dur, start: null}; } catch (e) {} return {min: 300, dur: 2.5, start: null}; })();
 const ENS_VARS = ["temperature_2m", "dew_point_2m", "wind_speed_10m", "visibility", "cloud_cover", "cloud_cover_low"];
 // lake fog (lake.json lake_fog_model; data/local/lakes/lake_fog.py): the water under the air. Warm water under cold air
 // pooled in the valley makes steam fog on the lake when the airports are clear.
@@ -251,16 +259,18 @@ function hourInputs(h, i, d){
   return {Ta, Td, wind, vis, low, cloud, rh};
 }
 let NORTHNOW = null;
+const HOUR_MS = 3600000;
+function dayShift(day, k){ const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
 async function loadFog(){
   const m = CFG.fog_model; if (!m) return null;
-  const L = CFG.lake_fog_model;
+  const L = CFG.lake_fog_model, every = !!(L && L.features && L.features.includes("sun"));
   const q = "https://api.open-meteo.com/v1/forecast?latitude=" + m.point[0] + "&longitude=" + m.point[1]
     + "&hourly=visibility,temperature_2m,dew_point_2m,relative_humidity_2m,cloud_cover_low,cloud_cover,wind_speed_10m,weather_code,temperature_925hPa,temperature_850hPa"
     + "&models=gfs_seamless&timezone=America%2FLos_Angeles&past_days=1&forecast_days=3";
   const [resp, ENS] = await Promise.all([getJSON(q), loadEnsemble(m.point).catch(() => null)]);
   const h = resp.hourly, off = resp.utc_offset_seconds * 1000;
-  const W = L ? await lakeWater(L) : null;
-  // the north end now: the river station's humidity through the live feed (minutes old), for this morning's start
+  const W = every ? await lakeWater(L) : null;
+  // the north end now: the river station's humidity through the live feed (minutes old), the start of the north line
   NORTHNOW = null;
   const NF = CFG.north_fog;
   if (NF) try {
@@ -268,111 +278,245 @@ async function loadFog(){
     if (o && o[4] != null && Date.now() - Date.parse(o[0]) < 40 * 60000)
       NORTHNOW = {rh: o[4], tf: o[5], mph: o[1], t: Date.parse(o[0]), rain: o[6] != null && o[6] > 0, sat: o[4] >= 98 && o[1] <= 2};
   } catch (e) {}
-  const idx = {}; h.time.forEach((t, i) => idx[t] = i);
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
-  const sunriseOf = {};
-  const sunrise = day => {                 // local sunrise as UTC ms, searched as lake_fog.py does
-    if (sunriseOf[day] == null){ let t = Date.parse(day + "T04:00:00Z") - off; while (sunElev(t, m.point[0], m.point[1]) < -0.833 && t < Date.parse(day + "T11:00:00Z") - off) t += 120000; sunriseOf[day] = t; }
-    return sunriseOf[day];
+  const lat = m.point[0], lon = m.point[1], el_ = t => sunElev(t, lat, lon);
+  const memo = {};
+  const sunrise = day => {                 // local sunrise as UTC ms, searched as lake_fog.py does (from 04:00, 2-minute steps)
+    const k = "r" + day; if (memo[k] == null){ let t = Date.parse(day + "T04:00:00Z") - off; while (el_(t) < -0.833 && t < Date.parse(day + "T11:00:00Z") - off) t += 120000; memo[k] = t; }
+    return memo[k];
+  };
+  const sunset = day => {                  // from 15:00, as lake_fog.py
+    const k = "s" + day; if (memo[k] == null){ let t = Date.parse(day + "T15:00:00Z") - off; while (el_(t) > -0.833 && t < Date.parse(day + "T22:00:00Z") - off) t += 120000; memo[k] = t; }
+    return memo[k];
   };
   const out = [];
   h.time.forEach((t, i) => {
-    const hr = Number(t.slice(11, 13)); if (hr < 3 || hr > 10) return;
+    const hr = Number(t.slice(11, 13)), day = t.slice(0, 10);
+    if (!every && (hr < 3 || hr > 10)) return;
     if ([h.visibility[i], h.temperature_2m[i], h.dew_point_2m[i], h.relative_humidity_2m[i]].some(v => v == null)) return;
-    const d = new Date(t.slice(0, 10) + "T12:00"), doy = Math.round((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
-    const prev = new Date(d.getTime() - 864e5).toISOString().slice(0, 10) + "T21:00", e = idx[prev];
-    const dpdEve = e != null && h.temperature_2m[e] != null ? h.temperature_2m[e] - h.dew_point_2m[e] : 5;
-    const tm = Date.parse(t + ":00Z") - off + 1800000, hs = clamp((tm - sunrise(t.slice(0, 10))) / 3600000, -5, 4);
+    const ms = Date.parse(t + ":00Z") - off, tm = ms + 1800000, el = el_(tm);
+    // hours from sunrise round the clock (the chain's "the sun lifts fog" term; lake_fog.to_sunrise)
+    const hs = el > -0.833 ? clamp((tm - sunrise(day)) / HOUR_MS, 0, 4) : Math.max(-((tm < sunrise(day) ? sunrise(day) : sunrise(dayShift(day, 1))) - tm) / HOUR_MS, -5);
     const T925 = h.temperature_925hPa ? h.temperature_925hPa[i] : null, T850 = h.temperature_850hPa ? h.temperature_850hPa[i] : null;
-    const score = dv => {                  // the model's linear score for this hour, with one run's departures (or none)
-      const u = hourInputs(h, i, dv);
-      const x = [Math.log10(clamp(u.vis, 50, 30000)), clamp(u.Ta - u.Td, 0, 10), u.rh / 100, clamp(u.wind, 0, 15), u.low / 100, [45, 48].includes(h.weather_code[i]) ? 1 : 0,
-                 hr - 6, (hr - 6) * (hr - 6) / 10, Math.cos(2 * Math.PI * doy / 365.25), Math.sin(2 * Math.PI * doy / 365.25), clamp(dpdEve, 0, 10)];
-      let z = m.intercept; x.forEach((v, k) => { z += m.coef[k] * (v - m.mean[k]) / m.sd[k]; });
-      if (!(L && W && W.c != null)) return z;
-      const Tw = W.c, wind = clamp(u.wind, 0, 15), mix = mixingExcess(u.Ta, u.Td, Tw);
-      const y = [Tw - u.Ta, mix, clamp(u.Ta - u.Td, 0, 10), wind, u.low / 100, u.cloud / 100, Math.log10(clamp(u.vis, 50, 30000)), clamp(dpdEve, 0, 10), z, hs, mix / (1 + wind),
-                 clamp((T925 != null ? T925 : u.Ta) - u.Ta, -5, 15), clamp((T850 != null ? T850 : u.Ta - 8) - u.Ta, -15, 15)];
-      let zl = L.intercept; y.forEach((v, k) => { zl += L.coef[k] * (v - L.mean[k]) / L.sd[k]; });
-      return zl;
-    };
+    let score;
+    if (every){
+      // the every-hour lake model (lake_fog.feats24): no clock, the sun instead; the dew-point depression 9 hours before
+      const lag = i >= 9 && h.temperature_2m[i - 9] != null && h.dew_point_2m[i - 9] != null ? h.temperature_2m[i - 9] - h.dew_point_2m[i - 9] : 5;
+      const s = clamp(el, -10, 30) / 10, rising = el_(ms + 2700000) > el_(ms + 900000) ? 1 : 0;
+      const sunH = el > -0.833 ? clamp((tm - sunrise(day)) / HOUR_MS, 0, 6) : 0;
+      const darkH = el <= -0.833 ? clamp((tm - (tm >= sunrise(day) ? sunset(day) : sunset(dayShift(day, -1)))) / HOUR_MS, 0, 12) : 0;
+      const fogCode = [45, 48].includes(h.weather_code[i]) ? 1 : 0;
+      score = dv => {
+        const u = hourInputs(h, i, dv), Tw = W.c, wind = clamp(u.wind, 0, 15), mix = mixingExcess(u.Ta, u.Td, Tw);
+        const y = [Tw - u.Ta, mix, clamp(u.Ta - u.Td, 0, 10), wind, u.low / 100, u.cloud / 100, Math.log10(clamp(u.vis, 50, 30000)), clamp(lag, 0, 10),
+                   s, s * rising, sunH, darkH, mix / (1 + wind), clamp((T925 != null ? T925 : u.Ta) - u.Ta, -5, 15), clamp((T850 != null ? T850 : u.Ta - 8) - u.Ta, -15, 15), fogCode];
+        let z = L.intercept; y.forEach((v, k) => { z += L.coef[k] * (v - L.mean[k]) / L.sd[k]; });
+        return z;
+      };
+    } else {
+      // the airport-trained morning model (fog_calibrate.py), hours 3-10
+      const d = new Date(day + "T12:00"), doy = Math.round((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+      const e = h.time.indexOf(dayShift(day, -1) + "T21:00");
+      const dpdEve = e >= 0 && h.temperature_2m[e] != null ? h.temperature_2m[e] - h.dew_point_2m[e] : 5;
+      score = dv => {
+        const u = hourInputs(h, i, dv);
+        const x = [Math.log10(clamp(u.vis, 50, 30000)), clamp(u.Ta - u.Td, 0, 10), u.rh / 100, clamp(u.wind, 0, 15), u.low / 100, [45, 48].includes(h.weather_code[i]) ? 1 : 0,
+                   hr - 6, (hr - 6) * (hr - 6) / 10, Math.cos(2 * Math.PI * doy / 365.25), Math.sin(2 * Math.PI * doy / 365.25), clamp(dpdEve, 0, 10)];
+        let z = m.intercept; x.forEach((v, k) => { z += m.coef[k] * (v - m.mean[k]) / m.sd[k]; });
+        return z;
+      };
+    }
     const z = score(null), zm = ENS ? ENS.map(dep => score(dep[t] || null)) : [];
-    out.push({day: t.slice(0, 10), hour: hr, hs, z, zm, p: 1 / (1 + Math.exp(-z)), vis: h.visibility[i], ta: h.temperature_2m[i],
-              inv: T925 != null ? T925 - h.temperature_2m[i] : null});
+    out.push({t, ms, day, hour: hr, hs, z, zm, p: 1 / (1 + Math.exp(-z)), vis: h.visibility[i], ta: h.temperature_2m[i], inv: T925 != null ? T925 - h.temperature_2m[i] : null});
   });
   FOGINFO = W;
   return out;
 }
-// ---- over a practice: fog comes in spells (lake.json fog_chain: the chance of fog this hour given last hour, the
-// model's score and the time from sunrise, fitted on the buoy's mornings; research/lakes/fog_window.py) ----
+// ---- fog comes in spells (lake.json fog_chain: the chance of fog this hour given last hour, the model's score and the
+// hours from sunrise, fitted on the buoy's every hour; research/lakes/fog_window.py) ----
 const sig = z => 1 / (1 + Math.exp(-z));
 function rng(seed){ let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
 function chainP(C, z, hs, prev){ const c = C.coef; return sig(C.intercept + c[0] * z + c[1] * prev + c[2] * prev * hs + c[3] * (1 - prev) * hs); }
-// hrs: one morning's hours [{hour, hs, z}]; win [start, end] in hours; start: {hour, fog} from a reading now.
-// Returns the chance of fog at some point in the window, in its last hour, each hour's chance, and when it clears.
-function practice(C, hrs, win, start, n, seed){
-  const first = Math.floor(win[0]), last = Math.ceil(win[1]) - 1;
-  const H = hrs.filter(q => q.hour <= last && (!start || q.hour >= start.hour)).sort((a, b) => a.hour - b.hour);
-  if (!H.length || H[H.length - 1].hour < last) return null;
-  if (!C){                                // no chain fitted for this lake: the largest hourly chance (as good in the backtest)
-    const inW = H.filter(q => q.hour >= first);
-    return {any: Math.max(...inW.map(q => sig(q.z))), end: sig(H[H.length - 1].z), marg: Object.fromEntries(H.map(q => [q.hour, sig(q.z)])), clear: null};
-  }
-  const R = rng(seed), marg = Object.fromEntries(H.map(q => [q.hour, 0])), clear = [];
-  let any = 0, end = 0;
+// The hours a run covers: from `start` (now, with what is seen now) or a few hours before the window (from the hourly
+// chance), to the window's last hour; consecutive hours only.
+function runHours(C, seq, w0, w1, start){
+  const inW = q => q.ms < w1 && q.ms + HOUR_MS > w0;
+  const last = seq.reduce((k, q, i) => inW(q) ? i : k, -1); if (last < 0) return null;
+  let first = seq.findIndex(inW);
+  const nowI = start ? seq.findIndex(q => q.ms <= start.ms && start.ms < q.ms + HOUR_MS) : -1;
+  let s0 = nowI >= 0 && nowI <= last ? nowI : Math.max(0, first - ((C && C.spin_up_h) || 4));
+  for (let i = last; i > s0; i--) if (seq[i].ms - seq[i - 1].ms !== HOUR_MS){ s0 = i; break; }
+  if (nowI >= 0 && nowI > first) first = nowI;               // practice under way: from now
+  return {H: seq.slice(s0, last + 1), inW: q => inW(q) && q.ms + HOUR_MS > (start ? start.ms : -Infinity), known: nowI >= s0 && nowI <= last && start && start.fog != null ? seq[nowI].ms : null, fog: start ? start.fog : null};
+}
+// Over the window [w0, w1) (UTC ms): the chance of fog at some point, in its last hour, each hour's chance, and when it clears.
+function practice(C, seq, w0, w1, start, n, seed){
+  const R0 = runHours(C, seq, w0, w1, start); if (!R0 || !R0.H.some(R0.inW)) return null;
+  const {H, inW} = R0, W = H.filter(inW), lastMs = W[W.length - 1].ms;
+  if (!C) return {any: Math.max(...W.map(q => sig(q.z))), end: sig(W[W.length - 1].z), clear: null};
+  const R = rng(seed);
+  let any = 0, end = 0; const clear = [];
   for (let k = 0; k < n; k++){
-    let f = null, lastFog = -1;
+    let f = null, lastFog = null;
     for (const q of H){
-      f = f === null ? (start && q.hour === start.hour && start.fog != null ? start.fog : (R() < sig(q.z) ? 1 : 0)) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);
-      marg[q.hour] += f;
-      if (f && q.hour >= first) lastFog = q.hour;
+      f = f === null ? (q.ms === R0.known ? R0.fog : (R() < sig(q.z) ? 1 : 0)) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);
+      if (f && inW(q)) lastFog = q.ms;
     }
-    if (lastFog >= 0){ any++; if (lastFog === last) end++; else clear.push(lastFog + 1); }
+    if (lastFog != null){ any++; if (lastFog === lastMs) end++; else clear.push(lastFog + HOUR_MS); }
   }
-  Object.keys(marg).forEach(hh => marg[hh] /= n);
   clear.sort((a, b) => a - b);
-  // when it is gone, on the runs that had fog: the middle one (runs still foggy at the end count as later than any)
-  const k = Math.floor(any / 2);
-  return {any: any / n, end: end / n, marg, clear: any ? (k < clear.length ? clear[k] : null) : null};
+  const k = Math.floor(any / 2);           // when it is gone, on the runs that had fog: the middle one (still foggy at the end: later than any)
+  return {any: any / n, end: end / n, clear: any ? (k < clear.length ? clear[k] : null) : null};
+}
+// Each hour's chance from now on, carried forward from what is seen now (the timeline).
+function timeline(C, seq, start, n, seed){
+  const nowI = seq.findIndex(q => q.ms <= start.ms && start.ms < q.ms + HOUR_MS), i0 = nowI >= 0 ? nowI : seq.findIndex(q => q.ms > start.ms);
+  const P = {};
+  if (i0 < 0) return P;
+  if (!C){ seq.slice(i0).forEach(q => P[q.ms] = sig(q.z)); return P; }
+  const R = rng(seed), H = seq.slice(i0);
+  H.forEach(q => P[q.ms] = 0);
+  for (let k = 0; k < n; k++){
+    let f = null, prevMs = null;
+    for (const q of H){
+      if (prevMs != null && q.ms - prevMs !== HOUR_MS) f = null;
+      f = f === null ? (q.ms === H[0].ms && nowI >= 0 && start.fog != null ? start.fog : (R() < sig(q.z) ? 1 : 0)) : (R() < chainP(C, q.z, q.hs, f) ? 1 : 0);
+      P[q.ms] += f; prevMs = q.ms;
+    }
+  }
+  Object.keys(P).forEach(t => P[t] /= n);
+  return P;
 }
 function pct(xs, q){ const s = xs.slice().sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))]; }
 function fmtH(x){ const hh = Math.floor(x), mm = Math.round((x - hh) * 60); return hh + ":" + String(mm).padStart(2, "0"); }
+const TZ = "America/Los_Angeles";
+function clock(ms){ const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {hour: "numeric", minute: "2-digit", hourCycle: "h23", timeZone: TZ}).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return Number(p.hour) % 24 + ":" + p.minute; }
+function dayName(ms){
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: TZ}), d = new Date(ms).toLocaleDateString("en-CA", {timeZone: TZ});
+  return d === today ? "Today" : d === dayShift(today, 1) ? "Tomorrow" : new Date(ms).toLocaleDateString(undefined, {weekday: "long", timeZone: TZ});
+}
 function fogWord(p){ return p >= 0.7 ? "very likely" : p >= 0.4 ? "likely" : p >= 0.15 ? "possible" : "unlikely"; }
 function fogColour(p){ return p >= 0.7 ? css("--off") : p >= 0.4 ? css("--rough") : p >= 0.15 ? css("--ok") : css("--calm"); }
-function fogRow(card, where, what, hrs, start, seed){
+// the rows: the north end (Sammamish: the lake model recalibrated to the river station) and the open water, or one row
+function fogRows(){
+  const NF = CFG.north_fog;
+  const raining = (NORTHNOW && NORTHNOW.rain) || (FOGAIR && /rain|drizzle|shower|snow/i.test(FOGAIR.text || ""));
+  const now = Date.now();
+  if (NF) return [
+    {key: "north", where: "North end, by the river (where crews launch)", short: "North end", what: "Mist or fog", seed: 1000,
+     seq: FOG.map(q => Object.assign({}, q, {z: NF.a + NF.b * q.z, zm: q.zm.map(z => NF.a + NF.b * z)})),
+     start: {ms: now, fog: NORTHNOW && !raining ? (NORTHNOW.sat ? 1 : 0) : null}},
+    {key: "open", where: "Open water, south half (King County's buoy)", short: "Open water", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: null}}];
+  return [{key: "lake", where: "On the lake", short: "Lake", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: null}}];
+}
+function fogRow(card, R, w0, w1){
   const C = CFG.fog_chain || null;
-  const best = practice(C, hrs, WIN, start, 3000, seed);
+  const best = practice(C, R.seq, w0, w1, R.start, 3000, R.seed);
   if (!best) return;
-  const runs = (hrs[0] && hrs[0].zm.length) ? hrs[0].zm.map((_, k) => practice(C, hrs.map(q => ({hour: q.hour, hs: q.hs, z: q.zm[k]})), WIN, start, 300, seed + 7 * k + 1)).filter(Boolean) : [];
+  const runs = (R.seq[0] && R.seq[0].zm.length) ? R.seq[0].zm.map((_, k) => practice(C, R.seq.map(q => Object.assign({}, q, {z: q.zm[k]})), w0, w1, R.start, 300, R.seed + 7 * k + 1)).filter(Boolean) : [];
   const row = el("div", "fogrow");
-  row.appendChild(el("div", "where", where));
-  const head = el("div", "verdict"); const pill = el("span", "pill", what + " " + fogWord(best.any)); pill.style.background = fogColour(best.any);
+  row.appendChild(el("div", "where", R.where));
+  const head = el("div", "verdict"); const pill = el("span", "pill", R.what + " " + fogWord(best.any)); pill.style.background = fogColour(best.any);
   head.appendChild(pill);
   head.appendChild(el("span", "num", Math.round(100 * best.any) + "%" + (runs.length >= 5 ? " (forecast range " + Math.round(100 * pct(runs.map(r => r.any), 0.1)) + "–" + Math.round(100 * pct(runs.map(r => r.any), 0.9)) + "%)" : "")));
   row.appendChild(head);
-  const lastH = Math.ceil(WIN[1]) - 1;
-  let txt = "Chance of " + what.toLowerCase() + " at some point " + fmtH(start ? Math.max(WIN[0], start.hour) : WIN[0]) + "–" + fmtH(WIN[1]) + "; still there at " + fmtH(Math.max(lastH, WIN[0])) + "–" + fmtH(WIN[1]) + ": " + Math.round(100 * best.end) + "%.";
-  if (C && best.any >= 0.1) txt += best.clear == null ? " If it comes, it may well last past " + fmtH(WIN[1]) + "." : " If it comes, most likely gone by about " + best.clear + ":00.";
+  const from = Math.max(w0, Math.min(Date.now(), w1));
+  let txt = "Chance of " + R.what.toLowerCase() + " at some point " + clock(from) + "–" + clock(w1) + "; still there in the last hour: " + Math.round(100 * best.end) + "%.";
+  if (C && best.any >= 0.1) txt += best.clear == null ? " If it comes, it may well last past " + clock(w1) + "." : " If it comes, most likely gone by about " + clock(best.clear) + ".";
   row.appendChild(el("p", "note", txt));
-  const strip = el("div", "fogstrip");
-  Object.keys(best.marg).map(Number).sort((a, b) => a - b).forEach(hh => {
-    const p = best.marg[hh], c = el("div", hh >= Math.floor(WIN[0]) && hh <= lastH ? "win" : null), sw = el("span", "sw"); sw.style.background = fogColour(p);
-    sw.title = hh + ":00 · " + Math.round(100 * p) + "% chance of " + what.toLowerCase() + " that hour"; c.appendChild(sw); c.appendChild(el("span", "num", String(hh))); strip.appendChild(c); });
-  row.appendChild(strip);
   card.appendChild(row);
 }
+let FOGAIR = null, FOGTL = null;
+// the practice window: PRACTICE.start (UTC ms) if picked, else the next practice at the remembered time of day that has not ended
+function practiceWindow(){
+  const dur = PRACTICE.dur * HOUR_MS;
+  if (PRACTICE.start != null && PRACTICE.start + dur > Date.now()) return [PRACTICE.start, PRACTICE.start + dur];
+  const off = FOG.length ? FOG[0].ms - Date.parse(FOG[0].t + ":00Z") : 0;          // local -> UTC, as the forecast gives it
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: TZ});
+  for (let k = 0; k < 4; k++){
+    const s = Date.parse(dayShift(today, k) + "T00:00:00Z") + off + PRACTICE.min * 60000;
+    if (s + dur > Date.now()) return [s, s + dur];
+  }
+  return null;
+}
+function pickPractice(ms, fromSlider){
+  if (!FOG) return;
+  const minutes = PRACTICE.min % 60, local = FOG.find(q => q.ms === ms);
+  if (!local) return;
+  PRACTICE.start = ms + minutes * 60000; PRACTICE.min = local.hour * 60 + minutes;
+  try { localStorage.setItem("fogpractice" + location.pathname, JSON.stringify({min: PRACTICE.min, dur: PRACTICE.dur})); } catch (e) {}
+  if (!fromSlider && WX){ const k = WX[0].time.indexOf(local.t); if (k >= 0) setHour(k); }
+  renderPractice(); markTimeline();
+}
+let followTimer = null;
+function fogFollow(h){                     // the hour slider moves the practice with it
+  if (!FOG || !WX) return;
+  clearTimeout(followTimer);
+  followTimer = setTimeout(() => { const q = FOG.find(x => x.t === WX[0].time[h]); if (q) pickPractice(q.ms, true); }, 250);
+}
+function renderTimeline(box){
+  const rows = fogRows(), C = CFG.fog_chain || null;
+  FOGTL = rows.map(R => timeline(C, R.seq, R.start, 2000, R.seed + 5));
+  const wrap = el("div", "fogtl");
+  const lab = el("div", "fogtl-lab"); lab.appendChild(el("span", null, ""));
+  rows.forEach(R => lab.appendChild(el("span", null, R.short))); wrap.appendChild(lab);
+  const sc = el("div", "fogtl-scroll"); sc.id = "fogscroll";
+  const now = Date.now(), H = FOG.filter(q => q.ms + HOUR_MS > now);
+  H.forEach((q, i) => {
+    const col = el("button", "fogtl-col"); col.type = "button"; col.dataset.ms = q.ms;
+    const newDay = i === 0 || q.day !== H[i - 1].day || q.ms - H[i - 1].ms !== HOUR_MS;
+    col.appendChild(el("span", "fogtl-day", newDay ? (i === 0 && q.ms <= now ? "Now" : new Date(q.ms).toLocaleDateString(undefined, {weekday: "short", timeZone: TZ})) : ""));
+    rows.forEach((R, r) => {
+      const p = FOGTL[r][q.ms]; const c = el("span", "fogtl-cell num", p == null ? "" : String(Math.round(100 * p)));
+      c.style.background = p == null ? "transparent" : fogColour(p); c.style.color = p != null && p >= 0.15 && p < 0.7 ? "#1d1a08" : "#fff";
+      col.appendChild(c);
+    });
+    col.appendChild(el("span", "fogtl-hr num", String(q.hour)));
+    col.title = new Date(q.ms).toLocaleString(undefined, {weekday: "short", hour: "numeric", timeZone: TZ}) + ": " + rows.map((R, r) => R.short + " " + Math.round(100 * FOGTL[r][q.ms]) + "%").join(", ") + ". Tap to plan a practice from here.";
+    col.addEventListener("click", () => pickPractice(q.ms, false));
+    sc.appendChild(col);
+  });
+  wrap.appendChild(sc);
+  box.appendChild(wrap);
+  box.appendChild(el("p", "note fogtl-key", "Chance (%) of " + (CFG.north_fog ? "mist or fog at the north end (top) and fog on the open water (bottom)" : "fog on the lake") + " each hour, from what is seen now. Scroll for later hours; tap an hour to plan a practice from it, or move the hour slider on the map."
+    + (CFG.lake_fog_model ? "" : " Forecast for 3:00–11:00 only (the fog model is fitted on mornings).")));
+}
+function markTimeline(){
+  const w = practiceWindow(), sc = document.getElementById("fogscroll"); if (!sc || !w) return;
+  let first = null;
+  sc.querySelectorAll(".fogtl-col").forEach(c => { const ms = Number(c.dataset.ms), on = ms < w[1] && ms + HOUR_MS > w[0]; c.classList.toggle("win", on); c.setAttribute("aria-pressed", on ? "true" : "false"); if (on && !first) first = c; });
+  if (first){ const l = first.getBoundingClientRect().left - sc.getBoundingClientRect().left + sc.scrollLeft;
+    if (l < sc.scrollLeft || l > sc.scrollLeft + sc.clientWidth - 40) sc.scrollLeft = Math.max(0, l - 60); }
+}
+function renderPractice(){
+  const box = document.getElementById("fogpractice"); if (!box) return;
+  box.textContent = "";
+  const w = practiceWindow();
+  if (!w){ box.appendChild(el("p", "note", "No forecast for that practice yet.")); return; }
+  const bar = el("div", "fogbar");
+  bar.appendChild(el("b", null, "Practice: " + dayName(w[0]) + " " + clock(w[0]) + "–" + clock(w[1])));
+  const mins = el("select"); mins.setAttribute("aria-label", "Start on the hour or half past");
+  [[0, ":00"], [30, ":30"]].forEach(([v, t]) => { const o = el("option", null, "starting " + t); o.value = v; if (PRACTICE.min % 60 === v) o.selected = true; mins.appendChild(o); });
+  mins.addEventListener("change", () => { const v = Number(mins.value), base = w[0] - (PRACTICE.min % 60) * 60000; PRACTICE.min = PRACTICE.min - PRACTICE.min % 60 + v; PRACTICE.start = base + v * 60000; savePractice(); renderPractice(); markTimeline(); });
+  const dur = el("select"); dur.setAttribute("aria-label", "Practice length");
+  [[1, "1 hour"], [1.5, "1½ hours"], [2, "2 hours"], [2.5, "2½ hours"], [3, "3 hours"], [4, "4 hours"]].forEach(([v, t]) => { const o = el("option", null, "for " + t); o.value = v; if (v === PRACTICE.dur) o.selected = true; dur.appendChild(o); });
+  dur.addEventListener("change", () => { PRACTICE.dur = Number(dur.value); if (PRACTICE.start == null) PRACTICE.start = w[0]; savePractice(); renderPractice(); markTimeline(); });
+  bar.appendChild(mins); bar.appendChild(dur);
+  box.appendChild(bar);
+  const card = el("div", "fogday");
+  fogRows().forEach(R => fogRow(card, R, w[0], w[1]));
+  box.appendChild(card);
+}
+function savePractice(){ try { localStorage.setItem("fogpractice" + location.pathname, JSON.stringify({min: PRACTICE.min, dur: PRACTICE.dur})); } catch (e) {} }
 function renderFog(airportNow){
+  FOGAIR = airportNow || null;
   const box = document.getElementById("fog"); box.textContent = "";
-  box.appendChild(el("h2", null, "Fog at practice"));
-  const bar = el("div", "fogbar"); bar.appendChild(el("span", "muted", "Practice from"));
-  const mk = (val, label, onset) => { const s = el("select"); s.setAttribute("aria-label", label);
-    for (let x = 3; x <= 11; x += 0.5){ const o = el("option", null, fmtH(x)); o.value = x; if (x === val) o.selected = true; s.appendChild(o); }
-    s.addEventListener("change", () => { onset(Number(s.value)); if (WIN[1] <= WIN[0]) WIN[1] = Math.min(11, WIN[0] + 1); try { localStorage.setItem("fogwin", JSON.stringify(WIN)); } catch (e) {} renderFog(airportNow); });
-    return s; };
-  bar.appendChild(mk(WIN[0], "Practice start", v => WIN[0] = v)); bar.appendChild(el("span", "muted", "to")); bar.appendChild(mk(WIN[1], "Practice end", v => WIN[1] = v));
+  box.appendChild(el("h2", null, "Fog"));
+  const bar = el("div", "fogbar");
   if (FOGINFO && FOGINFO.c != null) bar.appendChild(el("span", "muted", "Water " + FOGINFO.c.toFixed(1) + " °C" + (FOGINFO.src === "buoy" ? " (buoy)" : " (usual for the week)")));
   if (airportNow && airportNow.vis != null) bar.appendChild(el("span", "muted", CFG.airport.name + " now: visibility " + (airportNow.vis >= 16000 ? "10+ miles" : (airportNow.vis / 1609).toFixed(1) + " mi") + (airportNow.text ? " · " + airportNow.text : "")));
-  box.appendChild(bar);
+  if (bar.childNodes.length) box.appendChild(bar);
   const NF = CFG.north_fog;
   // rain saturates the air too: a saturated reading in rain says nothing about fog (the north-end line was fitted on dry hours)
   const raining = (NORTHNOW && NORTHNOW.rain) || (airportNow && /rain|drizzle|shower|snow/i.test(airportNow.text || ""));
@@ -382,56 +526,53 @@ function renderFog(airportNow){
       const ago = Math.round((Date.now() - NORTHNOW.t) / 60000);
       live.appendChild(el("b", null, "North end now: "));
       live.appendChild(document.createTextNode("humidity " + Math.round(NORTHNOW.rh) + "%" + (NORTHNOW.tf != null ? ", " + ((NORTHNOW.tf - 32) / 1.8).toFixed(1) + " °C" : "") + ", wind " + Math.round(NORTHNOW.mph) + " mph by the river in Redmond (" + ago + " min ago): "
-        + (NORTHNOW.sat && raining ? "saturated, but it is raining, so that says nothing about fog. " : NORTHNOW.sat ? "saturated air, so mist or fog is there or forming. This morning's line below starts from that. " : "not saturated. ")));
+        + (NORTHNOW.sat && raining ? "saturated, but it is raining, so that says nothing about fog. " : NORTHNOW.sat ? "saturated air, so mist or fog is there or forming. The north-end chances start from that. " : "not saturated. ")));
     }
     const a = el("a", null, "Marymoor RC field camera"); a.href = "https://mar-c.org/a/r/szz/rc/public?p265_type=C&p265_id=27185"; a.target = "_blank"; a.rel = "noopener";
-    live.appendChild(document.createTextNode("Look for yourself: the ")); live.appendChild(a); live.appendChild(document.createTextNode(" (a field 1 km north of the lake; latest still, refreshed every few minutes)."));
+    live.appendChild(document.createTextNode("Look for yourself: the ")); live.appendChild(a); live.appendChild(document.createTextNode(" (a field 1 km north of the lake, looking east; the time is printed on the picture). "));
+    const show = el("button", "seg", "Show the latest picture"); show.type = "button"; show.style.cssText = "padding:4px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px;cursor:pointer";
+    live.appendChild(show);
     box.appendChild(live);
+    const camBox = el("div"); box.appendChild(camBox);
+    show.addEventListener("click", () => {
+      if (camBox.firstChild){ camBox.textContent = ""; show.textContent = "Show the latest picture"; return; }
+      const img = el("img"); img.alt = "Marymoor RC field camera, latest picture (its time is printed on it)"; img.referrerPolicy = "no-referrer";
+      img.style.cssText = "width:100%;max-width:848px;border-radius:8px;display:block"; img.src = "https://mar-c.org/clubs/mar-c_org/field.jpeg?" + Date.now();
+      img.onerror = () => { camBox.textContent = ""; camBox.appendChild(el("p", "note", "The camera's picture did not load; try the link above.")); };
+      camBox.appendChild(img); show.textContent = "Hide the picture";
+    });
   }
   if (!FOG || !FOG.length){ box.appendChild(el("p", "note", "The fog outlook is not available just now.")); return; }
-  const now = new Date(), today = now.toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"}), hourNow = Number(now.toLocaleString("en-US", {hour: "numeric", hour12: false, timeZone: "America/Los_Angeles"}));
-  const days = [...new Set(FOG.map(f => f.day))].filter(d => d > today || (d === today && hourNow < WIN[1])).slice(0, 2);
-  const grid = el("div", "fogdays");
-  days.forEach((d, di) => {
-    const hrs = FOG.filter(f => f.day === d).sort((a, b) => a.hour - b.hour);
-    const card = el("div", "fogday");
-    card.appendChild(el("h3", null, d === today ? "This morning" : new Date(d + "T12:00").toLocaleDateString(undefined, {weekday: "long"})));
-    const startNow = d === today && hourNow >= 3 && hourNow <= 10 ? hourNow : null;
-    if (NF){
-      const north = hrs.map(q => ({hour: q.hour, hs: q.hs, z: NF.a + NF.b * q.z, zm: q.zm.map(z => NF.a + NF.b * z)}));
-      fogRow(card, "North end, by the river (where crews launch)", "Mist or fog", north, startNow != null ? {hour: startNow, fog: NORTHNOW && !raining ? (NORTHNOW.sat ? 1 : 0) : null} : null, 1000 + 97 * di);
-      fogRow(card, "Open water, south half (King County's buoy)", "Fog", hrs, startNow != null ? {hour: startNow, fog: null} : null, 2000 + 97 * di);
-    } else {
-      fogRow(card, "On the lake", "Fog", hrs, startNow != null ? {hour: startNow, fog: null} : null, 2000 + 97 * di);
-    }
-    grid.appendChild(card);
-  });
-  box.appendChild(grid);
+  renderTimeline(box);
+  const pr = el("div"); pr.id = "fogpractice"; box.appendChild(pr);
+  renderPractice(); markTimeline();
   const C = CFG.fog_chain, Lm = CFG.lake_fog_model;
   if (C){ const w = C.test_2025_26_fog_season["5:00-7:30"], rel = w.reliability_any;
     const mid = rel.find(r => r.range === "25-50%"), hi = rel.find(r => r.range === "75-100%");
-    box.appendChild(el("p", "note", "How to read it: each number is the chance over your whole practice, not one hour. Fog comes in spells: an hour of fog makes the next hour foggy too, and it seldom lifts before the sun is up. "
+    box.appendChild(el("p", "note", "How to read it: the practice numbers are the chance over the whole practice, not one hour. Fog comes in spells: an hour of fog makes the next hour foggy too, and it seldom lifts before the sun is up. "
       + "The range is the spread over the 31 runs of the GFS ensemble: a wide range means the forecast itself is unsure, a narrow one that the runs agree (it does not include the model's own error). "
-      + "Tested on the buoy's 2025-26 fog seasons (" + w.mornings + " mornings, fog in 5:00–7:30 on " + w.foggy + "): when it said 25–50%, fog came " + Math.round(100 * mid.observed) + "% of the time; when it said 75% or more, " + Math.round(100 * hi.observed) + "%. "
+      + "Tested on the buoy's 2025-26 fog seasons (" + w.mornings + " mornings, fog in 5:00–7:30 on " + w.foggy + "): when it said 25–50%, fog came " + Math.round(100 * mid.observed) + "% of the time"
+      + (hi ? "; when it said 75% or more, " + Math.round(100 * hi.observed) + "%" : "") + ". "
       + "Treating the hours as independent, as one might from the hourly chances, scored " + Math.round(100 * (1 - w.brier_any.chain / w.brier_any.independent_hours)) + "% worse."));
   }
   if (NF){ const t = NF.test;
     box.appendChild(el("p", "note", "Why two places: crews launch at the north end, where the Sammamish River valley drains cold air onto the lake; the buoy is in the open water of the south half. "
-      + "From " + NF.since + " to " + NF.until + " the air by the river (CWOP station " + NF.station + ", Redmond) was saturated on " + Math.round(100 * t.observed_mean) + "% of dry practice hours, while the buoy model averaged " + Math.round(100 * t.page_mean) + "%, and the forecast ran about 1.5 °C too warm there on those mornings. "
-      + "The north-end line is the lake model recalibrated to those " + t.mornings + " mornings (tested a week at a time: error score " + t.brier.recalibrated_cv.toFixed(2) + ", against " + t.brier.page_as_is.toFixed(2) + " for the buoy model and " + t.brier.climatology_cv.toFixed(2) + " for the usual rate). "
+      + "From " + NF.since + " to " + NF.until + " the air by the river (CWOP station " + NF.station + ", Redmond) was saturated on " + Math.round(100 * (t.observed_mean_4_10 != null ? t.observed_mean_4_10 : t.observed_mean)) + "% of dry practice hours (4:00–11:00), while the buoy model averaged " + Math.round(100 * (t.page_mean_4_10 != null ? t.page_mean_4_10 : t.page_mean)) + "%, and the forecast ran about 1.5 °C too warm there on those mornings. "
+      + "The north-end line is the lake model recalibrated to every dry hour of those " + (t.days || t.mornings) + " days (tested a week at a time: error score " + t.brier.recalibrated_cv.toFixed(2) + ", against " + t.brier.page_as_is.toFixed(2) + " for the buoy model and " + t.brier.climatology_cv.toFixed(2) + " for the usual rate). "
       + "It is saturated air, which is not always thick fog: on 2 December dense fog lay on the field camera until about 8:20 while the air stayed saturated until 10:15; on 3 December the air was saturated but the camera showed only damp grey. "
-      + "The field camera is now measured every day to tell the two apart, and the line will be refitted on fog seen on the camera once a few weeks are in. Until then read a high number as: expect mist, and be ready for thick fog."));
+      + "The field camera is now measured every day, all day, to tell the two apart, and the line will be refitted on fog seen on the camera once a few weeks are in. Until then read a high number as: expect mist, and be ready for thick fog."));
   }
-  if (Lm && FOGINFO){ const lt = Lm.test.stage_B || Lm.test;
+  if (Lm && FOGINFO){ const lt = Lm.test, mh = lt.morning_hours, a = lt.all;
     box.appendChild(el("p", "note", "The open-water model: the lake fogs when the airports do not. In autumn the water stays warm while cold air drains off the hills and pools over it, and the water steams. "
-      + "It uses the lake's water temperature (King County's buoy), the forecast air and dew point, their mixing (Saunders' steam-fog criterion), the wind, the warm air aloft that traps the cold pool, cloud, and how damp the evening before was, "
-      + "calibrated on the buoy since 2023 (fog: saturated air on the water, confirmed in daylight by the sun dimming at the buoy while the airports stay clear). "
-      + "Tested on 2025-26: " + Math.round(100 * lt.skill_vs_airport_model) + "% better than an airport-trained model and " + Math.round(100 * lt.skill_vs_climatology) + "% better than the usual rate."));
+      + "It uses the lake's water temperature (King County's buoy), the forecast air and dew point, their mixing (Saunders' steam-fog criterion), the wind, the warm air aloft that traps the cold pool, cloud, how damp it was nine hours before, and the sun (how high, and how long it has been up or down), "
+      + "calibrated on the buoy since 2023 (fog: saturated air on the water, confirmed in daylight by the sun dimming at the buoy while the airports stay clear). It covers every hour. "
+      + "Tested on 2025-26: " + Math.round(100 * (1 - a.model / a.climatology_month_hour)) + "% better than the usual rate for the month and hour; on practice hours (3:00–11:00) "
+      + Math.round(100 * (1 - mh.all_hours_model / mh.climatology_month_hour)) + "% better, and as good as the morning-only model it replaced."));
     return;
   }
   const t = CFG.fog_model.test;
   box.appendChild(el("p", "note", "Chance of fog (visibility under 1 km), from the forecast's visibility, humidity, wind and low cloud and how damp the evening before was, calibrated on " + CFG.fog_model.airport
-    + "'s fog reports since 2023. Tested on 2025-2026: " + Math.round(100 * t.brier_skill_vs_climatology) + "% better than the usual rate for the month. The practice number is the largest hourly chance in the window (in the Sammamish backtest it scored as well as a full hour-to-hour model). "
+    + "'s fog reports since 2023, for 3:00–11:00. Tested on 2025-2026: " + Math.round(100 * t.brier_skill_vs_climatology) + "% better than the usual rate for the month. The practice number is the largest hourly chance in the window (in the Sammamish backtest it scored as well as a full hour-to-hour model). "
     + "It is trained on the airport's fog; the lake can fog when the airport does not, so treat \"possible\" as worth a look out of the window."));
 }
 async function loadWeather(){
@@ -644,7 +785,7 @@ function renderHours(){
       const s = routeState(r, h), [cls] = verdict(s.maxHs, s.gust), d = el("div", h === hour ? "sel" : null);
       const bar = el("span"); bar.style.height = Math.max(4, Math.min(40, s.maxHs * 120)) + "px"; bar.style.background = css("--" + cls);
       d.appendChild(bar); const t = new Date(WX[0].time[h]); d.appendChild(el("span", "num", t.getHours() === 0 ? t.toLocaleDateString(undefined, {weekday: "short"}) : String(t.getHours())));
-      d.title = hourLabel(h) + ": worst chop " + cm(s.maxHs); d.addEventListener("click", () => setHour(h)); hs.appendChild(d);
+      d.title = hourLabel(h) + ": worst chop " + cm(s.maxHs); d.addEventListener("click", () => { setHour(h); fogFollow(h); }); hs.appendChild(d);
     }
     row.appendChild(hs); box.appendChild(row);
   });
@@ -691,7 +832,7 @@ async function start(){
     document.getElementById("updated").textContent = "Could not load the forecast (" + e.message + "). Check the connection and reload.";
   }
 }
-document.getElementById("hour").addEventListener("input", e => setHour(Number(e.target.value)));
+document.getElementById("hour").addEventListener("input", e => { setHour(Number(e.target.value)); fogFollow(Number(e.target.value)); });
 document.getElementById("now").addEventListener("click", () => setHour(0));
 document.querySelectorAll("[data-layer]").forEach(b => b.addEventListener("click", () => { layer = b.dataset.layer;
   document.querySelectorAll("[data-layer]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); drawMap(); }));
