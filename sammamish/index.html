@@ -516,9 +516,15 @@ function fogRows(){
   const NF = CFG.north_fog;
   const raining = (NORTHNOW && NORTHNOW.rain) || (FOGAIR && /rain|drizzle|shower|snow/i.test(FOGAIR.text || ""));
   const now = Date.now();
+  // in the evening and night the river air against the lake tells the next morning (fog_window.py evening_gap):
+  // the north score for the coming 4:00-10:00 becomes k0 + k1 zn + k2 gap
+  const EG = NF && NF.evening_gap, hNow = Number(new Date(now).toLocaleString("en-US", {hour: "numeric", hour12: false, timeZone: TZ})) % 24;
+  const egOn = EG && NORTHNOW && NORTHNOW.gap != null && EG.issue_hours.includes(hNow);
+  const zN = (z, q) => { const zn = NF.a + NF.b * z;
+    return egOn && q.ms > now && q.ms - now <= 16 * HOUR_MS && q.hour >= EG.target_hours[0] && q.hour <= EG.target_hours[1] ? EG.k0 + EG.k1 * zn + EG.k2 * NORTHNOW.gap : zn; };
   if (NF) return [
     {key: "north", where: "North end, by the river (where crews launch)", short: "North end", what: "Fog", seed: 1000,
-     seq: FOG.map(q => Object.assign({}, q, {z: NF.a + NF.b * q.z, zm: q.zm.map(z => NF.a + NF.b * z)})),
+     seq: FOG.map(q => Object.assign({}, q, {z: zN(q.z, q), zm: q.zm.map(z => zN(z, q))})),
      start: {ms: now, fog: NORTHNOW && !raining && NORTHNOW.gap != null ? (NORTHNOW.fog ? 1 : 0) : null}},
     {key: "open", where: "Open water, south half (King County's buoy)", short: "Open water", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: OPENNOW ? OPENNOW.p : null}}];
   return [{key: "lake", where: "On the lake", short: "Lake", what: "Fog", seed: 2000, seq: FOG, start: {ms: now, fog: null}}];
@@ -645,6 +651,9 @@ function renderFog(airportNow){
            : NORTHNOW.fog ? "Saturated and much colder than the water, so the air steams as it drains over the lake: fog is there or forming. The north-end chances start from that. "
            : NORTHNOW.sat && NORTHNOW.gap != null ? "Saturated, but not cold enough against the water for steam fog (it takes about " + (NF.min_gap_c || 6) + " °C at this humidity): damp air or mist, not fog. The north-end chances start from that. "
            : NORTHNOW.sat ? "Saturated; the lake's temperature is not known, so the chances start from the forecast. " : "Not saturated. ")));
+      const EG = NF.evening_gap, hNow = Number(new Date().toLocaleString("en-US", {hour: "numeric", hour12: false, timeZone: TZ})) % 24;
+      if (EG && NORTHNOW.gap != null && EG.issue_hours.includes(hNow))
+        live.appendChild(document.createTextNode("From 7 pm to 4 am this gap also sets the next morning's north-end chances (4:00–11:00): the colder the river air against the lake overnight, the likelier fog at the launch. "));
     }
     const camLink = CFG.camera && CFG.camera.page;
     const a = el("a", null, "Marymoor RC field camera"); a.href = camLink || "https://mar-c.org/a/r/szz/rc/public?p265_type=C&p265_id=27185"; a.target = "_blank"; a.rel = "noopener";
@@ -710,6 +719,7 @@ function renderFog(airportNow){
       + "Saturation alone is not enough: the river station reads 99% on most calm nights. On the four mornings with the field camera, 2 to 5 December, it was saturated every time and fog came once, on 2 December, the only morning the air was 7 °C colder than the water (4 to 5.5 °C on the clear mornings). "
       + "From " + NF.since + " to " + NF.until + " that label marked " + Math.round(100 * (t.observed_mean_4_10 != null ? t.observed_mean_4_10 : t.observed_mean)) + "% of dry practice hours (4:00–11:00), most of them in October and November while the lake was still warm. "
       + "The north-end line is the lake model recalibrated to every dry hour of those " + (t.days || t.mornings) + " days (tested a week at a time: error score " + t.brier.recalibrated_cv.toFixed(2) + ", against " + t.brier.page_as_is.toFixed(2) + " for the buoy model and " + t.brier.climatology_cv.toFixed(2) + " for the usual rate). "
+      + (NF.evening_gap ? "In the evening the forecast cannot see the cold air pooling in the valley, so from 7 pm the river station's air against the lake is added to the next morning's north-end chances (tested a week at a time on the 5:00–7:30 window, issued at 9 pm: error score " + NF.evening_gap.window_5_730_issued_21h_cv.with_gap.toFixed(2) + " against " + NF.evening_gap.window_5_730_issued_21h_cv.north_score.toFixed(2) + " without it). " : "")
       + "The " + (NF.min_gap_c || 6) + " °C line is provisional: the field camera is measured every day, and the line will be refitted on fog seen on the camera once a few weeks are in."));
   }
   if (Lm && FOGINFO){ const lt = Lm.test, mh = lt.morning_hours, a = lt.all;

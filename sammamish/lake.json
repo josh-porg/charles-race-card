@@ -597,6 +597,7 @@
   },
   "since": "2026-10-11",
   "until": "2026-12-05",
+  "min_gap_c": 6.0,
   "label": "fog at the north end (north_end.fog): GW8062 (Redmond by the river) saturated (humidity >= 98%, wind <= 2 mph, no rain) and its air at least 6 C colder than the lake (steam fog, Saunders); every hour; interim, to be relabelled with the Marymoor RC field camera's fog once its record is long enough",
   "window_test_in_sample": {
    "5:00-7:30": {
@@ -768,7 +769,85 @@
     ]
    }
   },
-  "min_gap_c": 6.0
+  "evening_gap": {
+   "issue_hours": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    0,
+    1,
+    2,
+    3
+   ],
+   "target_hours": [
+    4,
+    10
+   ],
+   "k0": -2.9827,
+   "k1": 0.8482,
+   "k2": 0.4145,
+   "hours": 2741,
+   "brier_hours": {
+    "north_score": 0.1646,
+    "with_gap_cv": 0.1309
+   },
+   "by_issue_hour": {
+    "19": {
+     "hours": 305,
+     "north_score": 0.1645,
+     "with_gap_cv": 0.1535
+    },
+    "20": {
+     "hours": 305,
+     "north_score": 0.1645,
+     "with_gap_cv": 0.144
+    },
+    "21": {
+     "hours": 305,
+     "north_score": 0.1645,
+     "with_gap_cv": 0.136
+    },
+    "22": {
+     "hours": 305,
+     "north_score": 0.1645,
+     "with_gap_cv": 0.1305
+    },
+    "23": {
+     "hours": 305,
+     "north_score": 0.1645,
+     "with_gap_cv": 0.1284
+    },
+    "0": {
+     "hours": 304,
+     "north_score": 0.1648,
+     "with_gap_cv": 0.123
+    },
+    "1": {
+     "hours": 304,
+     "north_score": 0.1648,
+     "with_gap_cv": 0.1202
+    },
+    "2": {
+     "hours": 304,
+     "north_score": 0.1648,
+     "with_gap_cv": 0.1209
+    },
+    "3": {
+     "hours": 304,
+     "north_score": 0.1648,
+     "with_gap_cv": 0.1216
+    }
+   },
+   "window_5_730_issued_21h_cv": {
+    "mornings": 33,
+    "foggy": 19,
+    "north_score": 0.1838,
+    "with_gap": 0.1339
+   },
+   "note": "zn' = k0 + k1*zn + k2*gap, gap = lake minus GW8062 air (C) at the issue hour; for the next morning's 4-10 h only; provisional (about 50 mornings)"
+  }
  },
  "camera": {
   "id": "marymoor",
