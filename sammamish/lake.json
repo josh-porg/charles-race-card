@@ -847,6 +847,72 @@
     "with_gap": 0.1339
    },
    "note": "zn' = k0 + k1*zn + k2*gap, gap = lake minus GW8062 air (C) at the issue hour; for the next morning's 4-10 h only; provisional (about 50 mornings)"
+  },
+  "nowcast_shift": {
+   "s0": -1.8235,
+   "s1": 0.1422,
+   "s2": 0.4719,
+   "hours": 3,
+   "taper_to_h": 6,
+   "issue_hours": [
+    4,
+    9
+   ],
+   "fitted_on": {
+    "a": 1.5119,
+    "b": 0.9716
+   },
+   "test": {
+    "any_next_3h": {
+     "n": 238,
+     "page": 0.0951,
+     "shifted_cv": 0.0659,
+     "persistence": 0.0966
+    },
+    "any_next_3h_where_state_changes": {
+     "n": 62,
+     "page": 0.2661,
+     "shifted_cv": 0.2113,
+     "persistence": 0.371
+    },
+    "hour_1": {
+     "n": 228,
+     "page": 0.0821,
+     "shifted_cv": 0.065,
+     "persistence": 0.1009
+    },
+    "hour_1_where_state_changes": {
+     "n": 61,
+     "page": 0.2751,
+     "shifted_cv": 0.2179,
+     "persistence": 0.377
+    },
+    "hour_2": {
+     "n": 230,
+     "page": 0.1087,
+     "shifted_cv": 0.0798,
+     "persistence": 0.1826
+    },
+    "hour_2_where_state_changes": {
+     "n": 62,
+     "page": 0.3306,
+     "shifted_cv": 0.2176,
+     "persistence": 0.6774
+    },
+    "hour_3": {
+     "n": 228,
+     "page": 0.1219,
+     "shifted_cv": 0.094,
+     "persistence": 0.2675
+    },
+    "hour_3_where_state_changes": {
+     "n": 62,
+     "page": 0.3326,
+     "shifted_cv": 0.1825,
+     "persistence": 0.9839
+    }
+   },
+   "note": "the next 3 h of the north score: zn + s0 + s1 (gap - 5) + s2 d_gap3 (d_gap3 = the river air's fall over the last 3 h, C); the page tapers it to nothing by 6 h ahead (display only, not tested); refit after any fog_window.py run"
   }
  },
  "camera": {
