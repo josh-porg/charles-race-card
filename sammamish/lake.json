@@ -353,24 +353,24 @@
    "clear_x_sun"
   ],
   "coef": [
-   0.9406,
-   4.6645,
-   -0.0811,
-   -0.0733
+   0.9427,
+   4.666,
+   -0.0775,
+   -0.0751
   ],
-  "intercept": -1.9907,
+  "intercept": -1.9866,
   "test_2025_26_fog_season": {
    "5:00-7:30": {
-    "mornings": 365,
-    "foggy": 72,
+    "mornings": 366,
+    "foggy": 73,
     "brier_any": {
-     "chain": 0.0967,
-     "largest_hour": 0.0971,
-     "independent_hours": 0.1381,
-     "climatology": 0.1583
+     "chain": 0.0966,
+     "largest_hour": 0.097,
+     "independent_hours": 0.1377,
+     "climatology": 0.1597
     },
     "brier_last_hour": {
-     "chain": 0.0809
+     "chain": 0.0808
     },
     "reliability_any": [
      {
@@ -399,28 +399,28 @@
      },
      {
       "range": "75-100%",
-      "n": 20,
-      "forecast": 0.903,
-      "observed": 0.9
+      "n": 21,
+      "forecast": 0.898,
+      "observed": 0.905
      }
     ]
    },
    "8:30-10:30": {
-    "mornings": 365,
-    "foggy": 55,
+    "mornings": 367,
+    "foggy": 56,
     "brier_any": {
-     "chain": 0.0786,
-     "largest_hour": 0.0831,
-     "independent_hours": 0.0851,
-     "climatology": 0.128
+     "chain": 0.0783,
+     "largest_hour": 0.0834,
+     "independent_hours": 0.0848,
+     "climatology": 0.1293
     },
     "brier_last_hour": {
-     "chain": 0.0356
+     "chain": 0.0357
     },
     "reliability_any": [
      {
       "range": "0-10%",
-      "n": 238,
+      "n": 239,
       "forecast": 0.033,
       "observed": 0.042
      },
@@ -444,20 +444,20 @@
      },
      {
       "range": "75-100%",
-      "n": 17,
-      "forecast": 0.897,
-      "observed": 0.882
+      "n": 18,
+      "forecast": 0.892,
+      "observed": 0.889
      }
     ]
    },
    "16:00-18:00": {
-    "mornings": 365,
+    "mornings": 366,
     "foggy": 6,
     "brier_any": {
-     "chain": 0.0132,
+     "chain": 0.0131,
      "largest_hour": 0.017,
      "independent_hours": 0.0198,
-     "climatology": 0.0162
+     "climatology": 0.0161
     },
     "brier_last_hour": {
      "chain": 0.0132
@@ -465,7 +465,7 @@
     "reliability_any": [
      {
       "range": "0-10%",
-      "n": 352,
+      "n": 353,
       "forecast": 0.009,
       "observed": 0.011
      },
@@ -490,16 +490,16 @@
     ]
    },
    "21:00-23:00": {
-    "mornings": 364,
+    "mornings": 365,
     "foggy": 15,
     "brier_any": {
-     "chain": 0.0356,
-     "largest_hour": 0.0342,
-     "independent_hours": 0.0465,
-     "climatology": 0.0395
+     "chain": 0.0358,
+     "largest_hour": 0.0344,
+     "independent_hours": 0.0471,
+     "climatology": 0.0394
     },
     "brier_last_hour": {
-     "chain": 0.0344
+     "chain": 0.0346
     },
     "reliability_any": [
      {
@@ -516,9 +516,9 @@
      },
      {
       "range": "25-50%",
-      "n": 15,
-      "forecast": 0.374,
-      "observed": 0.133
+      "n": 16,
+      "forecast": 0.372,
+      "observed": 0.125
      },
      {
       "range": "50-75%",
@@ -540,231 +540,231 @@
  },
  "north_fog": {
   "station": "GW8062",
-  "a": 1.5119,
-  "b": 0.9716,
+  "a": 1.5886,
+  "b": 1.0,
   "test": {
-   "hours": 1088,
-   "saturated": 290,
-   "days": 56,
+   "hours": 1115,
+   "saturated": 306,
+   "days": 57,
    "brier": {
-    "recalibrated_cv": 0.1468,
-    "page_as_is": 0.1735,
-    "climatology_cv": 0.2052
+    "recalibrated_cv": 0.1452,
+    "page_as_is": 0.175,
+    "climatology_cv": 0.2083
    },
    "brier_practice_hours_4_10": {
-    "hours": 311,
-    "recalibrated_cv": 0.1807,
-    "page_as_is": 0.2236,
-    "climatology_cv": 0.2765
+    "hours": 319,
+    "recalibrated_cv": 0.1763,
+    "page_as_is": 0.222,
+    "climatology_cv": 0.2787
    },
    "reliability_cv": [
     {
      "range": "0-10%",
-     "n": 377,
-     "forecast": 0.041,
-     "observed": 0.037
+     "n": 384,
+     "forecast": 0.04,
+     "observed": 0.039
     },
     {
      "range": "10-25%",
-     "n": 279,
+     "n": 277,
      "forecast": 0.17,
-     "observed": 0.222
+     "observed": 0.217
     },
     {
      "range": "25-50%",
-     "n": 237,
-     "forecast": 0.358,
-     "observed": 0.371
+     "n": 239,
+     "forecast": 0.36,
+     "observed": 0.372
     },
     {
      "range": "50-75%",
-     "n": 117,
-     "forecast": 0.619,
-     "observed": 0.607
+     "n": 120,
+     "forecast": 0.621,
+     "observed": 0.608
     },
     {
      "range": "75-100%",
-     "n": 78,
-     "forecast": 0.855,
-     "observed": 0.705
+     "n": 95,
+     "forecast": 0.854,
+     "observed": 0.726
     }
    ],
-   "page_mean": 0.11,
-   "observed_mean": 0.267,
-   "mornings": 54,
-   "observed_mean_4_10": 0.408,
-   "page_mean_4_10": 0.197
+   "page_mean": 0.114,
+   "observed_mean": 0.274,
+   "mornings": 55,
+   "observed_mean_4_10": 0.42,
+   "page_mean_4_10": 0.205
   },
   "since": "2026-10-11",
-  "until": "2026-12-05",
+  "until": "2026-12-06",
   "min_gap_c": 6.0,
   "label": "fog at the north end (north_end.fog): GW8062 (Redmond by the river) saturated (humidity >= 98%, wind <= 2 mph, no rain) and its air at least 6 C colder than the lake (steam fog, Saunders); every hour; interim, to be relabelled with the Marymoor RC field camera's fog once its record is long enough",
   "window_test_in_sample": {
    "5:00-7:30": {
-    "mornings": 34,
-    "foggy": 20,
+    "mornings": 35,
+    "foggy": 21,
     "brier_any": {
-     "chain": 0.1784,
-     "largest_hour": 0.1711,
-     "independent_hours": 0.1958,
-     "climatology": 0.2422
+     "chain": 0.1744,
+     "largest_hour": 0.1664,
+     "independent_hours": 0.1907,
+     "climatology": 0.24
     },
     "brier_last_hour": {
-     "chain": 0.1822
+     "chain": 0.1775
     },
     "reliability_any": [
      {
       "range": "0-10%",
       "n": 3,
-      "forecast": 0.053,
+      "forecast": 0.051,
       "observed": 0.0
      },
      {
       "range": "10-25%",
       "n": 3,
-      "forecast": 0.169,
+      "forecast": 0.166,
       "observed": 0.0
      },
      {
       "range": "25-50%",
       "n": 5,
-      "forecast": 0.311,
+      "forecast": 0.312,
       "observed": 0.6
      },
      {
       "range": "50-75%",
-      "n": 8,
-      "forecast": 0.649,
-      "observed": 0.625
+      "n": 7,
+      "forecast": 0.647,
+      "observed": 0.714
      },
      {
       "range": "75-100%",
-      "n": 15,
-      "forecast": 0.911,
-      "observed": 0.8
+      "n": 17,
+      "forecast": 0.914,
+      "observed": 0.765
      }
     ]
    },
    "8:30-10:30": {
-    "mornings": 40,
-    "foggy": 19,
+    "mornings": 42,
+    "foggy": 20,
     "brier_any": {
-     "chain": 0.151,
-     "largest_hour": 0.165,
-     "independent_hours": 0.1683,
+     "chain": 0.1514,
+     "largest_hour": 0.1597,
+     "independent_hours": 0.1693,
      "climatology": 0.2494
     },
     "brier_last_hour": {
-     "chain": 0.1739
+     "chain": 0.1731
     },
     "reliability_any": [
      {
       "range": "0-10%",
       "n": 8,
-      "forecast": 0.042,
+      "forecast": 0.04,
       "observed": 0.0
      },
      {
       "range": "10-25%",
       "n": 3,
-      "forecast": 0.211,
+      "forecast": 0.21,
       "observed": 0.0
      },
      {
       "range": "25-50%",
-      "n": 9,
-      "forecast": 0.392,
-      "observed": 0.556
+      "n": 8,
+      "forecast": 0.382,
+      "observed": 0.5
      },
      {
       "range": "50-75%",
-      "n": 6,
-      "forecast": 0.596,
-      "observed": 0.333
+      "n": 8,
+      "forecast": 0.583,
+      "observed": 0.375
      },
      {
       "range": "75-100%",
-      "n": 14,
-      "forecast": 0.919,
-      "observed": 0.857
+      "n": 15,
+      "forecast": 0.93,
+      "observed": 0.867
      }
     ]
    },
    "16:00-18:00": {
-    "mornings": 44,
+    "mornings": 45,
     "foggy": 0,
     "brier_any": {
-     "chain": 0.0163,
-     "largest_hour": 0.0463,
-     "independent_hours": 0.0801,
+     "chain": 0.0175,
+     "largest_hour": 0.0489,
+     "independent_hours": 0.0835,
      "climatology": 0.0
     },
     "brier_last_hour": {
-     "chain": 0.0149
+     "chain": 0.0161
     },
     "reliability_any": [
      {
       "range": "0-10%",
       "n": 37,
-      "forecast": 0.031,
+      "forecast": 0.03,
       "observed": 0.0
      },
      {
       "range": "10-25%",
-      "n": 4,
-      "forecast": 0.199,
+      "n": 5,
+      "forecast": 0.203,
       "observed": 0.0
      },
      {
       "range": "25-50%",
       "n": 3,
-      "forecast": 0.399,
+      "forecast": 0.41,
       "observed": 0.0
      }
     ]
    },
    "21:00-23:00": {
-    "mornings": 43,
-    "foggy": 18,
+    "mornings": 44,
+    "foggy": 19,
     "brier_any": {
-     "chain": 0.2071,
-     "largest_hour": 0.1985,
-     "independent_hours": 0.1843,
-     "climatology": 0.2434
+     "chain": 0.2028,
+     "largest_hour": 0.1955,
+     "independent_hours": 0.1805,
+     "climatology": 0.2454
     },
     "brier_last_hour": {
-     "chain": 0.1942
+     "chain": 0.1901
     },
     "reliability_any": [
      {
       "range": "0-10%",
       "n": 7,
-      "forecast": 0.047,
+      "forecast": 0.045,
       "observed": 0.143
      },
      {
       "range": "10-25%",
       "n": 13,
-      "forecast": 0.158,
+      "forecast": 0.155,
       "observed": 0.308
      },
      {
       "range": "25-50%",
-      "n": 14,
-      "forecast": 0.366,
-      "observed": 0.429
+      "n": 13,
+      "forecast": 0.359,
+      "observed": 0.385
      },
      {
       "range": "50-75%",
-      "n": 4,
-      "forecast": 0.583,
-      "observed": 0.75
+      "n": 5,
+      "forecast": 0.576,
+      "observed": 0.8
      },
      {
       "range": "75-100%",
-      "n": 5,
+      "n": 6,
       "forecast": 0.861,
-      "observed": 0.8
+      "observed": 0.833
      }
     ]
    }
@@ -785,73 +785,73 @@
     4,
     10
    ],
-   "k0": -2.9827,
-   "k1": 0.8482,
-   "k2": 0.4145,
-   "hours": 2741,
+   "k0": -2.9816,
+   "k1": 0.8725,
+   "k2": 0.4175,
+   "hours": 2813,
    "brier_hours": {
-    "north_score": 0.1646,
-    "with_gap_cv": 0.1309
+    "north_score": 0.1611,
+    "with_gap_cv": 0.1286
    },
    "by_issue_hour": {
     "19": {
-     "hours": 305,
-     "north_score": 0.1645,
-     "with_gap_cv": 0.1535
+     "hours": 313,
+     "north_score": 0.161,
+     "with_gap_cv": 0.1496
     },
     "20": {
-     "hours": 305,
-     "north_score": 0.1645,
-     "with_gap_cv": 0.144
+     "hours": 313,
+     "north_score": 0.161,
+     "with_gap_cv": 0.1411
     },
     "21": {
-     "hours": 305,
-     "north_score": 0.1645,
-     "with_gap_cv": 0.136
+     "hours": 313,
+     "north_score": 0.161,
+     "with_gap_cv": 0.1336
     },
     "22": {
-     "hours": 305,
-     "north_score": 0.1645,
-     "with_gap_cv": 0.1305
+     "hours": 313,
+     "north_score": 0.161,
+     "with_gap_cv": 0.1283
     },
     "23": {
-     "hours": 305,
-     "north_score": 0.1645,
-     "with_gap_cv": 0.1284
+     "hours": 313,
+     "north_score": 0.161,
+     "with_gap_cv": 0.1265
     },
     "0": {
-     "hours": 304,
-     "north_score": 0.1648,
-     "with_gap_cv": 0.123
+     "hours": 312,
+     "north_score": 0.1613,
+     "with_gap_cv": 0.1213
     },
     "1": {
-     "hours": 304,
-     "north_score": 0.1648,
-     "with_gap_cv": 0.1202
+     "hours": 312,
+     "north_score": 0.1613,
+     "with_gap_cv": 0.1183
     },
     "2": {
-     "hours": 304,
-     "north_score": 0.1648,
-     "with_gap_cv": 0.1209
+     "hours": 312,
+     "north_score": 0.1613,
+     "with_gap_cv": 0.1189
     },
     "3": {
-     "hours": 304,
-     "north_score": 0.1648,
-     "with_gap_cv": 0.1216
+     "hours": 312,
+     "north_score": 0.1613,
+     "with_gap_cv": 0.1196
     }
    },
    "window_5_730_issued_21h_cv": {
-    "mornings": 33,
-    "foggy": 19,
-    "north_score": 0.1838,
-    "with_gap": 0.1339
+    "mornings": 34,
+    "foggy": 20,
+    "north_score": 0.1795,
+    "with_gap": 0.1301
    },
    "note": "zn' = k0 + k1*zn + k2*gap, gap = lake minus GW8062 air (C) at the issue hour; for the next morning's 4-10 h only; provisional (about 50 mornings)"
   },
   "nowcast_shift": {
-   "s0": -1.8235,
-   "s1": 0.1422,
-   "s2": 0.4719,
+   "s0": -1.8268,
+   "s1": 0.1434,
+   "s2": 0.4733,
    "hours": 3,
    "taper_to_h": 6,
    "issue_hours": [
@@ -859,57 +859,57 @@
     9
    ],
    "fitted_on": {
-    "a": 1.5119,
-    "b": 0.9716
+    "a": 1.5886,
+    "b": 1.0
    },
    "test": {
     "any_next_3h": {
-     "n": 238,
-     "page": 0.0951,
-     "shifted_cv": 0.0659,
-     "persistence": 0.0966
+     "n": 246,
+     "page": 0.0935,
+     "shifted_cv": 0.0612,
+     "persistence": 0.0935
     },
     "any_next_3h_where_state_changes": {
-     "n": 62,
-     "page": 0.2661,
-     "shifted_cv": 0.2113,
-     "persistence": 0.371
+     "n": 63,
+     "page": 0.2622,
+     "shifted_cv": 0.1984,
+     "persistence": 0.3651
     },
     "hour_1": {
-     "n": 228,
-     "page": 0.0821,
-     "shifted_cv": 0.065,
-     "persistence": 0.1009
+     "n": 236,
+     "page": 0.0801,
+     "shifted_cv": 0.0601,
+     "persistence": 0.0975
     },
     "hour_1_where_state_changes": {
-     "n": 61,
-     "page": 0.2751,
-     "shifted_cv": 0.2179,
-     "persistence": 0.377
+     "n": 62,
+     "page": 0.2711,
+     "shifted_cv": 0.2046,
+     "persistence": 0.371
     },
     "hour_2": {
-     "n": 230,
-     "page": 0.1087,
-     "shifted_cv": 0.0798,
-     "persistence": 0.1826
+     "n": 238,
+     "page": 0.1068,
+     "shifted_cv": 0.0737,
+     "persistence": 0.1765
     },
     "hour_2_where_state_changes": {
-     "n": 62,
-     "page": 0.3306,
-     "shifted_cv": 0.2176,
-     "persistence": 0.6774
+     "n": 63,
+     "page": 0.3271,
+     "shifted_cv": 0.2053,
+     "persistence": 0.6667
     },
     "hour_3": {
-     "n": 228,
-     "page": 0.1219,
-     "shifted_cv": 0.094,
-     "persistence": 0.2675
+     "n": 236,
+     "page": 0.121,
+     "shifted_cv": 0.0879,
+     "persistence": 0.2627
     },
     "hour_3_where_state_changes": {
-     "n": 62,
-     "page": 0.3326,
-     "shifted_cv": 0.1825,
-     "persistence": 0.9839
+     "n": 63,
+     "page": 0.3343,
+     "shifted_cv": 0.1756,
+     "persistence": 0.9841
     }
    },
    "note": "the next 3 h of the north score: zn + s0 + s1 (gap - 5) + s2 d_gap3 (d_gap3 = the river air's fall over the last 3 h, C); the page tapers it to nothing by 6 h ahead (display only, not tested); refit after any fog_window.py run"
