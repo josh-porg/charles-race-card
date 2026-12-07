@@ -114,5 +114,249 @@
   "rms": 1.384,
   "windy_raw": 2.04,
   "windy": 1.75
+ },
+ "live": {
+  "method": "anomaly",
+  "fitted": "2026-12-07T12:15-08:00",
+  "period": "2026-10-15 to 2026-12-07",
+  "target": "buoy",
+  "floor_ms": 1.0,
+  "clamp": [
+   0.3,
+   3.0
+  ],
+  "fade_h": [
+   6,
+   8
+  ],
+  "stuck_rule": "readings in the last 3 h all under 0.05 m/s while the forecast there is >= 2.5 m/s: skipped",
+  "guarded_out": [
+   "GW1372"
+  ],
+  "backtest": {
+   "page stations": {
+    "1": {
+     "forecast_only": 1.221,
+     "corrected": 1.129,
+     "hours": 1258
+    },
+    "2": {
+     "forecast_only": 1.221,
+     "corrected": 1.145,
+     "hours": 1257
+    },
+    "3": {
+     "forecast_only": 1.222,
+     "corrected": 1.158,
+     "hours": 1256
+    },
+    "4": {
+     "forecast_only": 1.222,
+     "corrected": 1.169,
+     "hours": 1255
+    },
+    "5": {
+     "forecast_only": 1.223,
+     "corrected": 1.174,
+     "hours": 1254
+    },
+    "6": {
+     "forecast_only": 1.223,
+     "corrected": 1.183,
+     "hours": 1253
+    }
+   },
+   "page stations + extra": {
+    "1": {
+     "forecast_only": 1.221,
+     "corrected": 1.098,
+     "hours": 1258
+    },
+    "2": {
+     "forecast_only": 1.221,
+     "corrected": 1.117,
+     "hours": 1257
+    },
+    "3": {
+     "forecast_only": 1.222,
+     "corrected": 1.134,
+     "hours": 1256
+    },
+    "4": {
+     "forecast_only": 1.222,
+     "corrected": 1.152,
+     "hours": 1255
+    },
+    "5": {
+     "forecast_only": 1.223,
+     "corrected": 1.16,
+     "hours": 1254
+    },
+    "6": {
+     "forecast_only": 1.223,
+     "corrected": 1.173,
+     "hours": 1253
+    }
+   }
+  },
+  "chosen": "page stations + extra",
+  "gain": {
+   "1": 0.101,
+   "2": 0.085,
+   "3": 0.072,
+   "4": 0.057,
+   "5": 0.052,
+   "6": 0.041
+  },
+  "stations": {
+   "DW3422": {
+    "siting": 0.2556,
+    "sd": 0.4989,
+    "mean_ms": 0.489,
+    "hours": 1257,
+    "name": "Kirkland, 14 km west (wind reference)",
+    "lat": 47.70583000000005,
+    "lon": -122.19382999999999,
+    "factor16": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "EW8450": {
+    "siting": 0.2838,
+    "sd": 0.6463,
+    "mean_ms": 0.666,
+    "hours": 1192,
+    "name": "Sammamish plateau, east, 120 m above the lake",
+    "lat": 47.583,
+    "lon": -122.03867,
+    "factor16": [
+     0.452,
+     0.479,
+     0.534,
+     0.559,
+     0.583,
+     0.587,
+     0.663,
+     0.772,
+     0.776,
+     0.757,
+     0.926,
+     0.945,
+     0.975,
+     0.693,
+     0.536,
+     0.44
+    ]
+   },
+   "GW8062": {
+    "siting": 0.5818,
+    "sd": 0.7091,
+    "mean_ms": 1.019,
+    "hours": 1222,
+    "name": "Redmond, by the river 800 m north of the lake",
+    "lat": 47.66067,
+    "lon": -122.10567,
+    "factor16": [
+     0.737,
+     0.678,
+     0.657,
+     0.665,
+     0.644,
+     0.665,
+     0.92,
+     1.0,
+     0.934,
+     0.846,
+     0.772,
+     0.68,
+     0.691,
+     0.72,
+     0.744,
+     0.727
+    ]
+   },
+   "KCSAMM": {
+    "siting": 1.0526,
+    "sd": 1.2171,
+    "lag": "90-150 min",
+    "factor16_anemometer": true
+   }
+  },
+  "beta": {
+   "1": {
+    "DW3422": 0.3102,
+    "EW8450": -0.1404,
+    "GW8062": 0.0173,
+    "KCSAMM": 0.2349
+   },
+   "2": {
+    "DW3422": 0.2983,
+    "EW8450": -0.1682,
+    "GW8062": 0.0172,
+    "KCSAMM": 0.1795
+   },
+   "3": {
+    "DW3422": 0.2644,
+    "EW8450": -0.1932,
+    "GW8062": 0.0227,
+    "KCSAMM": 0.1436
+   },
+   "4": {
+    "DW3422": 0.2275,
+    "EW8450": -0.1919,
+    "GW8062": 0.0383,
+    "KCSAMM": 0.0928
+   },
+   "5": {
+    "DW3422": 0.2216,
+    "EW8450": -0.1951,
+    "GW8062": 0.0675,
+    "KCSAMM": 0.0207
+   },
+   "6": {
+    "DW3422": 0.1906,
+    "EW8450": -0.1993,
+    "GW8062": 0.0715,
+    "KCSAMM": -0.0139
+   }
+  },
+  "target_point": {
+   "lat": 47.58167,
+   "lon": -122.09,
+   "factor16": [
+    1.0,
+    0.723,
+    0.633,
+    0.601,
+    0.673,
+    0.82,
+    1.0,
+    1.0,
+    0.894,
+    0.771,
+    0.784,
+    0.891,
+    0.903,
+    0.879,
+    0.937,
+    1.0
+   ],
+   "anemometer": 1.1252
+  }
  }
 }

@@ -42,6 +42,11 @@
    "lat": 47.58167,
    "lon": -122.09,
    "source": "kingcounty"
+  },
+  "DW3422": {
+   "name": "Kirkland, 14 km west (wind reference)",
+   "lat": 47.70583000000005,
+   "lon": -122.19382999999999
   }
  }
 }

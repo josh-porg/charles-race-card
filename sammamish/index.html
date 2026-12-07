@@ -825,6 +825,9 @@ function forecastAt(lat, lon, t, field){
 // weighted by how much that station improved the next hour in the backtest; fades over tau hours
 function nowcast(list){
   if (!CAL) return null;
+  const LV = CAL.live;
+  if (LV && LV.method === "off") return null;
+  if (LV && LV.method === "anomaly") return nowcastAnomaly(list, LV);
   const now = Date.now(); let lw = 0, ls = 0; const used = [];
   list.forEach(st => {
     const c = CAL.stations[st.id], w = (CAL.weights || {})[st.id] || 0;
@@ -840,11 +843,50 @@ function nowcast(list){
   if (lw < 0.2) return null;
   return {ratio: Math.exp(ls / lw), stations: used, at: now};
 }
+// the live correction since 2026-12-07 (calibration.json "live", research/lakes/live_correction.py; STRUCTURAL_ISSUES S22):
+// each station's last hour (the buoy's readings 90-150 min old) against what the page's forecast expects there, in units of
+// its own spread; their weighted sum, one set of weights per hour ahead, fitted to predict the open water's wind at the
+// buoy; applied to the whole lake as a ratio, fading back to the forecast between 6 and 8 hours ahead
+function nowcastAnomaly(list, LV){
+  const tp = LV.target_point; if (!tp) return null;
+  const now = Date.now(), A = {}, used = [];
+  list.forEach(st => {
+    const c = LV.stations[st.id]; if (!c || !st.obs.length || st.via === "nws") return;
+    const hourly = st.source === "kingcounty" || /buoy/i.test(st.name), lo = hourly ? 90 : 0, hi = hourly ? 150 : 65;
+    const sel = st.obs.filter(o => now - o.t >= lo * 60000 && now - o.t < hi * 60000); if (sel.length < (hourly ? 1 : 2)) return;
+    const tm = sel.reduce((a, o) => a + o.t, 0) / sel.length, lat = c.lat != null ? c.lat : st.lat, lon = c.lon != null ? c.lon : st.lon;
+    const fc = forecastAt(lat, lon, tm), fd = forecastAt(lat, lon, tm, "dir"); if (fc == null) return;
+    if (!hourly){                                    // stuck-sensor guard: calm for 3 h while the forecast there is breezy
+      const last3 = st.obs.filter(o => now - o.t < 3 * 3600e3);
+      if (last3.length >= 4 && last3.every(o => o.speed < 0.05) && fc >= 2.5) return;
+    }
+    const expct = hourly ? c.siting * pick(tp.factor16, fd) * fc / tp.anemometer : c.siting * pick(c.factor16, fd) * fc;
+    A[st.id] = (sel.reduce((a, o) => a + o.speed, 0) / sel.length - expct) / c.sd; used.push(st.name);
+  });
+  if (!used.length) return null;
+  const leads = Object.keys(LV.beta).map(Number).sort((a, b) => a - b);
+  const delta = L => Object.entries(LV.beta[String(L)]).reduce((a, [id, b]) => a + b * (A[id] || 0), 0);
+  const D = leads.map(delta);
+  const k = t => {                                   // ratio for forecast time t (ms)
+    const ahead = (t - now) / 3600e3, f0 = LV.fade_h[0], f1 = LV.fade_h[1];
+    if (ahead >= f1) return 1;
+    let d;
+    if (ahead <= leads[0]) d = D[0];
+    else if (ahead >= leads[leads.length - 1]) d = D[D.length - 1];
+    else { const i = leads.findIndex(L => L >= ahead), w = (ahead - leads[i - 1]) / (leads[i] - leads[i - 1]); d = D[i - 1] * (1 - w) + D[i] * w; }
+    const fT = forecastAt(tp.lat, tp.lon, t), dT = forecastAt(tp.lat, tp.lon, t, "dir"); if (fT == null || dT == null) return 1;
+    const P = pick(tp.factor16, dT) * fT / tp.anemometer;
+    let r = Math.min(LV.clamp[1], Math.max(LV.clamp[0], 1 + d / Math.max(P, LV.floor_ms)));
+    if (ahead > f0) r = 1 + (r - 1) * (f1 - ahead) / (f1 - f0);
+    return r;
+  };
+  return {method: "anomaly", k, ratio: k(now + 3600e3), ratio3: k(now + 3 * 3600e3), stations: used, at: now};
+}
 function applyNowcast(){
   WX = WXRAW.map(p => Object.assign({}, p));
   if (!NOW || !useLive) return;
   const now = Date.now();
-  WX = WXRAW.map(p => { const k = p.time.map(t => { const ahead = Math.max(0, (new Date(t).getTime() - now) / 3600e3); return 1 + (NOW.ratio - 1) * Math.exp(-ahead / CAL.tau_h); });
+  WX = WXRAW.map(p => { const k = p.time.map(t => { if (NOW.k) return NOW.k(new Date(t).getTime()); const ahead = Math.max(0, (new Date(t).getTime() - now) / 3600e3); return 1 + (NOW.ratio - 1) * Math.exp(-ahead / CAL.tau_h); });
     return Object.assign({}, p, {speed: p.speed.map((x, i) => x * k[i]), gust: p.gust.map((x, i) => x * k[i])}); });
 }
 function renderStations(list){
@@ -864,7 +906,8 @@ function renderStations(list){
     const tr = el("tr"); tr.appendChild(el("td", null, st.name));
     if (!st.obs.length){ const td = el("td", "note", st.error ? "not reachable" : "no recent wind reports"); td.colSpan = 6; tr.appendChild(td); t.appendChild(tr); return; }
     const o = st.obs[0], recent = st.obs.filter(x => o.t - x.t < (st.source === "kingcounty" ? 5 : 65) * 60000), mean = recent.reduce((a, b) => a + b.speed, 0) / recent.length;
-    const c = CAL && CAL.stations[st.id], fc = forecastAt(st.lat, st.lon, o.t), fd = forecastAt(st.lat, st.lon, o.t, "dir");
+    const lv = CAL && CAL.live && CAL.live.method === "anomaly" && CAL.live.stations[st.id] && st.source !== "kingcounty" ? CAL.live.stations[st.id] : null;
+    const c = lv || (CAL && CAL.stations[st.id]), fc = forecastAt(st.lat, st.lon, o.t), fd = forecastAt(st.lat, st.lon, o.t, "dir");
     const expct = c && fc != null ? c.siting * pick(c.factor16, fd) * fc : null;
     const ago = Math.round((Date.now() - o.t) / 60000);
     tr.appendChild(el("td", "n", ago < 90 ? ago + " min ago" : (ago / 60).toFixed(1) + " h ago"));
@@ -879,7 +922,19 @@ function renderStations(list){
   });
   tw.appendChild(t); box.appendChild(tw);
   const p = el("p", "note");
-  if (NOW){
+  const LV = CAL && CAL.live;
+  if (NOW && NOW.method === "anomaly"){
+    const g = LV.gain || {};
+    p.textContent = "Live correction from " + NOW.stations.join(", ") + ": the open water is expected to run at " + Math.round(100 * NOW.ratio) + "% of the forecast in the next hour and "
+      + Math.round(100 * NOW.ratio3) + "% in three hours. " + (useLive ? "The page's next hours are adjusted, fading back to the plain forecast by " + LV.fade_h[1] + " hours ahead. " : "Not applied. ")
+      + "Fitted to predict the wind King County's buoy measures on the open water (" + LV.period + "); tested week by week, it cut the buoy's wind error by " + Math.round(100 * (g["1"] || 0)) + "% an hour ahead and "
+      + Math.round(100 * (g["3"] || 0)) + "% three hours ahead." + (LV.guarded_out && LV.guarded_out.length ? " Left out: stations whose anemometers read almost nothing (" + LV.guarded_out.join(", ") + ")." : "");
+    const b = el("button", null, useLive ? "Show the plain forecast" : "Apply the live correction"); b.type = "button"; b.style.marginLeft = "8px";
+    b.addEventListener("click", () => { useLive = !useLive; applyNowcast(); setHour(hour); renderStations(list); });
+    p.appendChild(b);
+  } else if (LV && LV.method === "off"){
+    p.textContent = "No live correction on this lake: in a backtest (" + LV.period + ") the lakeside stations did not improve the next hours' wind (some anemometers read almost nothing, others are sheltered), so the page shows the plain forecast. The table is for reference.";
+  } else if (NOW){
     const gains = Object.values(CAL.weights || {}).filter(x => x > 0);
     p.textContent = "Live correction: the lake is running at " + Math.round(100 * NOW.ratio) + "% of the forecast right now (" + NOW.stations.join(", ") + "). "
       + (useLive ? "The next three hours on this page are adjusted, fading back to the forecast after that. " : "Not applied. ")
@@ -892,7 +947,7 @@ function renderStations(list){
   }
   box.appendChild(p);
   if (CAL && CAL.buoy) box.appendChild(el("p", "note", "The forecast on this page is corrected to the open water: King County's buoy measured the lake's wind for " + CAL.buoy.hours.toLocaleString() + " hours in 2023-2026. Tested on 2025-2026 after fitting on 2023-2024, the correction cut the wind error from " + CAL.buoy.raw_rms + " to " + CAL.buoy.rms + " m/s, and on windy hours from " + CAL.buoy.windy_raw + " to " + CAL.buoy.windy + " m/s. The buoy reports hourly, about an hour and a half late."));
-  if (CAL) box.appendChild(el("p", "note", "Calibrated on " + CAL.station_hours + " windy hours at the lake-level stations, with each station's own exposure and the lake model's hill shelter (strength " + CAL.alpha + "); stations that did not improve the next hour carry no weight in the live correction."));
+  if (CAL && !CAL.live) box.appendChild(el("p", "note", "Calibrated on " + CAL.station_hours + " windy hours at the lake-level stations, with each station's own exposure and the lake model's hill shelter (strength " + CAL.alpha + "); stations that did not improve the next hour carry no weight in the live correction."));
 }
 function hourLabel(h){ const t = new Date(WX[0].time[h]); return t.toLocaleString(undefined, {weekday: "short", hour: "numeric"}); }
 
