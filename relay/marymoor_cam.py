@@ -6,7 +6,9 @@ one frame every 2 minutes, midnight to midnight, replaced each night about 23:17
 across the model airfield in Marymoor Park, about 1 km north of the lake: grass in front, a treeline a few hundred
 metres off, hills several kilometres behind. Fog hides the far hills first, then the treeline; the near grass stays
 sharp. So for every 10 minutes of the day (03:00 to 11:00 until 3 December 2026) this measures, on the grey image:
-* contrast of the treeline against the sky (Koschmieder: apparent contrast falls as exp(-3.9 d / visibility));
+* contrast of the treeline against the sky (Koschmieder: apparent contrast falls as exp(-3.9 d / visibility)), and
+  since 2026-12-09 of the hills behind it (the edge of the Sammamish Plateau): hills fading first, treeline still sharp,
+  is fog or cloud on the high ground before it reaches the field;
 * sharpness (variance of the Laplacian) of the horizon band, the far field and the near field, and the ratio
   horizon / near (lens droplets and darkness blur both; fog blurs the far one first);
 * brightness and colour saturation (the camera switches to grey infrared at night).
@@ -31,7 +33,7 @@ PT = ZoneInfo("America/Los_Angeles")
 STEP_S, LAST_BEFORE_MODIFIED_S = 120, 266
 BANDS = dict(sky_l=(90, 140, 0, 200), sky_r=(90, 140, 640, 848), horizon=(150, 185, 0, 848), tree=(178, 200, 0, 848),
              far=(205, 260, 150, 750), near=(300, 400, 100, 500))         # (y0, y1, x0, x1) on the 848x480 frame
-FIELDS = ["t_local", "frame", "lum", "sat", "sky", "tree", "c_tree", "sharp_horizon", "sharp_far", "sharp_near", "ratio_horizon_near", "ratio_far_near"]
+FIELDS = ["t_local", "frame", "lum", "sat", "sky", "tree", "c_tree", "hills", "c_hills", "sharp_horizon", "sharp_far", "sharp_near", "ratio_horizon_near", "ratio_far_near"]
 
 
 def fetch(dest):
@@ -54,8 +56,9 @@ def measure(frame):
     band = lambda k, a=g: a[BANDS[k][0]:BANDS[k][1], BANDS[k][2]:BANDS[k][3]]       # noqa: E731
     sky = float(np.median(np.concatenate([band("sky_l").ravel(), band("sky_r").ravel()])))
     tree = float(np.median(band("tree")))
+    hills = float(np.median(band("horizon")))          # the hills behind the treeline (the plateau's edge), since 2026-12-09
     sh = {k: float(band(k, lap).var()) for k in ("horizon", "far", "near")}
-    return dict(lum=round(float(g.mean()), 2), sat=round(sat, 2), sky=round(sky, 1), tree=round(tree, 1), c_tree=round((sky - tree) / max(sky, 1.0), 4),
+    return dict(lum=round(float(g.mean()), 2), sat=round(sat, 2), sky=round(sky, 1), tree=round(tree, 1), c_tree=round((sky - tree) / max(sky, 1.0), 4), hills=round(hills, 1), c_hills=round((sky - hills) / max(sky, 1.0), 4),
                 sharp_horizon=round(sh["horizon"], 2), sharp_far=round(sh["far"], 2), sharp_near=round(sh["near"], 2),
                 ratio_horizon_near=round(sh["horizon"] / max(sh["near"], 1e-3), 4), ratio_far_near=round(sh["far"] / max(sh["near"], 1e-3), 4)), f
 
