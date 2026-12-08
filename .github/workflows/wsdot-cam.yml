@@ -1,0 +1,53 @@
+# Lake Sammamish fog: record WSDOT's SR 520 cameras by the lake every 10 minutes (relay/wsdot_cam.py) and keep only
+# the numbers and a small strip of the far view as sammamish/wsdot/<camera>/<date>.csv on the lakes-data branch.
+# WSDOT keeps no archive, so the history is built by recording. GitHub runs scheduled jobs only a few times a day, so
+# each run records for about 5 h 40 min, publishing every hour, and then starts the next run itself; the schedule
+# below only restarts the chain if it breaks. Records September-March only (the fog season); other months each run
+# exits at once and the chain stops until the schedule picks it up again.
+# To stop it: disable "WSDOT lake cameras" in the repository's Actions tab (the chain cannot start a disabled
+# workflow), or `gh workflow disable wsdot-cam.yml -R josh-porg/charles-race-card`, or delete this file.
+name: WSDOT lake cameras
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: wsdot-cam
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Fog season?
+        id: season
+        run: |
+          m=$(TZ=America/Los_Angeles date +%-m)
+          if [ "$m" -ge 9 ] || [ "$m" -le 3 ]; then echo "on=yes" >> "$GITHUB_OUTPUT"; else echo "on=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.season.outputs.on == 'yes'
+        with:
+          path: main
+      - name: Record
+        if: steps.season.outputs.on == 'yes'
+        run: |
+          pip install --quiet opencv-python-headless numpy
+          git clone --quiet --depth 1 --branch lakes-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          cat > publish.sh <<'EOF'
+          cd "$GITHUB_WORKSPACE/data" || exit 0
+          git config user.name "lakes-relay"; git config user.email "lakes-relay@users.noreply.github.com"
+          git add -A sammamish/wsdot
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "WSDOT cameras $(TZ=America/Los_Angeles date '+%F %H:%M')"
+          for i in 1 2 3; do git pull --quiet --rebase -X theirs origin lakes-data && git push --quiet origin HEAD:lakes-data && exit 0; sleep 10; done
+          EOF
+          python3 main/relay/wsdot_cam.py data/sammamish 340 "bash $GITHUB_WORKSPACE/publish.sh"
+          bash publish.sh
+      - name: Start the next run
+        if: steps.season.outputs.on == 'yes' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run wsdot-cam.yml -R ${{ github.repository }} --ref ${{ github.ref_name }}

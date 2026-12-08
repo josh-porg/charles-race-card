@@ -11,7 +11,7 @@ sharp. So for every 10 minutes of the day (03:00 to 11:00 until 3 December 2026)
   horizon / near (lens droplets and darkness blur both; fog blurs the far one first);
 * brightness and colour saturation (the camera switches to grey infrared at night).
 It saves only those numbers, as camera/<date>.csv in OUTDIR (the sammamish folder of the lakes-data branch), plus a
-small strip of the horizon band for 03:00-11:00 (no people can be made out at that distance) for checking labels later.
+small strip of the horizon band every 10 minutes, the whole day since 2026-12-09 (03:00-11:00 before; no people can be made out at that distance) for checking labels later.
 No images of the near field are kept. Standard library plus opencv-python-headless and numpy.
 
 Timing: the video carries no clock but the one burnt into the picture. The last frame is about 4.4 minutes before
@@ -60,7 +60,7 @@ def measure(frame):
                 ratio_horizon_near=round(sh["horizon"] / max(sh["near"], 1e-3), 4), ratio_far_near=round(sh["far"] / max(sh["near"], 1e-3), 4)), f
 
 
-def process(video, modified, outdir, every_min=10, hours=(0, 24), strip_hours=(3, 11)):
+def process(video, modified, outdir, every_min=10, hours=(0, 24), strip_hours=(0, 24)):
     v = cv2.VideoCapture(video)
     n = int(v.get(cv2.CAP_PROP_FRAME_COUNT))
     last = modified - timedelta(seconds=LAST_BEFORE_MODIFIED_S)
