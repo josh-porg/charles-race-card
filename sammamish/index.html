@@ -34,6 +34,7 @@ p{margin:0;max-width:70ch}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--calm);display:inline-block}
 .alerts{display:flex;flex-direction:column;gap:8px}
 .alert{background:var(--card);border:1px solid var(--off);border-left-width:5px;border-radius:10px;padding:10px 14px}
+.warn{border-left:4px solid var(--off);padding-left:10px}
 .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
 @media (max-width:760px){.routes{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -650,6 +651,23 @@ function renderFog(airportNow){
   const NF = CFG.north_fog;
   // rain saturates the air too: a saturated reading in rain says nothing about fog (the north-end line was fitted on dry hours)
   const raining = (NORTHNOW && NORTHNOW.rain) || (airportNow && /rain|drizzle|shower|snow/i.test(airportNow.text || ""));
+  // cloud on the hills: a cloud base at or under the plateau's height came before most of the airport's fog onsets
+  // (fog coming down rather than building up from the valley floor; lake.json fog.cloud_warning, research/lakes/sammamish/stratus_lowering.py)
+  const CW = CFG.fog && CFG.fog.cloud_warning;
+  if (CW && airportNow && airportNow.clouds){
+    const base = airportNow.clouds.filter(c => ["BKN", "OVC", "VV"].includes(c.amount) && c.base && c.base.value != null).reduce((m, c) => Math.min(m, c.base.value * 3.2808), Infinity);
+    const hh = Number(new Date().toLocaleString("en-US", {hour: "numeric", hour12: false, timeZone: TZ})) % 24;
+    const fogAir = (airportNow.vis != null && airportNow.vis < 1000) || /fog/i.test(airportNow.text || "");
+    if (base <= CW.ceil_ft && !fogAir && !raining && (hh >= CW.issue_hours[0] || hh <= CW.issue_hours[1])){
+      const w = el("p", "note warn");
+      w.appendChild(el("b", null, "Cloud on the hills: "));
+      w.appendChild(document.createTextNode(CFG.airport.name + " reports the cloud base at " + Math.round(base / 50) * 50 + " ft, below the top of the plateau (about 400 ft above the lake). "
+        + "In 2023–26, with the cloud this low and no fog yet, fog reached the airport within 3 hours " + Math.round(100 * CW.fog_within_h["fog within 3 h"]) + "% of the time (about 1 in "
+        + Math.round(1 / CW.fog_within_h["fog within 3 h"]) + "; " + Math.round(100 * CW.base_within_3h) + "% on other nights), and " + CW.onsets_top_down + " of its " + CW.onsets
+        + " fog onsets came this way, the cloud coming down. Watch the hills east of the lake: if they vanish, the valley may be next. Fog that builds up from the valley floor gives no such warning, and the figures are the airport's, not the lake's."));
+      box.appendChild(w);
+    }
+  }
   if (NF){
     const live = el("p", "note");
     if (NORTHNOW){

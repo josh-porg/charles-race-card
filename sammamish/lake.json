@@ -1,7 +1,7 @@
 {
  "key": "sammamish",
  "name": "Lake Sammamish",
- "place": "Redmond · Bellevue · Issaquah",
+ "place": "Redmond \u00b7 Bellevue \u00b7 Issaquah",
  "origin": [
   47.605,
   -122.09
@@ -96,7 +96,25 @@
   ],
   "cloud_airports": [
    "KBFI"
-  ]
+  ],
+  "cloud_warning": {
+   "airport": "KRNT",
+   "ceil_ft": 500,
+   "hours": 346,
+   "fog_within_h": {
+    "fog within 1 h": 0.11,
+    "fog within 2 h": 0.162,
+    "fog within 3 h": 0.194
+   },
+   "base_within_3h": 0.016,
+   "onsets_top_down": 35,
+   "onsets": 61,
+   "issue_hours": [
+    18,
+    9
+   ],
+   "fitted": "Renton METARs Oct-Mar 2023-26 (research/lakes/sammamish/stratus_lowering.py)"
+  }
  },
  "fog_model": {
   "where": "lake",
