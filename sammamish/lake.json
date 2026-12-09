@@ -100,14 +100,14 @@
   "cloud_warning": {
    "airport": "KRNT",
    "ceil_ft": 500,
-   "hours": 346,
+   "hours": 344,
    "fog_within_h": {
-    "fog within 1 h": 0.11,
-    "fog within 2 h": 0.162,
-    "fog within 3 h": 0.194
+    "fog within 1 h": 0.154,
+    "fog within 2 h": 0.215,
+    "fog within 3 h": 0.259
    },
-   "base_within_3h": 0.016,
-   "onsets_top_down": 35,
+   "base_within_3h": 0.023,
+   "onsets_top_down": 36,
    "onsets": 61,
    "issue_hours": [
     18,
