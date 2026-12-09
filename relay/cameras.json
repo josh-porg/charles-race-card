@@ -407,6 +407,348 @@
 "elev_m": 101
 },
 {
+"id": "k_337",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=140SE_171.jpg\n",
+"lat": 47.44927,
+"lon": -122.15385,
+"title": "140th Ave SE and SE 171st Way, NE corner",
+"elev_m": 159
+},
+{
+"id": "k_248",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=140SE_SE192.jpg",
+"lat": 47.43023,
+"lon": -122.15478,
+"title": "140th Ave SE and SE 192nd St",
+"elev_m": 154
+},
+{
+"id": "k_48",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=140SE_Petro_nec.jpg",
+"lat": 47.44563,
+"lon": -122.15406,
+"title": "140th Ave SE at SE Petrovitsky Road - Northeast corner",
+"elev_m": 156
+},
+{
+"id": "k_95",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=16SW_100_nec.jpg ",
+"lat": 47.51386,
+"lon": -122.35502,
+"title": "16th Ave SW at SW 100th St - Northeast corner",
+"elev_m": 115
+},
+{
+"id": "k_14",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=16SW_107.jpg",
+"lat": 47.50699,
+"lon": -122.35529,
+"title": "16th Ave SW at SW 107th St",
+"elev_m": 119
+},
+{
+"id": "k_214",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=195NE_NovHill_nec.jpg",
+"lat": 47.68798,
+"lon": -122.07967,
+"title": "195th Ave NE and NE Novelty Hill Rd",
+"elev_m": 38
+},
+{
+"id": "k_212",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=196NE_UnionHill_sec.jpg",
+"lat": 47.67495,
+"lon": -122.07871,
+"title": "196th Ave NE at NE Union Hill Rd",
+"elev_m": 21
+},
+{
+"id": "k_93",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=196NE_UnionHill_nwc.jpg ",
+"lat": 47.67508,
+"lon": -122.07933,
+"title": "196th Ave NE at NE Union Hill Rd",
+"elev_m": 19
+},
+{
+"id": "k_230",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=1stS_S143.jpg",
+"lat": 47.47494,
+"lon": -122.33391,
+"title": "1st Ave S and S 143rd St",
+"elev_m": 114
+},
+{
+"id": "k_244",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=204NE_WoodDuv.jpg",
+"lat": 47.75476,
+"lon": -122.06688,
+"title": "204th Ave NE and NE Woodinville Duvall Rd",
+"elev_m": 97
+},
+{
+"id": "k_338",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=34th_288th.jpg",
+"lat": 47.34345,
+"lon": -122.28949,
+"title": "34 AVE S & S 288 ST - NW TRAFFIC CAMERA",
+"elev_m": 112
+},
+{
+"id": "k_101",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=42SE_272.jpg   ",
+"lat": 47.3579,
+"lon": -122.28134,
+"title": "42 AVE S & S 272 ST",
+"elev_m": 115
+},
+{
+"id": "k_102",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=55SE_277.jpg  ",
+"lat": 47.35363,
+"lon": -122.26398,
+"title": "55 AVE S & S 277 ST (SWC CAMERA)",
+"elev_m": 23
+},
+{
+"id": "k_222",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=AvonNE_NE165_nwc.jpg",
+"lat": 47.74761,
+"lon": -122.08206,
+"title": "Avondale Rd NE & NE 165th St, NW corner",
+"elev_m": 80
+},
+{
+"id": "k_224",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=AvonNE_WoodDuv_sec.jpg",
+"lat": 47.75488,
+"lon": -122.08045,
+"title": "Avondale Rd NE & NE Woodinville-Duvall Rd, SE corner",
+"elev_m": 83
+},
+{
+"id": "k_103",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=AvonNE_NE128.jpg ",
+"lat": 47.71559,
+"lon": -122.08842,
+"title": "Avondale Rd NE at NE 128th St",
+"elev_m": 39
+},
+{
+"id": "k_3",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=CarDuv_SR203_124.jpg",
+"lat": 47.70893,
+"lon": -121.98411,
+"title": "Carnation-Duvall Road NE (SR-203) at NE 124th St",
+"elev_m": 20
+},
+{
+"id": "k_304",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=CoalCk_Newcastle.jpg",
+"lat": 47.53759,
+"lon": -122.16583,
+"title": "Coal Creek Pkwy SE and NewCastle Way, southwest corner, signal/luminaire pole",
+"elev_m": 119
+},
+{
+"id": "k_63",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=IssHob_CdrGrv.jpg",
+"lat": 47.47279,
+"lon": -122.02328,
+"title": "Issaquah Hobart Road SE at Cedar Grove Road SE",
+"elev_m": 111
+},
+{
+"id": "k_9",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=IssHob_MayVly.jpg",
+"lat": 47.48484,
+"lon": -122.02695,
+"title": "Issaquah Hobart Road SE at SE May Valley Road",
+"elev_m": 69
+},
+{
+"id": "k_17",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=MilS_320.jpg",
+"lat": 47.31515,
+"lon": -122.28341,
+"title": "Military Road S at S 320th St",
+"elev_m": 132
+},
+{
+"id": "k_47",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=wsnone_novhill_swc.jpg",
+"lat": 47.70483,
+"lon": -122.00367,
+"title": "NE Novelty Hill Rd at West Snoqualmie Valley Road NE (facing North)",
+"elev_m": 53
+},
+{
+"id": "k_5",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=208NE_NovHill_nec.jpg",
+"lat": 47.6888,
+"lon": -122.06237,
+"title": "NE Novelty Hill Road at 208th Ave NE - North side",
+"elev_m": 119
+},
+{
+"id": "k_55",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=CedarNE_NovHill.jpg",
+"lat": 47.69477,
+"lon": -122.04516,
+"title": "NE Novelty Hill Road at Cedar Park Crescent NE",
+"elev_m": 169
+},
+{
+"id": "k_56",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=TrilogyNE_NovHill.jpg",
+"lat": 47.70059,
+"lon": -122.02444,
+"title": "NE Novelty Hill Road at Trilogy Parkway NE",
+"elev_m": 171
+},
+{
+"id": "k_59",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=ToltHill_SR203.jpg",
+"lat": 47.63696,
+"lon": -121.91615,
+"title": "NE Tolt Hill Road at SR-203",
+"elev_m": 25
+},
+{
+"id": "k_7",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=208NE_UnionHill.jpg",
+"lat": 47.6714,
+"lon": -122.06263,
+"title": "NE Union Hill Road and 208th Ave NE",
+"elev_m": 114
+},
+{
+"id": "k_70",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=182NE_WoodDuv.jpg",
+"lat": 47.76093,
+"lon": -122.09695,
+"title": "NE Woodinville Duvall Rd at 182nd Ave NE",
+"elev_m": 88
+},
+{
+"id": "k_2",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=WSno_WoodDuv_swc.jpg",
+"lat": 47.7438,
+"lon": -122.00914,
+"title": "NE Woodinville-Duvall Rd and West Snoqualmie Valley Rd NE (East facing)",
+"elev_m": 33
+},
+{
+"id": "k_83",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=212NE_WoodDuv.jpg",
+"lat": 47.753,
+"lon": -122.05186,
+"title": "NE Woodinville-Duvall Rd at 212th Ave NE",
+"elev_m": 90
+},
+{
+"id": "k_302",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=128_Patriot_Way.jpg",
+"lat": 47.48805,
+"lon": -122.11664,
+"title": "Patriot Way and SE 128th St, northeast corner, utility pole",
+"elev_m": 151
+},
+{
+"id": "k_99",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=RedRidge_NovHill.jpg ",
+"lat": 47.69687,
+"lon": -122.03787,
+"title": "Redmond Ridge Dr NE at NE Novelty Hill Rd",
+"elev_m": 190
+},
+{
+"id": "k_62",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=68_RntAveSo.jpg",
+"lat": 47.4978,
+"lon": -122.24894,
+"title": "Renton Ave S at 68th Ave S",
+"elev_m": 101
+},
+{
+"id": "k_78",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=277_W_Valley_nwc.jpg",
+"lat": 47.35368,
+"lon": -122.24973,
+"title": "S 277th St at West Valley Hwy (NW CORNER)",
+"elev_m": 12
+},
+{
+"id": "k_80",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=Aub_BD_LK_Homes.jpg ",
+"lat": 47.30239,
+"lon": -122.17416,
+"title": "SE AUBURN-BLACK DIAMOND RD & SE LAKE HOLM RD (NB TRAFFIC CAMERA)",
+"elev_m": 27
+},
+{
+"id": "k_272",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=Parkside_Petro.jpg",
+"lat": 47.4396,
+"lon": -122.12101,
+"title": "SE Petrovitsky Road and Parkside Way SE, NW corner",
+"elev_m": 168
+},
+{
+"id": "k_86",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=232_Petro_nwc.jpg",
+"lat": 47.39397,
+"lon": -122.0509,
+"title": "SE Petrovitsky Road at SE 232nd St - Northwest corner",
+"elev_m": 154
+},
+{
+"id": "k_4",
+"src": "kingco",
+"url": "https://info.kingcounty.gov/transportation/kcdot/Roads/TrafficCameras/ImageHandler/Handler.ashx?id=WSnoNE_124.jpg",
+"lat": 47.70891,
+"lon": -122.00602,
+"title": "West Snoqualmie Valley Road NE at NE 124th St",
+"elev_m": 35
+},
+{
 "id": "r_51",
 "src": "redmond",
 "url": "https://gis.redmond.gov/traffic/tcimages/51.jpg",

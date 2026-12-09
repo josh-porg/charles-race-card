@@ -1,10 +1,10 @@
-"""The fog camera network: every 10 minutes, measure ~500 public traffic cameras across greater Seattle; keep the numbers.
+"""The fog camera network: every 10 minutes, measure ~530 public traffic cameras across greater Seattle; keep the numbers.
 
 Run by .github/workflows/cam-network.yml (or by hand: python cam_network.py OUTDIR [MINUTES] [PUBLISH_CMD]).
 Why: to forecast fog at one place from visibility drops at others (a network of cameras from Puget Sound to SR 203,
 sea level to 430 m). No agency keeps an archive, so the history is built by recording. The camera list is
 relay/cameras.json (research/lakes/camnet/build_catalogue.py in the simulator repository: WSDOT, Seattle, Redmond,
-Issaquah, Sammamish; thinned to about one camera per 1.3 km per source).
+Issaquah, King County, Sammamish; thinned to about one camera per 1.3 km per source).
 Each frame is measured as the lake cameras are (wsdot_cam.measure: six horizontal bands from the sky down to the near
 road; fog greys and blurs the far bands first) and one line is written to OUTDIR/net/<date>.csv:
   t (local HH:MM), cam, lum, sat, lamps (share of saturated pixels), m0..m5 (band medians), s0..s5 (band sharpness,
