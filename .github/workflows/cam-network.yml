@@ -1,0 +1,57 @@
+# Fog camera network: record ~500 public traffic cameras across greater Seattle (Puget Sound to SR 203) every 10
+# minutes (relay/cam_network.py, camera list relay/cameras.json) and keep only numbers, as net/<date>.csv on the
+# cams-data branch (finished days gzipped). No agency keeps an archive, so the history is built by recording.
+# GitHub runs scheduled jobs only a few times a day, so each run records for about 5 h 40 min, publishing every
+# hour, and then starts the next run itself; the schedule below only restarts the chain if it breaks.
+# September-March only (the fog season).
+# To stop it: disable "Fog camera network" in the repository's Actions tab (the chain cannot start a disabled
+# workflow), or `gh workflow disable cam-network.yml -R josh-porg/charles-race-card`, or delete this file.
+name: Fog camera network
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: cam-network
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Fog season?
+        id: season
+        run: |
+          m=$(TZ=America/Los_Angeles date +%-m)
+          if [ "$m" -ge 9 ] || [ "$m" -le 3 ]; then echo "on=yes" >> "$GITHUB_OUTPUT"; else echo "on=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.season.outputs.on == 'yes'
+        with:
+          path: main
+      - name: Record
+        if: steps.season.outputs.on == 'yes'
+        run: |
+          pip install --quiet opencv-python-headless numpy
+          git clone --quiet --depth 1 --branch cams-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || (mkdir data && cd data && git init --quiet -b cams-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+          cat > publish.sh <<'EOS'
+          cd "$GITHUB_WORKSPACE/data" || exit 0
+          git config user.name "lakes-relay"; git config user.email "lakes-relay@users.noreply.github.com"
+          today=$(TZ=America/Los_Angeles date +%F)
+          for f in net/*.csv; do [ -f "$f" ] && [ "$(basename "$f" .csv)" != "$today" ] && gzip -9 "$f"; done
+          cp "$GITHUB_WORKSPACE/main/relay/cameras.json" cameras.json
+          git add -A net cameras.json
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Camera network $(TZ=America/Los_Angeles date '+%F %H:%M')"
+          for i in 1 2 3; do (git pull --quiet --rebase -X theirs origin cams-data 2>/dev/null; git push --quiet origin HEAD:cams-data) && exit 0; sleep 10; done
+          EOS
+          python3 main/relay/cam_network.py data 340 "bash $GITHUB_WORKSPACE/publish.sh"
+          bash publish.sh
+      - name: Start the next run
+        if: steps.season.outputs.on == 'yes' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cam-network.yml -R ${{ github.repository }} --ref ${{ github.ref_name }}

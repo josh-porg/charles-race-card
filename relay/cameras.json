@@ -1,0 +1,4460 @@
+{
+"box": [
+47.25,
+47.9,
+-122.45,
+-121.85
+],
+"cell_deg": [
+0.012,
+0.018
+],
+"cameras": [
+{
+"id": "i_221st_62nd_64th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/221st_62nd_64th.jpg",
+"lat": 47.54699,
+"lon": -122.04247,
+"title": "221ST PL SE/SE 62ND ST/4TH AVE NW",
+"elev_m": 18
+},
+{
+"id": "i_2ndave_ihs",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/2ndAve_IHS.jpg",
+"lat": 47.52312,
+"lon": -122.03071,
+"title": "2ND AVE SE/ISS HIGH SCHOOL ENTRANCE",
+"elev_m": 49
+},
+{
+"id": "i_9thave_federal",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/9thAve_Federal.jpg",
+"lat": 47.54241,
+"lon": -122.02023,
+"title": "9TH AVE NE/NE FEDERAL DR",
+"elev_m": 144
+},
+{
+"id": "i_park_9th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Park_9th.jpg",
+"lat": 47.54329,
+"lon": -122.02022,
+"title": "9TH AVE NE/NE PARK DR",
+"elev_m": 144
+},
+{
+"id": "i_sunset_2nd",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Sunset_2nd.jpg",
+"lat": 47.53014,
+"lon": -122.03306,
+"title": "E SUNSET WAY/2ND AVE SE",
+"elev_m": 31
+},
+{
+"id": "i_elspifcr_ne",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/ELSPIFCR_NE.jpg",
+"lat": 47.54455,
+"lon": -122.03715,
+"title": "EAST LAKE SAMM/ISS FALL CITY (NE)",
+"elev_m": 22
+},
+{
+"id": "i_elsp_43rd",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/ELSP_43rd.jpg",
+"lat": 47.56799,
+"lon": -122.05451,
+"title": "EAST LAKE SAMM/SE 43RD WAY",
+"elev_m": 19
+},
+{
+"id": "i_elsp_51st",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/ELSP_51st.jpg",
+"lat": 47.55675,
+"lon": -122.04624,
+"title": "EAST LAKE SAMM/SE 51ST ST",
+"elev_m": 22
+},
+{
+"id": "i_se_56thelsp_se",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/SE_56thELSP_SE.jpg",
+"lat": 47.55204,
+"lon": -122.04358,
+"title": "EAST LAKE SAMM/SE 56TH ST (SE)",
+"elev_m": 16
+},
+{
+"id": "i_elspse_62nd",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/ELSPSE_62nd_.jpg",
+"lat": 47.54641,
+"lon": -122.03973,
+"title": "EAST LAKE SAMM/SE 62ND ST",
+"elev_m": 20
+},
+{
+"id": "i_elsp_blacknugget",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/ELSP_BlackNugget.jpg",
+"lat": 47.54974,
+"lon": -122.04282,
+"title": "EAST LAKE SAMM/SE BLACK NUGGET RD",
+"elev_m": 18
+},
+{
+"id": "i_frontgilman_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/FrontGilman_NW.jpg",
+"lat": 47.5382,
+"lon": -122.03648,
+"title": "FRONT ST N/GILMAN BLVD (NW)",
+"elev_m": 23
+},
+{
+"id": "i_frontgilman_se",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/FrontGilman_SE.jpg",
+"lat": 47.53772,
+"lon": -122.0362,
+"title": "FRONT ST N/GILMAN BLVD (SE)",
+"elev_m": 23
+},
+{
+"id": "i_front_dogwood",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Front_Dogwood.jpg",
+"lat": 47.53372,
+"lon": -122.0364,
+"title": "FRONT ST N/NW DOGWOOD ST",
+"elev_m": 28
+},
+{
+"id": "i_front2nd_se",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Front2nd_SE.jpg",
+"lat": 47.51888,
+"lon": -122.03009,
+"title": "FRONT ST S/2ND AVE SE",
+"elev_m": 43
+},
+{
+"id": "i_frontsunset_ne",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/FrontSunset_NE.jpg",
+"lat": 47.53025,
+"lon": -122.03647,
+"title": "FRONT ST/SUNSET WAY",
+"elev_m": 29
+},
+{
+"id": "i_highland_d_dr_9th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Highland_D_Dr_9th.jpg",
+"lat": 47.53903,
+"lon": -122.01963,
+"title": "HIGHLANDS DR NE/9TH AVE NE/NE DISCOVERY DR",
+"elev_m": 134
+},
+{
+"id": "i_highlandsdr_9th_lilac",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/HighlandsDr_9th_Lilac.jpg",
+"lat": 47.5474,
+"lon": -122.02048,
+"title": "HIGHLANDS DR NE/9TH AVE NE/NE LILAC ST",
+"elev_m": 126
+},
+{
+"id": "i_highlandsdr_ellis",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/HighlandsDr_Ellis.jpg",
+"lat": 47.54081,
+"lon": -122.01886,
+"title": "HIGHLANDS DR NE/NE ELLIS DR",
+"elev_m": 144
+},
+{
+"id": "i_highland_park",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Highland_Park.jpg",
+"lat": 47.5433,
+"lon": -122.01895,
+"title": "HIGHLANDS DR NE/NE PARK DR",
+"elev_m": 147
+},
+{
+"id": "i_highlands_dr_blacknugget",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Highlands_DR_Blacknugget.jpg",
+"lat": 47.55022,
+"lon": -122.023,
+"title": "HIGHLANDS DR NE/SE BLACK NUGGET RD",
+"elev_m": 108
+},
+{
+"id": "i_highlands_ifcr_iplr_ne",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Highlands_IFCR_IPLR_NE.jpg",
+"lat": 47.55485,
+"lon": -122.02106,
+"title": "ISS FALL CITY/ISS PINE LAKE (SE)",
+"elev_m": 125
+},
+{
+"id": "i_ifcrblk_nugget_rd",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/IFCRBlk_Nugget_Rd.jpg",
+"lat": 47.54952,
+"lon": -122.02528,
+"title": "ISS FALL CITY/SE BLACK NUGGET RD",
+"elev_m": 118
+},
+{
+"id": "i_park_dr10th_ave",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Park_Dr10th_Ave.jpg",
+"lat": 47.54317,
+"lon": -122.01624,
+"title": "NE PARK DR/10TH AVE NE",
+"elev_m": 153
+},
+{
+"id": "i_parkdr_15thave",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/ParkDr_15thAve.jpg",
+"lat": 47.54525,
+"lon": -122.00941,
+"title": "NE PARK DR/15TH AVE NE",
+"elev_m": 168
+},
+{
+"id": "i_newport_waymaple_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Newport_WayMaple_NW.jpg",
+"lat": 47.5426,
+"lon": -122.05305,
+"title": "NEWPORT WAY NW/MAPLE ST NW",
+"elev_m": 17
+},
+{
+"id": "i_newport_waytransit_center",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Newport_WayTransit_Center.jpg",
+"lat": 47.54109,
+"lon": -122.06131,
+"title": "NEWPORT WAY NW/TRANSIT CENTER",
+"elev_m": 28
+},
+{
+"id": "i_newport_waywildwood",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Newport_WayWildwood.jpg",
+"lat": 47.52776,
+"lon": -122.03888,
+"title": "NEWPORT WAY SW/WILDWOOD BLVD SW",
+"elev_m": 32
+},
+{
+"id": "i_newportw_12th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/NewportW_12th.jpg",
+"lat": 47.54127,
+"lon": -122.05768,
+"title": "NEWPORT WAY/12TH AVE NW",
+"elev_m": 23
+},
+{
+"id": "i_newportsunset_se",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/NewportSunset_SE.jpg",
+"lat": 47.53022,
+"lon": -122.04128,
+"title": "NEWPORT WAY/W SUNSET WAY (NW)",
+"elev_m": 32
+},
+{
+"id": "i_gilman12th_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Gilman12th_NW.jpg",
+"lat": 47.54572,
+"lon": -122.0576,
+"title": "NW GILMAN BLVD/12TH AVE NW",
+"elev_m": 19
+},
+{
+"id": "i_gilman4th_ave_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Gilman4th_Ave_NW.jpg",
+"lat": 47.54135,
+"lon": -122.04211,
+"title": "NW GILMAN BLVD/4TH AVE NW",
+"elev_m": 22
+},
+{
+"id": "i_gilman_7th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Gilman_7th.jpg",
+"lat": 47.54322,
+"lon": -122.04674,
+"title": "NW GILMAN BLVD/7TH AVE NW",
+"elev_m": 20
+},
+{
+"id": "i_gilman10thmaple_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Gilman10thMaple_NW.jpg",
+"lat": 47.54447,
+"lon": -122.04997,
+"title": "NW GILMAN BLVD/MAPLE ST NW",
+"elev_m": 18
+},
+{
+"id": "i_gilman_juniper",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Gilman_Juniper.jpg",
+"lat": 47.53981,
+"lon": -122.03904,
+"title": "NW GILMAN BLVD/NW JUNIPER ST",
+"elev_m": 22
+},
+{
+"id": "i_maple12th_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Maple12th_NW.jpg",
+"lat": 47.54311,
+"lon": -122.05766,
+"title": "NW MAPLE ST/12TH AVE NW",
+"elev_m": 18
+},
+{
+"id": "i_nw_samm12th_nw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/NW_Samm12th_NW.jpg",
+"lat": 47.55167,
+"lon": -122.05896,
+"title": "NW SAMM/12TH AVE NW",
+"elev_m": 13
+},
+{
+"id": "i_nw_samm_10th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/NW_Samm_10th.jpg",
+"lat": 47.55205,
+"lon": -122.05012,
+"title": "NW SAMMAMISH RD/10TH AVE NW",
+"elev_m": 17
+},
+{
+"id": "i_nw_samm_11th",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/NW_Samm_11th.jpg",
+"lat": 47.55209,
+"lon": -122.05439,
+"title": "NW SAMMAMISH RD/11TH AVE NW",
+"elev_m": 18
+},
+{
+"id": "i_nw_samm_221st",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/NW_Samm_221st.jpg",
+"lat": 47.55209,
+"lon": -122.04618,
+"title": "NW SAMMAMISH RD/221ST PL SE",
+"elev_m": 17
+},
+{
+"id": "i_62nd_lakedrse",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/62nd_LakeDrSE.jpg",
+"lat": 47.54586,
+"lon": -122.04908,
+"title": "SE 62ND ST/LAKE DR (SE)",
+"elev_m": 18
+},
+{
+"id": "i_62nd_lakedrsw",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/62nd_LakeDrSW.jpg",
+"lat": 47.54587,
+"lon": -122.04962,
+"title": "SE 62ND ST/LAKE DR (SW)",
+"elev_m": 16
+},
+{
+"id": "i_sr900_talus",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/SR900_Talus.jpg",
+"lat": 47.53099,
+"lon": -122.06171,
+"title": "SR900/TALUS DR",
+"elev_m": 48
+},
+{
+"id": "i_talus_cmms",
+"src": "issaquah",
+"url": "https://products.issaquahwa.gov/cams/Talus_CMMS.jpg",
+"lat": 47.53272,
+"lon": -122.06462,
+"title": "TALUS/COUGAR MOUNTAIN MIDDLE SCHOOL",
+"elev_m": 101
+},
+{
+"id": "r_51",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/51.jpg",
+"lat": 47.68251,
+"lon": -122.09959,
+"title": "180th Ave NE and Avondale Road",
+"elev_m": 23
+},
+{
+"id": "r_16",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/16.jpg",
+"lat": 47.63315,
+"lon": -122.13771,
+"title": "2600 Block of 152nd Ave NE",
+"elev_m": 100
+},
+{
+"id": "r_24",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/24.jpg",
+"lat": 47.64322,
+"lon": -122.1395,
+"title": "3700 Block of 150th Ave NE",
+"elev_m": 110
+},
+{
+"id": "r_48",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/48.jpg",
+"lat": 47.68836,
+"lon": -122.14861,
+"title": "9900 Block of Willows Road",
+"elev_m": 12
+},
+{
+"id": "r_46",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/46.jpg",
+"lat": 47.67417,
+"lon": -122.1257,
+"title": "Cleveland St and 161st Ave NE",
+"elev_m": 12
+},
+{
+"id": "r_53",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/53.jpg",
+"lat": 47.67312,
+"lon": -122.12163,
+"title": "Cleveland St and 164th Ave NE",
+"elev_m": 13
+},
+{
+"id": "r_34",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/34.jpg",
+"lat": 47.66397,
+"lon": -122.09977,
+"title": "East Lake Samm. Pkwy and NE 65th St ",
+"elev_m": 14
+},
+{
+"id": "r_9",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/9.jpg",
+"lat": 47.67095,
+"lon": -122.12728,
+"title": "Leary Way and 159th Place NE",
+"elev_m": 13
+},
+{
+"id": "r_6",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/6.jpg",
+"lat": 47.6719,
+"lon": -122.12449,
+"title": "Leary Way and Bear Creek Pkwy",
+"elev_m": 14
+},
+{
+"id": "r_5",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/5.jpg",
+"lat": 47.66162,
+"lon": -122.12613,
+"title": "Marymoor Way and West Lake Samm. Pkwy",
+"elev_m": 33
+},
+{
+"id": "r_39",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/39.jpg",
+"lat": 47.69282,
+"lon": -122.11854,
+"title": "NE 104th St and 166th Ave NE",
+"elev_m": 99
+},
+{
+"id": "r_49",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/49.jpg",
+"lat": 47.69271,
+"lon": -122.09295,
+"title": "NE 104th St and Avondale Road",
+"elev_m": 32
+},
+{
+"id": "r_50",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/50.jpg",
+"lat": 47.69786,
+"lon": -122.1322,
+"title": "NE 109th St and Redmond-Woodinville Road",
+"elev_m": 59
+},
+{
+"id": "r_55",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/55.jpg",
+"lat": 47.70299,
+"lon": -122.09311,
+"title": "NE 116th St and Avondale Road",
+"elev_m": 33
+},
+{
+"id": "r_12",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/12.jpg",
+"lat": 47.70416,
+"lon": -122.15334,
+"title": "NE 116th St and Willows Rd",
+"elev_m": 26
+},
+{
+"id": "r_44",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/44.jpg",
+"lat": 47.71108,
+"lon": -122.13154,
+"title": "NE 124th St and Redmond-Woodinville Road",
+"elev_m": 15
+},
+{
+"id": "r_17",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/17.jpg",
+"lat": 47.63152,
+"lon": -122.13958,
+"title": "NE 24th St and 151st Ave NE",
+"elev_m": 97
+},
+{
+"id": "r_99",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/99.jpg",
+"lat": 47.63156,
+"lon": -122.13787,
+"title": "NE 24th St and 152nd Ave NE",
+"elev_m": 96
+},
+{
+"id": "r_66",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/66.jpg",
+"lat": 47.63527,
+"lon": -122.13226,
+"title": "NE 28th St and 156th Ave NE",
+"elev_m": 126
+},
+{
+"id": "r_13",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/13.jpg",
+"lat": 47.6416,
+"lon": -122.14281,
+"title": "NE 36th St and 148th Ave NE",
+"elev_m": 118
+},
+{
+"id": "r_18",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/18.jpg",
+"lat": 47.64269,
+"lon": -122.13216,
+"title": "NE 36th St and 156th Ave NE",
+"elev_m": 110
+},
+{
+"id": "r_43",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/43.jpg",
+"lat": 47.63835,
+"lon": -122.13587,
+"title": "NE 36th St at SR-520",
+"elev_m": 106
+},
+{
+"id": "r_100",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/100.jpg",
+"lat": 47.64616,
+"lon": -122.14286,
+"title": "NE 40th St and 148th Ave NE (North)",
+"elev_m": 121
+},
+{
+"id": "r_26",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/26.jpg",
+"lat": 47.64583,
+"lon": -122.14292,
+"title": "NE 40th St and 148th Ave NE (South)",
+"elev_m": 121
+},
+{
+"id": "r_81",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/81.jpg",
+"lat": 47.64609,
+"lon": -122.14019,
+"title": "NE 40th St and 150th Ave NE (NE corner)",
+"elev_m": 114
+},
+{
+"id": "r_25",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/25.jpg",
+"lat": 47.64597,
+"lon": -122.14042,
+"title": "NE 40th St and 150th Ave NE (NW corner)",
+"elev_m": 114
+},
+{
+"id": "r_23",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/23.jpg",
+"lat": 47.64613,
+"lon": -122.1326,
+"title": "NE 40th St and 156th Ave NE",
+"elev_m": 115
+},
+{
+"id": "r_19",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/19.jpg",
+"lat": 47.64607,
+"lon": -122.12302,
+"title": "NE 40th St and 163rd Ave NE",
+"elev_m": 89
+},
+{
+"id": "r_57",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/57.jpg",
+"lat": 47.64603,
+"lon": -122.11405,
+"title": "NE 40th St and Bel-Red Rd",
+"elev_m": 54
+},
+{
+"id": "r_7",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/7.jpg",
+"lat": 47.64618,
+"lon": -122.10781,
+"title": "NE 40th St and West Lake Samm. Pkwy",
+"elev_m": 23
+},
+{
+"id": "r_83",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/83.jpg",
+"lat": 47.64605,
+"lon": -122.13763,
+"title": "NE 40th St at 15200 Block, NW corner",
+"elev_m": 118
+},
+{
+"id": "r_2",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/2.jpg",
+"lat": 47.65496,
+"lon": -122.14338,
+"title": "NE 51st St and 148th Ave NE.",
+"elev_m": 108
+},
+{
+"id": "r_27",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/27.jpg",
+"lat": 47.6541,
+"lon": -122.13253,
+"title": "NE 51st St and 156th Ave NE",
+"elev_m": 101
+},
+{
+"id": "r_4",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/4.jpg",
+"lat": 47.65796,
+"lon": -122.12132,
+"title": "NE 51st St and West Lake Samm. Pkwy",
+"elev_m": 14
+},
+{
+"id": "r_97",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/97.jpg",
+"lat": 47.6675,
+"lon": -122.10522,
+"title": "NE 70th St and 176th Ave NE",
+"elev_m": 15
+},
+{
+"id": "r_69",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/69.jpg",
+"lat": 47.67167,
+"lon": -122.10011,
+"title": "NE 76th St and 178th Place NE",
+"elev_m": 16
+},
+{
+"id": "r_77",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/77.jpg",
+"lat": 47.67219,
+"lon": -122.0938,
+"title": "NE 76th St and 185th Ave NE",
+"elev_m": 15
+},
+{
+"id": "r_37",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/37.jpg",
+"lat": 47.67495,
+"lon": -122.11916,
+"title": "NE 80th St and 166th Ave NE",
+"elev_m": 16
+},
+{
+"id": "r_56",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/56.jpg",
+"lat": 47.67673,
+"lon": -122.12155,
+"title": "NE 83rd St and 164th Ave NE",
+"elev_m": 16
+},
+{
+"id": "r_75",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/75.jpg",
+"lat": 47.67858,
+"lon": -122.13045,
+"title": "NE 85th St and 158th Ave NE",
+"elev_m": 14
+},
+{
+"id": "r_101",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/101.jpg",
+"lat": 47.63411,
+"lon": -122.13771,
+"title": "NE Turing St and 152nd Ave NE",
+"elev_m": 101
+},
+{
+"id": "r_30",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/30.jpg",
+"lat": 47.6871,
+"lon": -122.09322,
+"title": "Novelty Hill Rd and Avondale Rd (NE Corner)",
+"elev_m": 24
+},
+{
+"id": "r_28",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/28.jpg",
+"lat": 47.66604,
+"lon": -122.15347,
+"title": "Old Redmond Rd and 140th Ave NE",
+"elev_m": 125
+},
+{
+"id": "r_54",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/54.jpg",
+"lat": 47.66797,
+"lon": -122.14305,
+"title": "Old Redmond Rd and 148th Ave NE",
+"elev_m": 93
+},
+{
+"id": "r_42",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/42.jpg",
+"lat": 47.67228,
+"lon": -122.13352,
+"title": "Old Redmond Rd and West Lake Samm. Pkwy",
+"elev_m": 38
+},
+{
+"id": "r_29",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/29.jpg",
+"lat": 47.67629,
+"lon": -122.15318,
+"title": "Redmond Way and 140th Ave NE",
+"elev_m": 90
+},
+{
+"id": "r_3",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/3.jpg",
+"lat": 47.67497,
+"lon": -122.12741,
+"title": "Redmond Way and 160th Ave NE",
+"elev_m": 12
+},
+{
+"id": "r_40",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/40.jpg",
+"lat": 47.67377,
+"lon": -122.12159,
+"title": "Redmond Way and 164th Ave NE",
+"elev_m": 14
+},
+{
+"id": "r_79",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/79.jpg",
+"lat": 47.67325,
+"lon": -122.11879,
+"title": "Redmond Way and 166th Ave NE",
+"elev_m": 15
+},
+{
+"id": "r_35",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/35.jpg",
+"lat": 47.67132,
+"lon": -122.11323,
+"title": "Redmond Way and 170th Ave NE",
+"elev_m": 15
+},
+{
+"id": "r_14",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/14.jpg",
+"lat": 47.66092,
+"lon": -122.09463,
+"title": "Redmond Way and 185th Ave NE",
+"elev_m": 38
+},
+{
+"id": "r_15",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/15.jpg",
+"lat": 47.6573,
+"lon": -122.08798,
+"title": "Redmond Way and 188th Ave NE",
+"elev_m": 40
+},
+{
+"id": "r_33",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/33.jpg",
+"lat": 47.67223,
+"lon": -122.1154,
+"title": "Redmond Way and Avondale Way",
+"elev_m": 18
+},
+{
+"id": "r_78",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/78.jpg",
+"lat": 47.67062,
+"lon": -122.11041,
+"title": "Redmond Way and Bear Creek Crossing",
+"elev_m": 14
+},
+{
+"id": "r_36",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/36.jpg",
+"lat": 47.67395,
+"lon": -122.13037,
+"title": "Redmond Way and Bear Creek Pkwy",
+"elev_m": 14
+},
+{
+"id": "r_85",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/85.jpg",
+"lat": 47.66647,
+"lon": -122.10026,
+"title": "Redmond Way and East Lake Samm. Pkwy (Southeast)",
+"elev_m": 16
+},
+{
+"id": "r_98",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/98.jpg",
+"lat": 47.6677,
+"lon": -122.10176,
+"title": "Redmond Way and NE 70th St",
+"elev_m": 18
+},
+{
+"id": "r_76",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/76.jpg",
+"lat": 47.67349,
+"lon": -122.13374,
+"title": "Redmond Way and West Lake Samm. Pkwy",
+"elev_m": 25
+},
+{
+"id": "r_20",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/20.jpg",
+"lat": 47.67524,
+"lon": -122.10356,
+"title": "Union Hill Rd and 178th Ave NE",
+"elev_m": 17
+},
+{
+"id": "r_47",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/47.jpg",
+"lat": 47.67654,
+"lon": -122.09339,
+"title": "Union Hill Rd and 185th Ave NE",
+"elev_m": 20
+},
+{
+"id": "r_68",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/68.jpg",
+"lat": 47.67673,
+"lon": -122.08941,
+"title": "Union Hill Rd and 188th Ave NE",
+"elev_m": 21
+},
+{
+"id": "r_22",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/22.jpg",
+"lat": 47.67477,
+"lon": -122.10606,
+"title": "Union Hill Rd and Avondale Rd",
+"elev_m": 17
+},
+{
+"id": "r_10",
+"src": "redmond",
+"url": "https://gis.redmond.gov/traffic/tcimages/10.jpg",
+"lat": 47.65102,
+"lon": -122.11659,
+"title": "West Lake Samm. Pkwy and Bel-Red Rd",
+"elev_m": 27
+},
+{
+"id": "m_10_228th_and_ne_8th",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/10_228th_and_NE_8th.jpg",
+"lat": 47.617,
+"lon": -122.0345,
+"title": "228th Ave NE at NE 8th",
+"elev_m": 117
+},
+{
+"id": "m_05_228th_and_se_10th",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/05_228th_and_SE_10th.jpg",
+"lat": 47.6007,
+"lon": -122.0345,
+"title": "228th Ave SE at SE 10th",
+"elev_m": 168
+},
+{
+"id": "m_03_228th_and_se_20th",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/03_228th_and_SE_20th.jpg",
+"lat": 47.5916,
+"lon": -122.0345,
+"title": "228th Ave SE at SE 20th",
+"elev_m": 140
+},
+{
+"id": "m_02_228th_and_se_24th",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/02_228th_and_SE_24th.jpg",
+"lat": 47.588,
+"lon": -122.0345,
+"title": "228th Ave SE at SE 24th",
+"elev_m": 123
+},
+{
+"id": "m_07_228th_and_se_4th",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/07_228th_and_SE_4th.jpg",
+"lat": 47.6061,
+"lon": -122.0345,
+"title": "228th Ave SE at SE 4th",
+"elev_m": 126
+},
+{
+"id": "m_06_228th_and_se_8th",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/06_228th_and_SE_8th.jpg",
+"lat": 47.6025,
+"lon": -122.0345,
+"title": "228th Ave SE at SE 8th",
+"elev_m": 156
+},
+{
+"id": "m_08_228th_and_e_main",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/08_228th_and_E_Main.jpg",
+"lat": 47.6097,
+"lon": -122.0345,
+"title": "228th Ave at E Main",
+"elev_m": 107
+},
+{
+"id": "m_14_ne_8th_and_242nd",
+"src": "sammamish",
+"url": "https://sammamish.azurewebsites.net/Static/TrafficCameras/14_NE_8th_and_242nd.jpg",
+"lat": 47.617,
+"lon": -122.016,
+"title": "NE 8th St at 242nd Ave NE",
+"elev_m": 130
+},
+{
+"id": "s_cmr_0003",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/14_S_Cloverdale.jpg",
+"lat": 47.52643,
+"lon": -122.31502,
+"title": "14th Ave S & S Cloverdale St",
+"elev_m": 5
+},
+{
+"id": "s_cmr_0216",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_NE_45.jpg",
+"lat": 47.66126,
+"lon": -122.31199,
+"title": "15th Ave NE & NE 45th St",
+"elev_m": 70
+},
+{
+"id": "s_cmr_0227",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_NE_Northgate_EW.jpg",
+"lat": 47.70853,
+"lon": -122.31243,
+"title": "15th Ave NE & NE Northgate Way",
+"elev_m": 90
+},
+{
+"id": "s_cmr_0006",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_NW_65_2.jpg",
+"lat": 47.67636,
+"lon": -122.37676,
+"title": "15th Ave NW & NW 65th St EW",
+"elev_m": 56
+},
+{
+"id": "s_cmr_0008",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_NW_85.jpg",
+"lat": 47.69061,
+"lon": -122.37681,
+"title": "15th Ave NW & NW 85th St",
+"elev_m": 103
+},
+{
+"id": "s_cmr_0009",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_NW_Leary_EW.jpg",
+"lat": 47.66365,
+"lon": -122.3753,
+"title": "15th Ave NW & NW Leary Way",
+"elev_m": 12
+},
+{
+"id": "s_cmr_0010",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_NW_Market_2.jpg",
+"lat": 47.66851,
+"lon": -122.37621,
+"title": "15th Ave NW & NW Market St EW",
+"elev_m": 26
+},
+{
+"id": "s_cmr_0292",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_W_Armory.jpg",
+"lat": 47.63766,
+"lon": -122.37614,
+"title": "15th Ave W & W Armory Way",
+"elev_m": 6
+},
+{
+"id": "s_cmr_0012",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/15_W_Dravus_NS.jpg",
+"lat": 47.64859,
+"lon": -122.37638,
+"title": "15th Ave W & W Dravus St",
+"elev_m": 22
+},
+{
+"id": "s_cmr_0327",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/16_SW_Roxbury.jpg",
+"lat": 47.51736,
+"lon": -122.35516,
+"title": "16th Ave SW & SW Roxbury St",
+"elev_m": 116
+},
+{
+"id": "s_cmr_0015",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/18_NE_65_SEC.jpg",
+"lat": 47.67578,
+"lon": -122.30871,
+"title": "18th Ave NE & NE 65th St",
+"elev_m": 83
+},
+{
+"id": "s_cmr_0412",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/19_E_Madison.jpg",
+"lat": 47.61504,
+"lon": -122.31146,
+"title": "19th Ave & E Madison St",
+"elev_m": 131
+},
+{
+"id": "s_cmr_0167",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/1_Wall_EW.jpg",
+"lat": 47.61281,
+"lon": -122.35119,
+"title": "1st Ave & Wall St EW",
+"elev_m": 5
+},
+{
+"id": "s_cmr_0019",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/1_S_EMarg_NS.jpg",
+"lat": 47.54801,
+"lon": -122.33417,
+"title": "1st Ave S & E Marginal Way S",
+"elev_m": 4
+},
+{
+"id": "s_cmr_0243",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/1_S_Hudson_NS.jpg",
+"lat": 47.55741,
+"lon": -122.33911,
+"title": "1st Ave S & S Hudson St",
+"elev_m": 6
+},
+{
+"id": "s_cmr_0344",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/20_NE_45_NWC.jpg",
+"lat": 47.66126,
+"lon": -122.30652,
+"title": "20th Ave NE & NE 45th St",
+"elev_m": 65
+},
+{
+"id": "s_cmr_0263",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/23_Union.jpg",
+"lat": 47.61294,
+"lon": -122.30271,
+"title": "23rd Ave & E Union St NS",
+"elev_m": 97
+},
+{
+"id": "s_cmr_0395",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/23_E_Madison_NS.jpg",
+"lat": 47.61842,
+"lon": -122.30365,
+"title": "23rd Ave E & E Madison St NS",
+"elev_m": 106
+},
+{
+"id": "s_cmr_0301",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/23_S_Massachusetts_NS.jpg",
+"lat": 47.59056,
+"lon": -122.30747,
+"title": "23rd Ave S & S Massachusetts St NS",
+"elev_m": 28
+},
+{
+"id": "s_cmr_t04",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/SDOT_Portable_4.jpg",
+"lat": 47.63522,
+"lon": -122.30149,
+"title": "24th Ave E & Boyer Ave E",
+"elev_m": 38
+},
+{
+"id": "s_cmr_0322",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/24_NW_Market_EW.jpg",
+"lat": 47.66868,
+"lon": -122.38758,
+"title": "24th Ave NW & NW Market St",
+"elev_m": 14
+},
+{
+"id": "s_cmr_0240",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/2_Lenora_NS.jpg",
+"lat": 47.61327,
+"lon": -122.34435,
+"title": "2nd Ave & Lenora St",
+"elev_m": 48
+},
+{
+"id": "s_cmr_0336",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/2_SW_Highland_EW.jpg",
+"lat": 47.53981,
+"lon": -122.33711,
+"title": "2nd Ave SW & Highland Pk Way SW EW",
+"elev_m": 4
+},
+{
+"id": "s_cmr_0325",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/35_SW_Barton_EW.jpg",
+"lat": 47.51749,
+"lon": -122.37688,
+"title": "35th Ave SW & SW Barton St",
+"elev_m": 116
+},
+{
+"id": "s_cmr_0326",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/35_SW_Holden_NS.jpg",
+"lat": 47.53374,
+"lon": -122.37662,
+"title": "35th Ave SW & SW Holden St",
+"elev_m": 148
+},
+{
+"id": "s_cmr_0323",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/35_SW_Morgan_NS.jpg",
+"lat": 47.54468,
+"lon": -122.37645,
+"title": "35th Ave SW & SW Morgan St",
+"elev_m": 115
+},
+{
+"id": "s_cmr_0032",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/35_SW_Fauntleroy_SWC.jpg",
+"lat": 47.56512,
+"lon": -122.37619,
+"title": "35th Ave SW @ Fauntleroy Way SW",
+"elev_m": 78
+},
+{
+"id": "s_cmr_0332",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/3_N_Denny_EW.jpg",
+"lat": 47.6186,
+"lon": -122.35545,
+"title": "3rd Ave & Denny Way",
+"elev_m": 25
+},
+{
+"id": "s_cmr_0305",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/3_Spring_EW.jpg",
+"lat": 47.60384,
+"lon": -122.33824,
+"title": "3rd Ave & Spring St",
+"elev_m": 16
+},
+{
+"id": "s_cmr_0038",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/42_SW_Alaska.jpg",
+"lat": 47.56111,
+"lon": -122.38678,
+"title": "42nd Ave SW & SW Alaska St",
+"elev_m": 98
+},
+{
+"id": "s_cmr_0314",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/4_S_RoyalB_EW.jpg",
+"lat": 47.59029,
+"lon": -122.32991,
+"title": "4th Ave S & S Royal Brougham Way",
+"elev_m": 5
+},
+{
+"id": "s_cmr_0160",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/4_S_Spokane_EW.jpg",
+"lat": 47.57157,
+"lon": -122.33419,
+"title": "4th Ave S & Spokane Viaduct",
+"elev_m": 6
+},
+{
+"id": "s_cmr_t07",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/SDOT_Portable_7.jpg",
+"lat": 47.72314,
+"lon": -122.32358,
+"title": "5th Ave NE & NE 130th St",
+"elev_m": 116
+},
+{
+"id": "s_cmr_0057",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/6_S_Spokane_EW.jpg",
+"lat": 47.57138,
+"lon": -122.32596,
+"title": "6th Ave S & S Spokane St",
+"elev_m": 7
+},
+{
+"id": "s_cmr_0266",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/9_N_Thomas_NS.jpg",
+"lat": 47.61856,
+"lon": -122.34364,
+"title": "9th Ave N & Thomas St",
+"elev_m": 42
+},
+{
+"id": "s_cmr_0349",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Airport_S_Lucile.jpg",
+"lat": 47.5534,
+"lon": -122.32108,
+"title": "Airport Way S & S Lucile St",
+"elev_m": 6
+},
+{
+"id": "s_cmr_0063",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Airport_S_Norfolk_NS.jpg",
+"lat": 47.51361,
+"lon": -122.28811,
+"title": "Airport Way S & S Norfolk St",
+"elev_m": 5
+},
+{
+"id": "s_cmr_0068",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_Howe_NS.jpg",
+"lat": 47.63575,
+"lon": -122.34348,
+"title": "Aurora Ave N & Howe St",
+"elev_m": 87
+},
+{
+"id": "s_cmr_0071",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_105_EW.jpg",
+"lat": 47.70505,
+"lon": -122.34469,
+"title": "Aurora Ave N & N 105th St EW",
+"elev_m": 102
+},
+{
+"id": "s_cmr_0072",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_117_NS.jpg",
+"lat": 47.71478,
+"lon": -122.34485,
+"title": "Aurora Ave N & N 117th Pl",
+"elev_m": 121
+},
+{
+"id": "s_cmr_0073",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_130_EW.jpg",
+"lat": 47.72322,
+"lon": -122.3468,
+"title": "Aurora Ave N & N 130th St EW",
+"elev_m": 140
+},
+{
+"id": "s_cmr_0075",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_145_1.jpg",
+"lat": 47.7335,
+"lon": -122.34509,
+"title": "Aurora Ave N & N 145th St EW",
+"elev_m": 145
+},
+{
+"id": "s_cmr_0080",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_90_NS.jpg",
+"lat": 47.69057,
+"lon": -122.34639,
+"title": "Aurora Ave N & N 90th St",
+"elev_m": 91
+},
+{
+"id": "s_cmr_0082",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Aurora_N_Winona.jpg",
+"lat": 47.68277,
+"lon": -122.34448,
+"title": "Aurora Ave N & N Winona St",
+"elev_m": 63
+},
+{
+"id": "s_cmr_0369",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Boren_Yesler_NWC.jpg",
+"lat": 47.6017,
+"lon": -122.31782,
+"title": "Boren Ave & Yesler Way",
+"elev_m": 76
+},
+{
+"id": "s_cmr_0313",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Broadway_E_John_NS.jpg",
+"lat": 47.61991,
+"lon": -122.32087,
+"title": "Broadway & E John St",
+"elev_m": 104
+},
+{
+"id": "s_cmr_0251",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/California_SW_Admiral_NS.jpg",
+"lat": 47.5812,
+"lon": -122.38655,
+"title": "California Ave SW & SW Admiral Way",
+"elev_m": 102
+},
+{
+"id": "s_cmr_0252",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/California_SW_Hanford_NS.jpg",
+"lat": 47.57563,
+"lon": -122.38676,
+"title": "California Ave SW & SW Hanford St",
+"elev_m": 107
+},
+{
+"id": "s_cmr_0330",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Chelan_SW_Spokane.jpg",
+"lat": 47.57169,
+"lon": -122.3614,
+"title": "Chelan Ave SW & SW Spokane St",
+"elev_m": 4
+},
+{
+"id": "s_cmr_0351",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Delridge_SW_Genesee.jpg",
+"lat": 47.56291,
+"lon": -122.36335,
+"title": "Delridge Way SW & SW Genesee St",
+"elev_m": 28
+},
+{
+"id": "s_cmr_0354",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Delridge_SW_Henderson_NEC.jpg",
+"lat": 47.52287,
+"lon": -122.36009,
+"title": "Delridge Wy SW & SW Henderson St",
+"elev_m": 108
+},
+{
+"id": "s_cmr_0352",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Delridge_SW_Orchard_NEC.jpg",
+"lat": 47.53795,
+"lon": -122.3611,
+"title": "Delridge Wy SW & SW Orchard St",
+"elev_m": 59
+},
+{
+"id": "s_cmr_0355",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Delridge_SW_Juneau_NEC.jpg",
+"lat": 47.55011,
+"lon": -122.363,
+"title": "Delridge_SW_Juneau_NEC",
+"elev_m": 47
+},
+{
+"id": "s_cmr_0099",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/EMarg_S_16_NS.jpg",
+"lat": 47.53427,
+"lon": -122.3132,
+"title": "E Marginal Way S & 16th Ave S",
+"elev_m": 4
+},
+{
+"id": "s_cmr_0108",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Elliott_W_Mercer_NS.jpg",
+"lat": 47.62658,
+"lon": -122.36836,
+"title": "Elliott Ave W & W Mercer Pl",
+"elev_m": 6
+},
+{
+"id": "s_cmr_0109",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Evanston_N_36_EW.jpg",
+"lat": 47.65148,
+"lon": -122.35136,
+"title": "Evanston Ave N & N 36th St",
+"elev_m": 20
+},
+{
+"id": "s_cmr_0112",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Fauntleroy_SW_Cloverdale_NS.jpg",
+"lat": 47.52678,
+"lon": -122.39276,
+"title": "Fauntleroy Way SW & SW Cloverdale St",
+"elev_m": 38
+},
+{
+"id": "s_cmr_0371",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Green_Lake_N_46_S-Gore.jpg",
+"lat": 47.66213,
+"lon": -122.34858,
+"title": "Green Lake Way N & N 46th St",
+"elev_m": 95
+},
+{
+"id": "s_cmr_0206",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Greenwood_N_105_NS.jpg",
+"lat": 47.70508,
+"lon": -122.35545,
+"title": "Greenwood Ave N & N 105th St",
+"elev_m": 115
+},
+{
+"id": "s_cmr_0230",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Harbor_SW_Spokane_EW.jpg",
+"lat": 47.5701,
+"lon": -122.373,
+"title": "Harbor Ave SW & S Spokane St",
+"elev_m": 65
+},
+{
+"id": "s_cmr_0120",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/LCW_NE_125_1.jpg",
+"lat": 47.71913,
+"lon": -122.29532,
+"title": "Lake City Way NE & NE 125th St 1",
+"elev_m": 61
+},
+{
+"id": "s_cmr_0422",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/LCW_NE_135.jpg",
+"lat": 47.72648,
+"lon": -122.29229,
+"title": "Lake City Way NE & NE 135th St",
+"elev_m": 65
+},
+{
+"id": "s_cmr_0437",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/LCW_NE_82.jpg",
+"lat": 47.6867,
+"lon": -122.3133,
+"title": "Lake City Way NE & NE 82nd St",
+"elev_m": 112
+},
+{
+"id": "s_cmr_0421",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/LCW_NE_95.jpg",
+"lat": 47.69758,
+"lon": -122.30548,
+"title": "Lake City Way NE & NE 95th St",
+"elev_m": 75
+},
+{
+"id": "s_cmr_0424",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/LCW_NE_Northgate.jpg",
+"lat": 47.71044,
+"lon": -122.30047,
+"title": "Lake City Way NE & NE Northgate Way",
+"elev_m": 55
+},
+{
+"id": "s_cmr_0269",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/MLK_E_Yesler_NS.jpg",
+"lat": 47.60166,
+"lon": -122.29677,
+"title": "MLK Jr Way & E Yesler Way",
+"elev_m": 93
+},
+{
+"id": "s_cmr_0274",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/MLK_S_Cloverdale_NS.jpg",
+"lat": 47.52612,
+"lon": -122.27901,
+"title": "MLK Jr Way S & S Cloverdale St",
+"elev_m": 19
+},
+{
+"id": "s_cmr_0271",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/MLK_S_Dakota_NS.jpg",
+"lat": 47.56629,
+"lon": -122.29669,
+"title": "MLK Jr Way S & S Dakota St",
+"elev_m": 42
+},
+{
+"id": "s_cmr_0273",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/MLK_S_Graham_NS.jpg",
+"lat": 47.54606,
+"lon": -122.28545,
+"title": "MLK Jr Way S & S Graham St",
+"elev_m": 39
+},
+{
+"id": "s_cmr_0277",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/MLK_S_Juniper_NS.jpg",
+"lat": 47.49923,
+"lon": -122.27344,
+"title": "MLK Jr Way S & S Juniper St",
+"elev_m": 21
+},
+{
+"id": "s_cmr_0127",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/MLK_S_Othello_EW.jpg",
+"lat": 47.53718,
+"lon": -122.28117,
+"title": "MLK Way & S Othello St EW",
+"elev_m": 38
+},
+{
+"id": "s_cmr_0132",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Montlake_NE_Pacific_2.jpg",
+"lat": 47.64903,
+"lon": -122.3046,
+"title": "Montlake Blvd NE & NE Pacific St SWC",
+"elev_m": 22
+},
+{
+"id": "s_cmr_0289",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Rainier_S_51_EW.jpg",
+"lat": 47.52331,
+"lon": -122.26999,
+"title": "Rainier Ave S & 51st Ave S",
+"elev_m": 12
+},
+{
+"id": "s_cmr_0284",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Rainier_S_Alaska_NS.jpg",
+"lat": 47.5641,
+"lon": -122.28819,
+"title": "Rainier Ave S & S Alaska St",
+"elev_m": 17
+},
+{
+"id": "s_cmr_0282",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Rainier_S_Charlestown_NS.jpg",
+"lat": 47.57292,
+"lon": -122.29401,
+"title": "Rainier Ave S & S Charlestown St",
+"elev_m": 19
+},
+{
+"id": "s_cmr_0287",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Rainier_S_Othello.jpg",
+"lat": 47.53696,
+"lon": -122.27027,
+"title": "Rainier Ave S & S Othello St",
+"elev_m": 24
+},
+{
+"id": "s_cmr_0359",
+"src": "seattle",
+"url": "https://www.seattle.gov/trafficcams/images/Wallingford_N_45_SWC.jpg",
+"lat": 47.66503,
+"lon": -122.34021,
+"title": "Wallingford Ave N & N 45th St",
+"elev_m": 61
+},
+{
+"id": "w_auburn4",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/airports/auburn4.jpg",
+"lat": 47.3275,
+"lon": -122.22639,
+"title": "Auburn Municipal Airport East",
+"elev_m": 16
+},
+{
+"id": "w_405vc01321",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01321.jpg",
+"lat": 47.60867,
+"lon": -122.18793,
+"title": "I-405 @ MP 13.2: SE 1st St",
+"elev_m": 13
+},
+{
+"id": "w_405vc01345",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01345.jpg",
+"lat": 47.61203,
+"lon": -122.18848,
+"title": "I-405 @ MP 13.5: NE 2nd Pl",
+"elev_m": 21
+},
+{
+"id": "w_405vc01812",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01812.jpg",
+"lat": 47.67915,
+"lon": -122.18282,
+"title": "I-405 @ MP 18.1: NE 85th St, NB Ramps",
+"elev_m": 82
+},
+{
+"id": "w_405vc00034",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00034.jpg",
+"lat": 47.46259,
+"lon": -122.25833,
+"title": "I-405 at MP 0.3: Southcenter",
+"elev_m": 27
+},
+{
+"id": "w_405vc00052",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00052.jpg",
+"lat": 47.46176,
+"lon": -122.25427,
+"title": "I-405 at MP 0.5: Andover Park W",
+"elev_m": 22
+},
+{
+"id": "w_405vc00140",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00140.jpg",
+"lat": 47.46631,
+"lon": -122.23735,
+"title": "I-405 at MP 1.4: Longacres Dr",
+"elev_m": 8
+},
+{
+"id": "w_405vc01014",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01014.jpg",
+"lat": 47.56766,
+"lon": -122.17972,
+"title": "I-405 at MP 10.14: Coal Creek Pkwy",
+"elev_m": 23
+},
+{
+"id": "w_405vc01066",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01066.jpg",
+"lat": 47.57386,
+"lon": -122.1765,
+"title": "I-405 at MP 10.6: SE 40th St",
+"elev_m": 53
+},
+{
+"id": "w_405vc01118",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01118.jpg",
+"lat": 47.58111,
+"lon": -122.17571,
+"title": "I-405 at MP 11.1: I-90 Interchange, NW Quadrant",
+"elev_m": 30
+},
+{
+"id": "w_405vc01121",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01121.jpg",
+"lat": 47.58203,
+"lon": -122.17503,
+"title": "I-405 at MP 11.2: Richards Rd",
+"elev_m": 38
+},
+{
+"id": "w_405vc01194",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01194.jpg",
+"lat": 47.59091,
+"lon": -122.18112,
+"title": "I-405 at MP 11.9: SE 20th St, SB",
+"elev_m": 38
+},
+{
+"id": "w_405vc01106",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01106.jpg",
+"lat": 47.57954,
+"lon": -122.17414,
+"title": "I-405 at MP 11: I-90 Interchange (Factoria)",
+"elev_m": 38
+},
+{
+"id": "w_405vc01105",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01105.jpg",
+"lat": 47.57939,
+"lon": -122.17412,
+"title": "I-405 at MP 11: I-90 Interchange SE Quad",
+"elev_m": 38
+},
+{
+"id": "w_405vc01261",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01261.jpg",
+"lat": 47.6009,
+"lon": -122.18153,
+"title": "I-405 at MP 12.6: SE 9th Pl",
+"elev_m": 24
+},
+{
+"id": "w_405vc01286",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01286.jpg",
+"lat": 47.60422,
+"lon": -122.18477,
+"title": "I-405 at MP 12.8: SE 8th St",
+"elev_m": 22
+},
+{
+"id": "w_405vc01198",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01198.jpg",
+"lat": 47.59218,
+"lon": -122.18048,
+"title": "I-405 at MP 12: SE 20th St, NB",
+"elev_m": 47
+},
+{
+"id": "w_405vc01355",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01355.jpg",
+"lat": 47.61342,
+"lon": -122.18843,
+"title": "I-405 at MP 13.5: NE 4th St",
+"elev_m": 27
+},
+{
+"id": "w_405vc01368",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01368.jpg",
+"lat": 47.61531,
+"lon": -122.18848,
+"title": "I-405 at MP 13.6: NE 6th St",
+"elev_m": 29
+},
+{
+"id": "w_405vc01370",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01370.jpg",
+"lat": 47.61635,
+"lon": -122.18807,
+"title": "I-405 at MP 13.7: NE 7th St, East",
+"elev_m": 33
+},
+{
+"id": "w_405vc01374",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01374.jpg",
+"lat": 47.61584,
+"lon": -122.18935,
+"title": "I-405 at MP 13.7: NE 7th St, West",
+"elev_m": 37
+},
+{
+"id": "w_405vc01383",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01383.jpg",
+"lat": 47.61749,
+"lon": -122.18853,
+"title": "I-405 at MP 13.8: NE 8th St",
+"elev_m": 40
+},
+{
+"id": "w_405vc01398",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01398.jpg",
+"lat": 47.61968,
+"lon": -122.18855,
+"title": "I-405 at MP 13.9: NE 10th St",
+"elev_m": 52
+},
+{
+"id": "w_405vc01392",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01392.jpg",
+"lat": 47.6188,
+"lon": -122.18855,
+"title": "I-405 at MP 13.9: NE 9th St",
+"elev_m": 48
+},
+{
+"id": "w_405vc01427",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01427.jpg",
+"lat": 47.62393,
+"lon": -122.18855,
+"title": "I-405 at MP 14.2: NE 14th St",
+"elev_m": 65
+},
+{
+"id": "w_405vc01458",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01458.jpg",
+"lat": 47.6284,
+"lon": -122.18846,
+"title": "I-405 at MP 14.5: NE 20th St",
+"elev_m": 73
+},
+{
+"id": "w_405vc01469",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01469.jpg",
+"lat": 47.62997,
+"lon": -122.18823,
+"title": "I-405 at MP 14.6: NE 22nd St",
+"elev_m": 64
+},
+{
+"id": "w_405vc01483",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01483.jpg",
+"lat": 47.63193,
+"lon": -122.1878,
+"title": "I-405 at MP 14.8: SR 520 Interchange",
+"elev_m": 57
+},
+{
+"id": "w_405vc01492",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01492.jpg",
+"lat": 47.63304,
+"lon": -122.18824,
+"title": "I-405 at MP 14.9: Northup Way",
+"elev_m": 54
+},
+{
+"id": "w_405vc01575",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01575.jpg",
+"lat": 47.64515,
+"lon": -122.18676,
+"title": "I-405 at MP 15.7: NE 39th St",
+"elev_m": 110
+},
+{
+"id": "w_405vc01629",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01629.jpg",
+"lat": 47.653,
+"lon": -122.18684,
+"title": "I-405 at MP 16.3: NE 48th St",
+"elev_m": 137
+},
+{
+"id": "w_405vc01736",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01736.jpg",
+"lat": 47.66843,
+"lon": -122.18804,
+"title": "I-405 at MP 17.3: NE 70th,SB Ramps",
+"elev_m": 108
+},
+{
+"id": "w_405vc01813",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01813.jpg",
+"lat": 47.67918,
+"lon": -122.18521,
+"title": "I-405 at MP 18.13: NE 85th St, SB Ramps",
+"elev_m": 79
+},
+{
+"id": "w_405vc01876",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01876.jpg",
+"lat": 47.68843,
+"lon": -122.18179,
+"title": "I-405 at MP 18.7: NE 98th St",
+"elev_m": 85
+},
+{
+"id": "w_405vc01987",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc01987.jpg",
+"lat": 47.70434,
+"lon": -122.17938,
+"title": "I-405 at MP 19.8: NE 116th St",
+"elev_m": 57
+},
+{
+"id": "w_405vc00229",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00229.jpg",
+"lat": 47.46804,
+"lon": -122.2187,
+"title": "I-405 at MP 2.2: SR 167 Interchange",
+"elev_m": 10
+},
+{
+"id": "w_405vc02041",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02041.jpg",
+"lat": 47.71129,
+"lon": -122.18632,
+"title": "I-405 at MP 20.4: NE 124th St, SB Ramps",
+"elev_m": 39
+},
+{
+"id": "w_405vc02066",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02066.jpg",
+"lat": 47.71498,
+"lon": -122.18513,
+"title": "I-405 at MP 20.6: NE 128th St",
+"elev_m": 53
+},
+{
+"id": "w_405vc02132",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02132.jpg",
+"lat": 47.72431,
+"lon": -122.18959,
+"title": "I-405 at MP 21.3: NE 139th St",
+"elev_m": 60
+},
+{
+"id": "w_405vc02256",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02256.jpg",
+"lat": 47.74199,
+"lon": -122.18691,
+"title": "I-405 at MP 22.5: NE 160th St",
+"elev_m": 87
+},
+{
+"id": "w_405vc02337",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02337.jpg",
+"lat": 47.75353,
+"lon": -122.18619,
+"title": "I-405 at MP 23.3: NE 175th St",
+"elev_m": 35
+},
+{
+"id": "w_405vc02393",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02393.jpg",
+"lat": 47.76135,
+"lon": -122.18418,
+"title": "I-405 at MP 23.9: NE 183rd St",
+"elev_m": 9
+},
+{
+"id": "w_405vc02510",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02510.jpg",
+"lat": 47.77752,
+"lon": -122.19171,
+"title": "I-405 at MP 25.1: 243rd St SE",
+"elev_m": 35
+},
+{
+"id": "w_405vc02563",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02563.jpg",
+"lat": 47.78475,
+"lon": -122.19542,
+"title": "I-405 at MP 25.6: 236th St SE, NB",
+"elev_m": 61
+},
+{
+"id": "w_405vc02618",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02618.jpg",
+"lat": 47.78995,
+"lon": -122.20423,
+"title": "I-405 at MP 26.1: 230th St SE",
+"elev_m": 47
+},
+{
+"id": "w_405vc02746",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02746.jpg",
+"lat": 47.80194,
+"lon": -122.22475,
+"title": "I-405 at MP 27.4: 216th St SE, NB",
+"elev_m": 78
+},
+{
+"id": "w_405vc02708",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02708.jpg",
+"lat": 47.79772,
+"lon": -122.21985,
+"title": "I-405 at MP 27: 220th St SE",
+"elev_m": 64
+},
+{
+"id": "w_405vc02826",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02826.jpg",
+"lat": 47.81224,
+"lon": -122.23129,
+"title": "I-405 at MP 28.2: 204th St SE, SB",
+"elev_m": 121
+},
+{
+"id": "w_405vc02895",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02895.jpg",
+"lat": 47.81954,
+"lon": -122.24133,
+"title": "I-405 at MP 28.9: Damson Rd",
+"elev_m": 121
+},
+{
+"id": "w_405vc02924",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc02924.jpg",
+"lat": 47.82202,
+"lon": -122.24633,
+"title": "I-405 at MP 29.2: Bing Rd",
+"elev_m": 140
+},
+{
+"id": "w_405vc00345",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00345.jpg",
+"lat": 47.47745,
+"lon": -122.20327,
+"title": "I-405 at MP 3.4: S 5th St",
+"elev_m": 26
+},
+{
+"id": "w_405vc00364",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00364.jpg",
+"lat": 47.47985,
+"lon": -122.20098,
+"title": "I-405 at MP 3.6: S 3rd St",
+"elev_m": 18
+},
+{
+"id": "w_405vc00417",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00417.jpg",
+"lat": 47.48572,
+"lon": -122.19476,
+"title": "I-405 at MP 4.1: SR 169 Interchange",
+"elev_m": 19
+},
+{
+"id": "w_405vc00537",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00537.jpg",
+"lat": 47.50198,
+"lon": -122.19633,
+"title": "I-405 at MP 5.3: NE Park Dr",
+"elev_m": 37
+},
+{
+"id": "w_405vc00652",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00652.jpg",
+"lat": 47.5186,
+"lon": -122.19836,
+"title": "I-405 at MP 6.5: NE 30th St",
+"elev_m": 68
+},
+{
+"id": "w_405vc00747",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00747.jpg",
+"lat": 47.53226,
+"lon": -122.19737,
+"title": "I-405 at MP 7.4: NE 44th St",
+"elev_m": 12
+},
+{
+"id": "w_405vc00840",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00840.jpg",
+"lat": 47.54523,
+"lon": -122.1954,
+"title": "I-405 at MP 8.4: SE 64th St",
+"elev_m": 28
+},
+{
+"id": "w_405vc00926",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00926.jpg",
+"lat": 47.55691,
+"lon": -122.18999,
+"title": "I-405 at MP 9.2: 112th Ave SE",
+"elev_m": 36
+},
+{
+"id": "w_405vc00980",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc00980.jpg",
+"lat": 47.56461,
+"lon": -122.18654,
+"title": "I-405 at MP 9.8: SE 46th St",
+"elev_m": 28
+},
+{
+"id": "w_005vc14998",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14998.jpg",
+"lat": 47.40293,
+"lon": -122.29224,
+"title": "I-5 @ MP 149.98: S 222nd St",
+"elev_m": 130
+},
+{
+"id": "w_005vc15031",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15031.jpg",
+"lat": 47.4079,
+"lon": -122.29182,
+"title": "I-5 @ MP 150.31: S 216th St",
+"elev_m": 144
+},
+{
+"id": "w_005vc15413",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15413.jpg",
+"lat": 47.45751,
+"lon": -122.2633,
+"title": "I-5 NB at MP 154.1: Klickitat Dr",
+"elev_m": 16
+},
+{
+"id": "w_005vc13921",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc13921.jpg",
+"lat": 47.25363,
+"lon": -122.33185,
+"title": "I-5 at MP 139.2: Emerald St",
+"elev_m": 13
+},
+{
+"id": "w_005vc13951",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc13951.jpg",
+"lat": 47.25775,
+"lon": -122.32953,
+"title": "I-5 at MP 139.5: Pierce Co Line",
+"elev_m": 20
+},
+{
+"id": "w_005vc14016",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14016.jpg",
+"lat": 47.26547,
+"lon": -122.32162,
+"title": "I-5 at MP 140.1: S 375th St",
+"elev_m": 52
+},
+{
+"id": "w_005vc14065",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14065.jpg",
+"lat": 47.2713,
+"lon": -122.3157,
+"title": "I-5 at MP 140.6: Weigh Station",
+"elev_m": 66
+},
+{
+"id": "w_005vc14188",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14188.jpg",
+"lat": 47.28811,
+"lon": -122.30686,
+"title": "I-5 at MP 141.8: SR 18 Interchange, S",
+"elev_m": 105
+},
+{
+"id": "w_005vc14379",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14379.jpg",
+"lat": 47.31484,
+"lon": -122.29732,
+"title": "I-5 at MP 143.7: S 320th St",
+"elev_m": 131
+},
+{
+"id": "w_005vc14300",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14300.jpg",
+"lat": 47.3037,
+"lon": -122.30163,
+"title": "I-5 at MP 143: S 333rd St",
+"elev_m": 123
+},
+{
+"id": "w_005vc14460",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14460.jpg",
+"lat": 47.32636,
+"lon": -122.29397,
+"title": "I-5 at MP 144.6: S 308th St",
+"elev_m": 134
+},
+{
+"id": "w_005vc14531",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14531.jpg",
+"lat": 47.3365,
+"lon": -122.29311,
+"title": "I-5 at MP 145.3: S 296th St",
+"elev_m": 135
+},
+{
+"id": "w_005vc14683",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14683.jpg",
+"lat": 47.35805,
+"lon": -122.29619,
+"title": "I-5 at MP 146.8: S 272nd St",
+"elev_m": 122
+},
+{
+"id": "w_005vc14605",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14605.jpg",
+"lat": 47.34713,
+"lon": -122.29314,
+"title": "I-5 at MP 146: S 284th St",
+"elev_m": 121
+},
+{
+"id": "w_005vc14772",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14772.jpg",
+"lat": 47.37091,
+"lon": -122.29293,
+"title": "I-5 at MP 147.7: S 260th St",
+"elev_m": 114
+},
+{
+"id": "w_005vc14844",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14844.jpg",
+"lat": 47.38117,
+"lon": -122.29036,
+"title": "I-5 at MP 148.4: S 248th St",
+"elev_m": 110
+},
+{
+"id": "w_005vc14907",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc14907.jpg",
+"lat": 47.38975,
+"lon": -122.28768,
+"title": "I-5 at MP 149.0: SR 516, NB Exit",
+"elev_m": 101
+},
+{
+"id": "w_005vc15052",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15052.jpg",
+"lat": 47.41533,
+"lon": -122.28973,
+"title": "I-5 at MP 150.0: SR 509",
+"elev_m": 120
+},
+{
+"id": "w_005vc15230",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15230.jpg",
+"lat": 47.43205,
+"lon": -122.27073,
+"title": "I-5 at MP 152.3: S 188th St",
+"elev_m": 89
+},
+{
+"id": "w_005vc15280",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15280.jpg",
+"lat": 47.43915,
+"lon": -122.26918,
+"title": "I-5 at MP 152.8: S 183rd St",
+"elev_m": 106
+},
+{
+"id": "w_005vc15531",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15531.jpg",
+"lat": 47.47393,
+"lon": -122.26967,
+"title": "I-5 at MP 155.3: S 144th St",
+"elev_m": 43
+},
+{
+"id": "w_005vc15664",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15664.jpg",
+"lat": 47.49177,
+"lon": -122.2649,
+"title": "I-5 at MP 156.6: Duwamish River",
+"elev_m": 46
+},
+{
+"id": "w_005vc15718",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15718.jpg",
+"lat": 47.4972,
+"lon": -122.27,
+"title": "I-5 at MP 157.1: MLK Jr Way S",
+"elev_m": 54
+},
+{
+"id": "w_005vc15735",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15735.jpg",
+"lat": 47.4995,
+"lon": -122.2745,
+"title": "I-5 at MP 157.3: MLK Jr Way, N",
+"elev_m": 22
+},
+{
+"id": "w_005vc15887",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15887.jpg",
+"lat": 47.51932,
+"lon": -122.28936,
+"title": "I-5 at MP 158.8: S Benefit St",
+"elev_m": 22
+},
+{
+"id": "w_005vc15920",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15920.jpg",
+"lat": 47.52395,
+"lon": -122.29123,
+"title": "I-5 at MP 159.2: S Henderson St",
+"elev_m": 11
+},
+{
+"id": "w_005vc15970",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc15970.jpg",
+"lat": 47.53091,
+"lon": -122.29393,
+"title": "I-5 at MP 159.7: S Rose St (Mid-Boeing Field)",
+"elev_m": 27
+},
+{
+"id": "w_005vc16049",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16049.jpg",
+"lat": 47.5408,
+"lon": -122.30228,
+"title": "I-5 at MP 160.4: S Willow St",
+"elev_m": 45
+},
+{
+"id": "w_005vc16097",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16097.jpg",
+"lat": 47.54635,
+"lon": -122.30841,
+"title": "I-5 at MP 160.9: S Graham St",
+"elev_m": 18
+},
+{
+"id": "w_005vc16123",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16123.jpg",
+"lat": 47.54898,
+"lon": -122.3124,
+"title": "I-5 at MP 161.2: Albro Pl",
+"elev_m": 20
+},
+{
+"id": "w_005vc16195",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16195.jpg",
+"lat": 47.55758,
+"lon": -122.32044,
+"title": "I-5 at MP 161.9: S Hudson St",
+"elev_m": 46
+},
+{
+"id": "w_005vc16272",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16272.jpg",
+"lat": 47.56834,
+"lon": -122.3206,
+"title": "I-5 at MP 162.7: S Andover St",
+"elev_m": 11
+},
+{
+"id": "w_005vc16377",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16377.jpg",
+"lat": 47.58361,
+"lon": -122.31981,
+"title": "I-5 at MP 163.7: S Walker St",
+"elev_m": 13
+},
+{
+"id": "w_005vc16440",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16440.jpg",
+"lat": 47.5925,
+"lon": -122.32086,
+"title": "I-5 at MP 164.4: Judkins St",
+"elev_m": 17
+},
+{
+"id": "w_005vc16540",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16540.jpg",
+"lat": 47.6044,
+"lon": -122.3298,
+"title": "I-5 at MP 165.4: 5th Ave/Cherry",
+"elev_m": 58
+},
+{
+"id": "w_005vc16630",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16630.jpg",
+"lat": 47.61792,
+"lon": -122.32841,
+"title": "I-5 at MP 166.3: Howell St",
+"elev_m": 46
+},
+{
+"id": "w_005vc16763",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16763.jpg",
+"lat": 47.6363,
+"lon": -122.32271,
+"title": "I-5 at MP 167.6: Boylston Ave",
+"elev_m": 49
+},
+{
+"id": "w_005vc16859",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16859.jpg",
+"lat": 47.65032,
+"lon": -122.32243,
+"title": "I-5 at MP 168.5: Eastlake Ave Express Lanes",
+"elev_m": 17
+},
+{
+"id": "w_005vc16887",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16887.jpg",
+"lat": 47.653,
+"lon": -122.32261,
+"title": "I-5 at MP 168.8: Ship Canal Bridge",
+"elev_m": 3
+},
+{
+"id": "w_005vc16965",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc16965.jpg",
+"lat": 47.66553,
+"lon": -122.32174,
+"title": "I-5 at MP 169.6: NE 50th St",
+"elev_m": 67
+},
+{
+"id": "w_005vc17078",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17078.jpg",
+"lat": 47.68185,
+"lon": -122.3206,
+"title": "I-5 at MP 170.7: Lake City Way",
+"elev_m": 77
+},
+{
+"id": "w_005vc17153",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17153.jpg",
+"lat": 47.69111,
+"lon": -122.32908,
+"title": "I-5 at MP 171.5: NE 85th St",
+"elev_m": 89
+},
+{
+"id": "w_005vc17245",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17245.jpg",
+"lat": 47.70404,
+"lon": -122.32873,
+"title": "I-5 at MP 172.4: 1st Ave & 103rd",
+"elev_m": 80
+},
+{
+"id": "w_005vc17315",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17315.jpg",
+"lat": 47.71388,
+"lon": -122.32694,
+"title": "I-5 at MP 173.1: NE 117th St",
+"elev_m": 109
+},
+{
+"id": "w_005vc17461",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17461.jpg",
+"lat": 47.73477,
+"lon": -122.32505,
+"title": "I-5 at MP 174.6: NE 145th St",
+"elev_m": 98
+},
+{
+"id": "w_005vc17510",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17510.jpg",
+"lat": 47.7415,
+"lon": -122.32938,
+"title": "I-5 at MP 175.1: NE 155th St",
+"elev_m": 104
+},
+{
+"id": "w_005vc17627",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17627.jpg",
+"lat": 47.75783,
+"lon": -122.3279,
+"title": "I-5 at MP 176.2: NE 175th St, NB",
+"elev_m": 126
+},
+{
+"id": "w_005vc17603",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17603.jpg",
+"lat": 47.75449,
+"lon": -122.33047,
+"title": "I-5 at MP 176: NE 175th St",
+"elev_m": 118
+},
+{
+"id": "w_005vc17722",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17722.jpg",
+"lat": 47.77064,
+"lon": -122.32119,
+"title": "I-5 at MP 177.2: NE 195th St",
+"elev_m": 120
+},
+{
+"id": "w_005vc17776",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17776.jpg",
+"lat": 47.7779,
+"lon": -122.3176,
+"title": "I-5 at MP 177.7: NE 205th St",
+"elev_m": 96
+},
+{
+"id": "w_005vc17828",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17828.jpg",
+"lat": 47.78533,
+"lon": -122.3161,
+"title": "I-5 at MP 178.2: 236th St SW",
+"elev_m": 120
+},
+{
+"id": "w_005vc17928",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17928.jpg",
+"lat": 47.79963,
+"lon": -122.31428,
+"title": "I-5 at MP 179.2: 220th St SW",
+"elev_m": 137
+},
+{
+"id": "w_005vc17966",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc17966.jpg",
+"lat": 47.80432,
+"lon": -122.30986,
+"title": "I-5 at MP 179.6: 212th St SW",
+"elev_m": 132
+},
+{
+"id": "w_005vc18065",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18065.jpg",
+"lat": 47.81316,
+"lon": -122.29329,
+"title": "I-5 at MP 180.6: 44th Ave W",
+"elev_m": 111
+},
+{
+"id": "w_005vc18155",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18155.jpg",
+"lat": 47.8213,
+"lon": -122.27805,
+"title": "I-5 at MP 181.5: 196th St SW",
+"elev_m": 123
+},
+{
+"id": "w_005vc18250",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18250.jpg",
+"lat": 47.83025,
+"lon": -122.26285,
+"title": "I-5 at MP 182.5: 186th St SW",
+"elev_m": 115
+},
+{
+"id": "w_005vc18389",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18389.jpg",
+"lat": 47.84997,
+"lon": -122.25719,
+"title": "I-5 at MP 183.8: 164th St, Ramp",
+"elev_m": 143
+},
+{
+"id": "w_405vc03022",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/405vc03022.jpg",
+"lat": 47.8373,
+"lon": -122.26045,
+"title": "I-5 at MP 183: I-405 Interchange (Alderwood)",
+"elev_m": 117
+},
+{
+"id": "w_005vc18414",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18414.jpg",
+"lat": 47.85329,
+"lon": -122.25531,
+"title": "I-5 at MP 184.1: Ash Way",
+"elev_m": 151
+},
+{
+"id": "w_005vc18577",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18577.jpg",
+"lat": 47.87665,
+"lon": -122.24071,
+"title": "I-5 at MP 185.7: 134th St SW",
+"elev_m": 148
+},
+{
+"id": "w_005vc18507",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18507.jpg",
+"lat": 47.86498,
+"lon": -122.24568,
+"title": "I-5 at MP 185: 148th St SW",
+"elev_m": 171
+},
+{
+"id": "w_005vc18648",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18648.jpg",
+"lat": 47.88269,
+"lon": -122.2323,
+"title": "I-5 at MP 186.4: 128th St SW",
+"elev_m": 137
+},
+{
+"id": "w_005vc18748",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/005vc18748.jpg",
+"lat": 47.89347,
+"lon": -122.21938,
+"title": "I-5 at MP 187.4: 112th St SW, SB",
+"elev_m": 146
+},
+{
+"id": "w_090vc01049",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01049.jpg",
+"lat": 47.57981,
+"lon": -122.16236,
+"title": "I-90 at MP 10.4: 133rd Ave SE",
+"elev_m": 56
+},
+{
+"id": "w_090vc01154",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01154.jpg",
+"lat": 47.57875,
+"lon": -122.14022,
+"title": "I-90 at MP 11.5: 150th Ave SE",
+"elev_m": 99
+},
+{
+"id": "w_090vc01168",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01168.jpg",
+"lat": 47.57834,
+"lon": -122.13737,
+"title": "I-90 at MP 11.7: 153rd Ave SE",
+"elev_m": 98
+},
+{
+"id": "w_090vc01190",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01190.jpg",
+"lat": 47.57803,
+"lon": -122.13263,
+"title": "I-90 at MP 11.9: 161st Ave SE",
+"elev_m": 100
+},
+{
+"id": "w_090vc01103",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01103.jpg",
+"lat": 47.57931,
+"lon": -122.15107,
+"title": "I-90 at MP 11: 142nd Pl SE",
+"elev_m": 92
+},
+{
+"id": "w_090vc01243",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01243.jpg",
+"lat": 47.57456,
+"lon": -122.12255,
+"title": "I-90 at MP 12.4: 163rd Ave SE",
+"elev_m": 94
+},
+{
+"id": "w_090vc01257",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01257.jpg",
+"lat": 47.57361,
+"lon": -122.11989,
+"title": "I-90 at MP 12.5: 165th Ave SE",
+"elev_m": 87
+},
+{
+"id": "w_090vc01350",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01350.jpg",
+"lat": 47.56694,
+"lon": -122.10278,
+"title": "I-90 at MP 13.5: W Lk Sammamish Pkwy",
+"elev_m": 67
+},
+{
+"id": "w_090vc01446",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01446.jpg",
+"lat": 47.55807,
+"lon": -122.08641,
+"title": "I-90 at MP 14.4: 192nd Ave SE",
+"elev_m": 41
+},
+{
+"id": "w_090vc01581",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01581.jpg",
+"lat": 47.54849,
+"lon": -122.06145,
+"title": "I-90 at MP 15.8: SR 900 Interchange",
+"elev_m": 15
+},
+{
+"id": "w_090vc01717",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01717.jpg",
+"lat": 47.54005,
+"lon": -122.03576,
+"title": "I-90 at MP 17.1: Front St EB Ramp",
+"elev_m": 21
+},
+{
+"id": "w_090vc01702",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01702.jpg",
+"lat": 47.54146,
+"lon": -122.03821,
+"title": "I-90 at MP 17: Front St",
+"elev_m": 28
+},
+{
+"id": "w_090vc01864",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01864.jpg",
+"lat": 47.53673,
+"lon": -122.01249,
+"title": "I-90 at MP 18.6: 246th Ave SE, WB",
+"elev_m": 124
+},
+{
+"id": "w_090vc01808",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01808.jpg",
+"lat": 47.53164,
+"lon": -122.02252,
+"title": "I-90 at MP 18: Sunset Way",
+"elev_m": 51
+},
+{
+"id": "w_090vc01941",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc01941.jpg",
+"lat": 47.53271,
+"lon": -121.99781,
+"title": "I-90 at MP 19.4: 256th Ave SE",
+"elev_m": 120
+},
+{
+"id": "w_090vc02130",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc02130.jpg",
+"lat": 47.53337,
+"lon": -121.96098,
+"title": "I-90 at MP 21.3: 284th Ave SE",
+"elev_m": 152
+},
+{
+"id": "w_090vc02495",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc02495.jpg",
+"lat": 47.50593,
+"lon": -121.8987,
+"title": "I-90 at MP 24.9",
+"elev_m": 262
+},
+{
+"id": "w_090vc02567",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc02567.jpg",
+"lat": 47.50924,
+"lon": -121.88402,
+"title": "I-90 at MP 25.65: Westbound at SR 18",
+"elev_m": 289
+},
+{
+"id": "w_090vc00202",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00202.jpg",
+"lat": 47.5903,
+"lon": -122.33001,
+"title": "I-90 at MP 2: 3rd Ave S and Edgar Martinez Dr",
+"elev_m": 9
+},
+{
+"id": "w_090vc00329",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00329.jpg",
+"lat": 47.59004,
+"lon": -122.30847,
+"title": "I-90 at MP 3.2: Rainier Ave S",
+"elev_m": 31
+},
+{
+"id": "w_090vc00422",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00422.jpg",
+"lat": 47.59004,
+"lon": -122.28851,
+"title": "I-90 at MP 4.2: East Portal, Mt Baker Tunnel",
+"elev_m": 50
+},
+{
+"id": "w_090vc00579",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00579.jpg",
+"lat": 47.58925,
+"lon": -122.25494,
+"title": "I-90 at MP 5.7: Floating Bridge, East Highrise",
+"elev_m": 3
+},
+{
+"id": "w_090vc00508",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00508.jpg",
+"lat": 47.58959,
+"lon": -122.27011,
+"title": "I-90 at MP 5: Floating Bridge Midspan",
+"elev_m": 3
+},
+{
+"id": "w_090vc00670",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00670.jpg",
+"lat": 47.5896,
+"lon": -122.2377,
+"title": "I-90 at MP 6.7: 76th Ave SE",
+"elev_m": 21
+},
+{
+"id": "w_090vc00789",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00789.jpg",
+"lat": 47.58003,
+"lon": -122.21642,
+"title": "I-90 at MP 7.8: Shorewood",
+"elev_m": 34
+},
+{
+"id": "w_090vc00835",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00835.jpg",
+"lat": 47.57787,
+"lon": -122.20739,
+"title": "I-90 at MP 8.3: E Mercer Way",
+"elev_m": 26
+},
+{
+"id": "w_090vc00848",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00848.jpg",
+"lat": 47.57772,
+"lon": -122.2046,
+"title": "I-90 at MP 8.4: Barnabie Pt",
+"elev_m": 19
+},
+{
+"id": "w_090vc00891",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00891.jpg",
+"lat": 47.57971,
+"lon": -122.19591,
+"title": "I-90 at MP 8.9: 108th Ave SE",
+"elev_m": 25
+},
+{
+"id": "w_090vc00914",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00914.jpg",
+"lat": 47.57989,
+"lon": -122.1907,
+"title": "I-90 at MP 9.1: 112th Ave SE",
+"elev_m": 24
+},
+{
+"id": "w_090vc00921",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00921.jpg",
+"lat": 47.57905,
+"lon": -122.18956,
+"title": "I-90 at MP 9.2: Bellevue Way SE",
+"elev_m": 13
+},
+{
+"id": "w_090vc00973",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/090vc00973.jpg",
+"lat": 47.57996,
+"lon": -122.17874,
+"title": "I-90 at MP 9.7: 118th Ave SE",
+"elev_m": 15
+},
+{
+"id": "w_renton",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/airports/renton.jpg",
+"lat": 47.49306,
+"lon": -122.21556,
+"title": "Renton Municipal Airport",
+"elev_m": 6
+},
+{
+"id": "w_104vc03014",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/104vc03014.jpg",
+"lat": 47.76895,
+"lon": -122.30107,
+"title": "SR 104 at MP 30.1: 19th Ave NE",
+"elev_m": 74
+},
+{
+"id": "w_104vc03130",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/104vc03130.jpg",
+"lat": 47.75854,
+"lon": -122.28242,
+"title": "SR 104 at MP 31.3: 35th Ave NE",
+"elev_m": 35
+},
+{
+"id": "w_161vc03384",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/161vc03384.jpg",
+"lat": 47.25769,
+"lon": -122.29481,
+"title": "SR 161 at MP 32.5: Military Rd",
+"elev_m": 89
+},
+{
+"id": "w_161vc03331",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/orflow/161vc03331.jpg",
+"lat": 47.25005,
+"lon": -122.29376,
+"title": "SR 161 at MP 33.3: 8th St",
+"elev_m": 108
+},
+{
+"id": "w_161vc03500",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/161vc03500.jpg",
+"lat": 47.27274,
+"lon": -122.30597,
+"title": "SR 161 at MP 33.7: 19th Way S",
+"elev_m": 92
+},
+{
+"id": "w_167vc00031",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/orflow/167vc00031.jpg",
+"lat": 47.2525,
+"lon": -122.36167,
+"title": "SR 167 at MP 0.3: 3rd Ave E",
+"elev_m": 3
+},
+{
+"id": "w_167vc01067",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/orflow/167vc01067.jpg",
+"lat": 47.25039,
+"lon": -122.25629,
+"title": "SR 167 at MP 10.6: Stewart Rd, NB Ramp",
+"elev_m": 19
+},
+{
+"id": "w_167vc01165",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01165.jpg",
+"lat": 47.26417,
+"lon": -122.26161,
+"title": "SR 167 at MP 11.6: S 376th St",
+"elev_m": 23
+},
+{
+"id": "w_167vc01213",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01213.jpg",
+"lat": 47.27098,
+"lon": -122.25985,
+"title": "SR 167 at MP 12.1: Ellingson Rd, S",
+"elev_m": 25
+},
+{
+"id": "w_167vc01311",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01311.jpg",
+"lat": 47.28503,
+"lon": -122.25814,
+"title": "SR 167 at MP 13.1: S 353rd St",
+"elev_m": 23
+},
+{
+"id": "w_167vc01386",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01386.jpg",
+"lat": 47.29583,
+"lon": -122.25666,
+"title": "SR 167 at MP 13.8: 15th St SW, West",
+"elev_m": 21
+},
+{
+"id": "w_167vc01448",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01448.jpg",
+"lat": 47.30396,
+"lon": -122.25225,
+"title": "SR 167 at MP 14.5: 4th St SW",
+"elev_m": 25
+},
+{
+"id": "w_167vc01477",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01477.jpg",
+"lat": 47.30843,
+"lon": -122.24842,
+"title": "SR 167 at MP 14.7: W Main St",
+"elev_m": 19
+},
+{
+"id": "w_167vc01553",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01553.jpg",
+"lat": 47.31895,
+"lon": -122.24475,
+"title": "SR 167 at MP 15.5: 13th St NW",
+"elev_m": 18
+},
+{
+"id": "w_167vc01633",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01633.jpg",
+"lat": 47.33044,
+"lon": -122.24466,
+"title": "SR 167 at MP 16.3: 26th St NW",
+"elev_m": 16
+},
+{
+"id": "w_167vc01710",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01710.jpg",
+"lat": 47.34164,
+"lon": -122.2446,
+"title": "SR 167 at MP 17.1: 37th St NW",
+"elev_m": 14
+},
+{
+"id": "w_167vc01796",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01796.jpg",
+"lat": 47.35411,
+"lon": -122.24456,
+"title": "SR 167 at MP 17.9: S 277th St, East",
+"elev_m": 14
+},
+{
+"id": "w_167vc01899",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01899.jpg",
+"lat": 47.36893,
+"lon": -122.24436,
+"title": "SR 167 at MP 18.9: Green River",
+"elev_m": 15
+},
+{
+"id": "w_167vc01964",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc01964.jpg",
+"lat": 47.37831,
+"lon": -122.24431,
+"title": "SR 167 at MP 19.6: Willis St",
+"elev_m": 15
+},
+{
+"id": "w_167vc02033",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02033.jpg",
+"lat": 47.3885,
+"lon": -122.2433,
+"title": "SR 167 at MP 20.3: S 238th St",
+"elev_m": 12
+},
+{
+"id": "w_167vc02069",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02069.jpg",
+"lat": 47.39184,
+"lon": -122.2378,
+"title": "SR 167 at MP 20.6: 4th Ave N",
+"elev_m": 11
+},
+{
+"id": "w_167vc02189",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02189.jpg",
+"lat": 47.40497,
+"lon": -122.22068,
+"title": "SR 167 at MP 21.8: S 220th St",
+"elev_m": 11
+},
+{
+"id": "w_167vc02241",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02241.jpg",
+"lat": 47.41225,
+"lon": -122.22047,
+"title": "SR 167 at MP 22.4: S 212th St",
+"elev_m": 9
+},
+{
+"id": "w_167vc02327",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02327.jpg",
+"lat": 47.42518,
+"lon": -122.22164,
+"title": "SR 167 at MP 23.3: S 198th St",
+"elev_m": 7
+},
+{
+"id": "w_167vc02439",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02439.jpg",
+"lat": 47.44073,
+"lon": -122.21753,
+"title": "SR 167 at MP 24.4: S 180th St",
+"elev_m": 12
+},
+{
+"id": "w_167vc02548",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/167vc02548.jpg",
+"lat": 47.45489,
+"lon": -122.21587,
+"title": "SR 167 at MP 25.3: S 27th St",
+"elev_m": 5
+},
+{
+"id": "w_169vc01095",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/169vc01095.jpg",
+"lat": 47.35438,
+"lon": -122.01943,
+"title": "SR 169 at MP 10.9: SE 276th St",
+"elev_m": 175
+},
+{
+"id": "w_169vc01350",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/169vc01350.jpg",
+"lat": 47.3869,
+"lon": -122.03961,
+"title": "SR 169 at MP 13.5: SE 240th St",
+"elev_m": 164
+},
+{
+"id": "w_169vc01460",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/169vc01460.jpg",
+"lat": 47.40076,
+"lon": -122.04393,
+"title": "SR 169 at MP 14.6: SE 231st St",
+"elev_m": 132
+},
+{
+"id": "w_169vc01400",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/169vc01400.jpg",
+"lat": 47.39225,
+"lon": -122.04594,
+"title": "SR 169 at MP 14: Witte Rd SE",
+"elev_m": 127
+},
+{
+"id": "w_018vc02612",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc02612.jpg",
+"lat": 47.48367,
+"lon": -121.88857,
+"title": "SR 18 @ MP 26.1: Raging River",
+"elev_m": 241
+},
+{
+"id": "w_018vc02691",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc02691.jpg",
+"lat": 47.49442,
+"lon": -121.88636,
+"title": "SR 18 @ MP 26.9: SE 118th St",
+"elev_m": 287
+},
+{
+"id": "w_018vc02748",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc02748.jpg",
+"lat": 47.50374,
+"lon": -121.88517,
+"title": "SR 18 @ MP 27.5: Lake Creek",
+"elev_m": 274
+},
+{
+"id": "w_018vc00019",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc00019.jpg",
+"lat": 47.28961,
+"lon": -122.31391,
+"title": "SR 18 at MP 0.1: I-5 Interchange",
+"elev_m": 85
+},
+{
+"id": "w_018vc00146",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc00146.jpg",
+"lat": 47.30025,
+"lon": -122.28063,
+"title": "SR 18 at MP 1.4: 42nd Ave S",
+"elev_m": 134
+},
+{
+"id": "w_018vc00198",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc00198.jpg",
+"lat": 47.30404,
+"lon": -122.27146,
+"title": "SR 18 at MP 1.9: Peasley Canyon Rd",
+"elev_m": 87
+},
+{
+"id": "w_018vc01312",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc01312.jpg",
+"lat": 47.37283,
+"lon": -122.09266,
+"title": "SR 18 at MP 13.1: SE 256th St, WB",
+"elev_m": 122
+},
+{
+"id": "w_018vc01450",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc01450.jpg",
+"lat": 47.38328,
+"lon": -122.06701,
+"title": "SR 18 at MP 14.5: 206th Ave SE",
+"elev_m": 143
+},
+{
+"id": "w_018vc01744",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc01744.jpg",
+"lat": 47.41161,
+"lon": -122.02601,
+"title": "SR 18 at MP 17.4: 236th Ave SE",
+"elev_m": 135
+},
+{
+"id": "w_018vc01790",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc01790.jpg",
+"lat": 47.41498,
+"lon": -122.01756,
+"title": "SR 18 at MP 17.9: 244th Ave SE",
+"elev_m": 144
+},
+{
+"id": "w_018vc01873",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc01873.jpg",
+"lat": 47.42061,
+"lon": -122.00197,
+"title": "SR 18 at MP 18.7: SE 202nd St",
+"elev_m": 154
+},
+{
+"id": "w_018vc01926",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc01926.jpg",
+"lat": 47.4262,
+"lon": -121.99109,
+"title": "SR 18 at MP 19.2: SE 196th St",
+"elev_m": 158
+},
+{
+"id": "w_018vc02357",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc02357.jpg",
+"lat": 47.46633,
+"lon": -121.93145,
+"title": "SR 18 at MP 23.5: Tiger Mountain",
+"elev_m": 433
+},
+{
+"id": "w_018vc00369",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc00369.jpg",
+"lat": 47.30333,
+"lon": -122.23568,
+"title": "SR 18 at MP 3.6: C St",
+"elev_m": 29
+},
+{
+"id": "w_018vc00877",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc00877.jpg",
+"lat": 47.3304,
+"lon": -122.15789,
+"title": "SR 18 at MP 8.7: SE 304th St",
+"elev_m": 109
+},
+{
+"id": "w_018vc02031",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/018vc02031.jpg",
+"lat": 47.4345,
+"lon": -121.97877,
+"title": "SR 18 at Mp 20.3: Issaquah-Hobart Rd",
+"elev_m": 153
+},
+{
+"id": "w_181vc01090",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/181vc01090.jpg",
+"lat": 47.45726,
+"lon": -122.24394,
+"title": "SR 181 at MP 10.9: Strander Blvd",
+"elev_m": 8
+},
+{
+"id": "w_202vc00056",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00056.jpg",
+"lat": 47.75305,
+"lon": -122.16997,
+"title": "SR 202 @ MP 0.56: 127th Pl NE",
+"elev_m": 13
+},
+{
+"id": "w_202vc00022",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00022.jpg",
+"lat": 47.75574,
+"lon": -122.16545,
+"title": "SR 202 at MP 0.2: NE 177th Pl",
+"elev_m": 11
+},
+{
+"id": "w_202vc01027",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc01027.jpg",
+"lat": 47.65615,
+"lon": -122.06117,
+"title": "SR 202 at MP 10.2: Sahalee Way",
+"elev_m": 24
+},
+{
+"id": "w_202vc01175",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc01175.jpg",
+"lat": 47.64551,
+"lon": -122.03389,
+"title": "SR 202 at MP 11.75: 228th Ave NE",
+"elev_m": 65
+},
+{
+"id": "w_202vc01226",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc01226.jpg",
+"lat": 47.64397,
+"lon": -122.02321,
+"title": "SR 202 at MP 12.26: 236th Ave NE",
+"elev_m": 57
+},
+{
+"id": "w_202vc01300",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc01300.jpg",
+"lat": 47.6393,
+"lon": -122.00911,
+"title": "SR 202 at MP 13: 244th Ave NE",
+"elev_m": 45
+},
+{
+"id": "w_202vc00770",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00770.jpg",
+"lat": 47.66968,
+"lon": -122.10736,
+"title": "SR 202 at MP 7.7: SR 520 Interchange",
+"elev_m": 17
+},
+{
+"id": "w_202vc00817",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00817.jpg",
+"lat": 47.66569,
+"lon": -122.09976,
+"title": "SR 202 at MP 8.1: E Lake Sammamish Pkwy",
+"elev_m": 15
+},
+{
+"id": "w_202vc00862",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00862.jpg",
+"lat": 47.66024,
+"lon": -122.09421,
+"title": "SR 202 at MP 8.6: 185th Ave NE",
+"elev_m": 35
+},
+{
+"id": "w_202vc00918",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00918.jpg",
+"lat": 47.65664,
+"lon": -122.08356,
+"title": "SR 202 at MP 9.18: 192nd Dr NE",
+"elev_m": 28
+},
+{
+"id": "w_202vc00987",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00987.jpg",
+"lat": 47.65608,
+"lon": -122.07067,
+"title": "SR 202 at MP 9.9: 204th Ave NE",
+"elev_m": 44
+},
+{
+"id": "w_202vc00904",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/202vc00904.jpg",
+"lat": 47.65721,
+"lon": -122.08668,
+"title": "SR 202 at MP 9: 188th Ave NE",
+"elev_m": 37
+},
+{
+"id": "w_203vc00523",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/203vc00523.jpg",
+"lat": 47.63704,
+"lon": -121.91625,
+"title": "SR 203 at MP 5.2: NE Tolt Hill Rd",
+"elev_m": 25
+},
+{
+"id": "w_509vc02114",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/509vc02114.jpg",
+"lat": 47.41644,
+"lon": -122.29689,
+"title": "SR 509 @ MP 21.14: SR 99 Intersection",
+"elev_m": 99
+},
+{
+"id": "w_509vc02893",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/509vc02893.jpg",
+"lat": 47.51742,
+"lon": -122.32996,
+"title": "SR 509 at MP 28.9: S 96th St",
+"elev_m": 41
+},
+{
+"id": "w_509vc02956",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/509vc02956.jpg",
+"lat": 47.53252,
+"lon": -122.33448,
+"title": "SR 509 at MP 29.5: S Cloverdale St",
+"elev_m": 6
+},
+{
+"id": "w_509vc00352",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/orflow/509vc00352.jpg",
+"lat": 47.25315,
+"lon": -122.36426,
+"title": "SR 509 at MP 3.5B: SB SR167 Flyover",
+"elev_m": 4
+},
+{
+"id": "w_516vc01142",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/516vc01142.jpg",
+"lat": 47.35809,
+"lon": -122.12209,
+"title": "SR 516 at MP 11.4: SR 18 Interchange WB Ramps",
+"elev_m": 115
+},
+{
+"id": "w_516vc01210",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/516vc01210.jpg",
+"lat": 47.35806,
+"lon": -122.10744,
+"title": "SR 516 at MP 12.1: SE Wax Rd",
+"elev_m": 112
+},
+{
+"id": "w_516vc01311",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/516vc01311.jpg",
+"lat": 47.35807,
+"lon": -122.08592,
+"title": "SR 516 at MP 13.1: 192nd Ave SE",
+"elev_m": 133
+},
+{
+"id": "w_518vc00162",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/518vc00162.jpg",
+"lat": 47.46513,
+"lon": -122.29957,
+"title": "SR 518 at MP 1.6: S 154th St",
+"elev_m": 123
+},
+{
+"id": "w_518vc00252",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/518vc00252.jpg",
+"lat": 47.46337,
+"lon": -122.28917,
+"title": "SR 518 at MP 2.5: SR 99 Interchange",
+"elev_m": 110
+},
+{
+"id": "w_520vc00113",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00113.jpg",
+"lat": 47.64506,
+"lon": -122.29967,
+"title": "SR 520 @ MP 1.1: 25th Ave E, North",
+"elev_m": 7
+},
+{
+"id": "w_520vc00170",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00170.jpg",
+"lat": 47.64472,
+"lon": -122.28628,
+"title": "SR 520 @ MP 1.7: 35th Ave E",
+"elev_m": 3
+},
+{
+"id": "w_520vc01013",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc01013.jpg",
+"lat": 47.64599,
+"lon": -122.13535,
+"title": "SR 520 @ MP 10.1: NE 40th St, WB Ramps",
+"elev_m": 114
+},
+{
+"id": "w_520vc00912",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00912.jpg",
+"lat": 47.63337,
+"lon": -122.14331,
+"title": "SR 520 @ MP 9.1: 148th Ave NE, EB Ramps",
+"elev_m": 97
+},
+{
+"id": "w_520vc01012",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc01012.jpg",
+"lat": 47.64594,
+"lon": -122.13458,
+"title": "SR 520 at MP 10.1: NE 40th St",
+"elev_m": 107
+},
+{
+"id": "w_520vc01075",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc01075.jpg",
+"lat": 47.65457,
+"lon": -122.13819,
+"title": "SR 520 at MP 10.7: NE 51st St",
+"elev_m": 100
+},
+{
+"id": "w_520vc01074",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc01074.jpg",
+"lat": 47.65428,
+"lon": -122.13738,
+"title": "SR 520 at MP 10.7: NE 51st St, EB Ramps",
+"elev_m": 94
+},
+{
+"id": "w_520vc01283",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc01283.jpg",
+"lat": 47.66995,
+"lon": -122.10708,
+"title": "SR 520 at MP 12.8: Redmond Way",
+"elev_m": 17
+},
+{
+"id": "w_520vc00241",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00241.jpg",
+"lat": 47.64293,
+"lon": -122.27332,
+"title": "SR 520 at MP 2.4: West Bridge",
+"elev_m": 3
+},
+{
+"id": "w_520vc00341",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00341.jpg",
+"lat": 47.63973,
+"lon": -122.25247,
+"title": "SR 520 at MP 3.4: East Bridge",
+"elev_m": 3
+},
+{
+"id": "w_520vc00419",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00419.jpg",
+"lat": 47.63669,
+"lon": -122.23627,
+"title": "SR 520 at MP 4.1: Evergreen Pt Rd",
+"elev_m": 44
+},
+{
+"id": "w_520vc00516",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00516.jpg",
+"lat": 47.64018,
+"lon": -122.21772,
+"title": "SR 520 at MP 5.1: 92nd Ave NE, WB",
+"elev_m": 46
+},
+{
+"id": "w_520vc00685",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00685.jpg",
+"lat": 47.6326,
+"lon": -122.19024,
+"title": "SR 520 at MP 6.8: I-405 SW Quad",
+"elev_m": 55
+},
+{
+"id": "w_520vc00760",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00760.jpg",
+"lat": 47.63034,
+"lon": -122.17433,
+"title": "SR 520 at MP 7.6: 124th Ave NE",
+"elev_m": 77
+},
+{
+"id": "w_520vc00767",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00767.jpg",
+"lat": 47.62997,
+"lon": -122.17296,
+"title": "SR 520 at MP 7.6: 126th Ave NE",
+"elev_m": 80
+},
+{
+"id": "w_520vc00701",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00701.jpg",
+"lat": 47.63193,
+"lon": -122.18642,
+"title": "SR 520 at MP 7: I-405 SE Quad",
+"elev_m": 55
+},
+{
+"id": "w_520vc00861",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00861.jpg",
+"lat": 47.62971,
+"lon": -122.15287,
+"title": "SR 520 at MP 8.6: 140th Ave NE",
+"elev_m": 66
+},
+{
+"id": "w_520vc00800",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00800.jpg",
+"lat": 47.62999,
+"lon": -122.16602,
+"title": "SR 520 at MP 8: 130th Ave NE",
+"elev_m": 86
+},
+{
+"id": "w_520vc00918",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00918.jpg",
+"lat": 47.63434,
+"lon": -122.14307,
+"title": "SR 520 at MP 9.1: 148th Ave NE",
+"elev_m": 104
+},
+{
+"id": "w_520vc00972",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/520vc00972.jpg",
+"lat": 47.64006,
+"lon": -122.13496,
+"title": "SR 520 at MP 9.7: NE 36th St",
+"elev_m": 108
+},
+{
+"id": "w_522vc01293",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc01293.jpg",
+"lat": 47.76875,
+"lon": -122.15586,
+"title": "SR 522 at MP 12.9: NE 195th St",
+"elev_m": 30
+},
+{
+"id": "w_522vc01409",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc01409.jpg",
+"lat": 47.78258,
+"lon": -122.14472,
+"title": "SR 522 at MP 14: SR 9 Interchange",
+"elev_m": 47
+},
+{
+"id": "w_522vc01657",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc01657.jpg",
+"lat": 47.80168,
+"lon": -122.11155,
+"title": "SR 522 at MP 16.5: Paradise Lake Rd",
+"elev_m": 117
+},
+{
+"id": "w_522vc01849",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc01849.jpg",
+"lat": 47.81299,
+"lon": -122.07944,
+"title": "SR 522 at MP 18.4: Echo Lake Rd",
+"elev_m": 94
+},
+{
+"id": "w_522vc01890",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc01890.jpg",
+"lat": 47.81561,
+"lon": -122.07166,
+"title": "SR 522 at MP 18.9: Fales Rd",
+"elev_m": 87
+},
+{
+"id": "w_522vc02029",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc02029.jpg",
+"lat": 47.83064,
+"lon": -122.05416,
+"title": "SR 522 at MP 20.2: Elliott Rd",
+"elev_m": 28
+},
+{
+"id": "w_522vc02137",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc02137.jpg",
+"lat": 47.82937,
+"lon": -122.03192,
+"title": "SR 522 at MP 21.3: 149th Ave SE",
+"elev_m": 53
+},
+{
+"id": "w_522vc02219",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc02219.jpg",
+"lat": 47.83666,
+"lon": -122.01823,
+"title": "SR 522 at MP 22.1: 159th Ave SE",
+"elev_m": 33
+},
+{
+"id": "w_522vc02387",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc02387.jpg",
+"lat": 47.85462,
+"lon": -121.99528,
+"title": "SR 522 at MP 23.8: 175th Ave SE",
+"elev_m": 16
+},
+{
+"id": "w_522vc02302",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc02302.jpg",
+"lat": 47.8473,
+"lon": -122.00991,
+"title": "SR 522 at MP 23: W Main St",
+"elev_m": 27
+},
+{
+"id": "w_522vc02474",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc02474.jpg",
+"lat": 47.86304,
+"lon": -121.98302,
+"title": "SR 522 at MP 24.7: US 2 Interchange",
+"elev_m": 18
+},
+{
+"id": "w_522vc00467",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc00467.jpg",
+"lat": 47.73984,
+"lon": -122.28938,
+"title": "SR 522 at MP 4.6: NE 153rd St",
+"elev_m": 64
+},
+{
+"id": "w_522vc00661",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc00661.jpg",
+"lat": 47.75836,
+"lon": -122.26237,
+"title": "SR 522 at MP 6.6: 61st Ave NE",
+"elev_m": 22
+},
+{
+"id": "w_522vc00721",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc00721.jpg",
+"lat": 47.75839,
+"lon": -122.24976,
+"title": "SR 522 at MP 7.2: 68th Ave",
+"elev_m": 10
+},
+{
+"id": "w_522vc00781",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/522vc00781.jpg",
+"lat": 47.75636,
+"lon": -122.23719,
+"title": "SR 522 at MP 7.8: 77th Ct NE",
+"elev_m": 12
+},
+{
+"id": "w_525vc00141",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/525vc00141.jpg",
+"lat": 47.85013,
+"lon": -122.27423,
+"title": "SR 525 at MP 1.4: 164th St SW",
+"elev_m": 154
+},
+{
+"id": "w_525vc00237",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/525vc00237.jpg",
+"lat": 47.86403,
+"lon": -122.27457,
+"title": "SR 525 at MP 2.3: 148th St SW",
+"elev_m": 165
+},
+{
+"id": "w_525vc00285",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/525vc00285.jpg",
+"lat": 47.87076,
+"lon": -122.27729,
+"title": "SR 525 at MP 2.8: SR 99 Interchange",
+"elev_m": 172
+},
+{
+"id": "w_525vc00353",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/525vc00353.jpg",
+"lat": 47.8823,
+"lon": -122.27969,
+"title": "SR 525 at MP 3.5: Beverly Park Rd",
+"elev_m": 181
+},
+{
+"id": "w_525vc00480",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/525vc00480.jpg",
+"lat": 47.89886,
+"lon": -122.29107,
+"title": "SR 525 at MP 4.8: Chennault Bch Rd",
+"elev_m": 165
+},
+{
+"id": "w_527vc00662",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/527vc00662.jpg",
+"lat": 47.84955,
+"lon": -122.21749,
+"title": "SR 527 at MP 6.6: 164th St SE",
+"elev_m": 91
+},
+{
+"id": "w_527vc00729",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/527vc00729.jpg",
+"lat": 47.85921,
+"lon": -122.21895,
+"title": "SR 527 at MP 7.2: 153rd St SE",
+"elev_m": 101
+},
+{
+"id": "w_527vc00813",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/527vc00813.jpg",
+"lat": 47.87118,
+"lon": -122.21759,
+"title": "SR 527 at MP 8.1: Trillium Blvd",
+"elev_m": 126
+},
+{
+"id": "w_527vc00950",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/527vc00950.jpg",
+"lat": 47.88757,
+"lon": -122.20667,
+"title": "SR 527 at MP 9.5: 121st St SE",
+"elev_m": 134
+},
+{
+"id": "w_599vc00041",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/599vc00041.jpg",
+"lat": 47.48646,
+"lon": -122.2765,
+"title": "SR 599 at MP 0.4: S 133rd St",
+"elev_m": 8
+},
+{
+"id": "w_009vc00057",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00057.jpg",
+"lat": 47.79034,
+"lon": -122.14344,
+"title": "SR 9 at MP 0.5: 228th St SE",
+"elev_m": 49
+},
+{
+"id": "w_009vc00159",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00159.jpg",
+"lat": 47.8051,
+"lon": -122.14332,
+"title": "SR 9 at MP 1.5: SR 524 Interchange",
+"elev_m": 81
+},
+{
+"id": "w_009vc00226",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00226.jpg",
+"lat": 47.81451,
+"lon": -122.14006,
+"title": "SR 9 at MP 2.2: 201st St SE",
+"elev_m": 115
+},
+{
+"id": "w_009vc00277",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00277.jpg",
+"lat": 47.82154,
+"lon": -122.13667,
+"title": "SR 9 at MP 2.7: 194th St SE",
+"elev_m": 128
+},
+{
+"id": "w_009vc00376",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00376.jpg",
+"lat": 47.83381,
+"lon": -122.12604,
+"title": "SR 9 at MP 3.7: 180th St SE",
+"elev_m": 182
+},
+{
+"id": "w_009vc00487",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00487.jpg",
+"lat": 47.84848,
+"lon": -122.11735,
+"title": "SR 9 at MP 4.8: 164th SE",
+"elev_m": 161
+},
+{
+"id": "w_009vc00569",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00569.jpg",
+"lat": 47.85947,
+"lon": -122.11088,
+"title": "SR 9 at MP 5.6: 152nd SE",
+"elev_m": 113
+},
+{
+"id": "w_009vc00697",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00697.jpg",
+"lat": 47.87811,
+"lon": -122.10976,
+"title": "SR 9 at MP 6.9: Lowell-Larimer Rd",
+"elev_m": 12
+},
+{
+"id": "w_009vc00749",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00749.jpg",
+"lat": 47.88554,
+"lon": -122.10956,
+"title": "SR 9 at MP 7.4: 124th St SE",
+"elev_m": 3
+},
+{
+"id": "w_009vc00841",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/009vc00841.jpg",
+"lat": 47.89875,
+"lon": -122.10931,
+"title": "SR 9 at MP 8.4: Marsh Rd",
+"elev_m": 5
+},
+{
+"id": "w_900vc02110",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/900vc02110.jpg",
+"lat": 47.54138,
+"lon": -122.06315,
+"title": "SR 900 at MP 21.1: Newport Way",
+"elev_m": 23
+},
+{
+"id": "w_900vc02122",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/900vc02122.jpg",
+"lat": 47.54299,
+"lon": -122.06284,
+"title": "SR 900 at MP 21.2: Maple St",
+"elev_m": 19
+},
+{
+"id": "w_900vc02142",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/900vc02142.jpg",
+"lat": 47.5457,
+"lon": -122.06273,
+"title": "SR 900 at MP 21.4: Gilman Blvd",
+"elev_m": 17
+},
+{
+"id": "w_096vc00177",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/096vc00177.jpg",
+"lat": 47.87807,
+"lon": -122.19847,
+"title": "SR 96 at MP 1.7: 25th Ave SE",
+"elev_m": 148
+},
+{
+"id": "w_096vc00327",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/096vc00327.jpg",
+"lat": 47.8778,
+"lon": -122.16615,
+"title": "SR 96 at MP 3.2: Seattle Hill Rd",
+"elev_m": 134
+},
+{
+"id": "w_099vc01549",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc01549.jpg",
+"lat": 47.3936,
+"lon": -122.29472,
+"title": "SR 99 at MP 15.4: SR 516 Interchange",
+"elev_m": 110
+},
+{
+"id": "w_099vc02375",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc02375.jpg",
+"lat": 47.50832,
+"lon": -122.30124,
+"title": "SR 99 at MP 23.7: S 102nd St",
+"elev_m": 6
+},
+{
+"id": "w_099vc02308",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc02308.jpg",
+"lat": 47.49947,
+"lon": -122.29654,
+"title": "SR 99 at MP 23: SR 599 Interchange",
+"elev_m": 7
+},
+{
+"id": "w_099vc02481",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc02481.jpg",
+"lat": 47.51977,
+"lon": -122.3167,
+"title": "SR 99 at MP 24.8: Des Moines Memorial Dr",
+"elev_m": 6
+},
+{
+"id": "w_099vc02545",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc02545.jpg",
+"lat": 47.52701,
+"lon": -122.32481,
+"title": "SR 99 at MP 25.4: S Cloverdale St",
+"elev_m": 8
+},
+{
+"id": "w_099vc02701",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc02701.jpg",
+"lat": 47.5443,
+"lon": -122.33383,
+"title": "SR 99 at MP 27: S Michigan St",
+"elev_m": 6
+},
+{
+"id": "w_099vc02946",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc02946.jpg",
+"lat": 47.57979,
+"lon": -122.33929,
+"title": "SR 99 at MP 29.4: S Lander St",
+"elev_m": 3
+},
+{
+"id": "w_099vc03037",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc03037.jpg",
+"lat": 47.59267,
+"lon": -122.33587,
+"title": "SR 99 at MP 30.7: S Royal Brougham St",
+"elev_m": 4
+},
+{
+"id": "w_099vc03329",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc03329.jpg",
+"lat": 47.63087,
+"lon": -122.34346,
+"title": "SR 99 at MP 33.2: Comstock St",
+"elev_m": 58
+},
+{
+"id": "w_099vc03415",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc03415.jpg",
+"lat": 47.64268,
+"lon": -122.34702,
+"title": "SR 99 at MP 34.1: Raye St",
+"elev_m": 71
+},
+{
+"id": "w_099vc05095",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc05095.jpg",
+"lat": 47.87302,
+"lon": -122.2737,
+"title": "SR 99 at MP 50.9: Lincoln Wy",
+"elev_m": 174
+},
+{
+"id": "w_099vc05177",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/099vc05177.jpg",
+"lat": 47.88309,
+"lon": -122.2643,
+"title": "SR 99 at MP 51.7: Gibson Rd",
+"elev_m": 155
+},
+{
+"id": "w_002vc01294",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/002vc01294.jpg",
+"lat": 47.87313,
+"lon": -122.00952,
+"title": "US 2 at MP 12.9: Fryelands Blvd / Roosevelt Rd SE",
+"elev_m": 12
+},
+{
+"id": "w_002vc01390",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/002vc01390.jpg",
+"lat": 47.86568,
+"lon": -121.9906,
+"title": "US 2 at MP 13.9: 179th Ave SE",
+"elev_m": 13
+},
+{
+"id": "w_002vc01525",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/nw/002vc01525.jpg",
+"lat": 47.85813,
+"lon": -121.96519,
+"title": "US 2 at MP 15.2: Main St",
+"elev_m": 23
+},
+{
+"id": "w_holding",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/wsf/edmonds/holding.jpg",
+"lat": 47.80975,
+"lon": -122.38321,
+"title": "WSF Edmonds Holding",
+"elev_m": 3
+},
+{
+"id": "w_104pine",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/wsf/edmonds/104pine.jpg",
+"lat": 47.80218,
+"lon": -122.38246,
+"title": "WSF Edmonds Pine",
+"elev_m": 21
+},
+{
+"id": "w_104vms_wts",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/wsf/edmonds/104vms_wts.jpg",
+"lat": 47.79057,
+"lon": -122.36699,
+"title": "WSF Edmonds VMS Sign",
+"elev_m": 96
+},
+{
+"id": "w_fauntleroy",
+"src": "wsdot",
+"url": "https://images.wsdot.wa.gov/wsf/fauntleroy/terminal/fauntleroy.jpg",
+"lat": 47.5232,
+"lon": -122.39359,
+"title": "WSF Fauntleroy Ferry Holding",
+"elev_m": 0
+}
+]
+}
