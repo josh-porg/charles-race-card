@@ -13,11 +13,12 @@ No image is kept. A camera whose image has not changed since the last pass is sk
 shown by several cameras at once (a 'camera not available' card); one that fails
 three times in a row rests for an hour. Requests go one at a time, the sources interleaved, so each server sees at most
 about one request every two seconds. Finished days are gzipped by the publish step.
-Once an hour it also saves the region's public surface stations (home weather stations via CWOP/APRS, road stations,
-airports, buoys; about 140) from NOAA MADIS's public viewer, one request for the box and the hour that ended an hour
-ago (reports reach MADIS late): OUTDIR/stations/<UTC date>.csv with station, time_utc, provider, t_c, td_c, rh,
-dd, ff_ms, gust_ms (values MADIS's checks failed are left blank). Station positions are not in that reply; they come
-from MADIS's station tables at analysis time.
+Once an hour it also saves the region's public surface stations (home weather stations via CWOP/APRS, road weather
+stations, airports, buoys; about 140) from NOAA MADIS's public viewer, one request for the box and the hour that
+ended an hour ago (reports reach MADIS late): OUTDIR/stations/<UTC date>.csv with station, time_utc, provider, t_c,
+td_c, rh, dd, ff_ms, gust_ms, vis_m (airports and WSDOT road stations measure visibility), base_m (lowest cloud
+base), sst_c, solrad (values MADIS's checks rejected or questioned are left blank), and each station's latitude,
+longitude and elevation in OUTDIR/stations_meta.json.
 Standard library plus opencv-python-headless and numpy.
 """
 import csv, hashlib, json, os, re, sys, time, urllib.request
@@ -37,25 +38,41 @@ FIELDS = ["t", "cam", "lum", "sat", "lamps"] + ["m%d" % i for i in range(NB)] + 
 
 
 MADIS = "https://madis-data.ncep.noaa.gov/madisPublic1/cgi-bin/madisXmlPublicDir"
-SFIELDS = ["station", "time_utc", "provider", "t_c", "td_c", "rh", "dd", "ff_ms", "gust_ms"]
+SVARS = ["T", "TD", "RH", "DD", "FF", "FFGUST", "VIS", "SST", "SOLRAD", "SKYCVLB", "LAT", "LON", "ELEV"]
+SFIELDS = ["station", "time_utc", "provider", "t_c", "td_c", "rh", "dd", "ff_ms", "gust_ms", "vis_m", "base_m", "sst_c", "solrad"]
 
 
 def stations(outdir, box, t):
-    """Surface stations in the box for the hour ending at t (UTC, on the hour): rows appended to stations/<date>.csv."""
+    """Surface stations in the box for the hour ending at t (UTC, on the hour): rows appended to stations/<date>.csv,
+    positions merged into stations_meta.json."""
     q = ("?rdr=&time=%s&minbck=-59&minfwd=0&recwin=4&timefilter=0&dfltrsel=1&state=WA&latll=%.3f&lonll=%.3f&latur=%.3f&lonur=%.3f"
-         "&stanam=&stasel=0&pvdrsel=0&varsel=2&qctype=0&qcsel=0&xml=5&csvmiss=0&nvars=0" % (t.strftime("%Y%m%d_%H%M"), box[0], box[2], box[1], box[3]))
-    txt = urllib.request.urlopen(urllib.request.Request(MADIS + q, headers=UA), timeout=120).read().decode("latin-1")
-    rows = []
-
-    def val(v, flag, off=0.0, nd=1):                           # blank if missing, or rejected or questioned by MADIS's checks (X, Q, B)
-        if v.startswith("-99999") or flag in ("X", "Q", "B"):
-            return ""
-        return round(float(v) - off, nd)
-    for line in re.sub(r"<[^>]+>", chr(10), txt).splitlines():
-        f = [x.strip() for x in line.split(",")]               # STAID, date, time, provider, sub-provider, then TD,q RH,q T,q DD,q FF,q FFGUST,q ALTSE,q
-        if len(f) >= 18 and re.fullmatch(r"\d\d/\d\d/\d{4}", f[1] or "") and re.fullmatch(r"\d\d:\d\d", f[2] or ""):
-            ts = datetime.strptime(f[1] + " " + f[2], "%m/%d/%Y %H:%M").strftime("%Y-%m-%dT%H:%M")
-            rows.append([f[0], ts, f[3], val(f[9], f[10], 273.15), val(f[5], f[6], 273.15), val(f[7], f[8], 0, 0), val(f[11], f[12], 0, 0), val(f[13], f[14]), val(f[15], f[16])])
+         "&stanam=&stasel=0&pvdrsel=0&varsel=1&qctype=0&qcsel=0&xml=5&csvmiss=0" % (t.strftime("%Y%m%d_%H%M"), box[0], box[2], box[1], box[3]))
+    q += "".join("&nvars=" + v for v in SVARS)
+    txt = urllib.request.urlopen(urllib.request.Request(MADIS + q, headers=UA), timeout=150).read().decode("latin-1")
+    lines = [l for l in re.sub(r"<[^>]+>", chr(10), txt).splitlines() if l.strip()]
+    hdr = next((l for l in lines if "STAID" in l), None)
+    if hdr is None:
+        raise ValueError("no table in the reply")
+    names = [h.strip() for h in hdr.split(",")]                # STAID, OBDATE, OBTIME, PVDR, SUBPVDR, then each variable and its QC flag
+    rows, meta = [], {}
+    for line in lines:
+        f = [x.strip() for x in line.split(",")]
+        if len(f) < 6 or not re.fullmatch(r"\d\d/\d\d/\d{4}", f[1] or "") or not re.fullmatch(r"\d\d:\d\d", f[2] or ""):
+            continue
+        v = {}
+        for i in range(5, min(len(f), len(names)) - 1, 2):     # blank if missing, or rejected or questioned by MADIS's checks (X, Q, B)
+            if f[i] and not f[i].startswith("-99999") and f[i + 1] not in ("X", "Q", "B"):
+                try:
+                    v[names[i]] = float(f[i])
+                except ValueError:
+                    pass
+        g = lambda k, off=0.0, nd=1: "" if k not in v else round(v[k] - off, nd)          # noqa: E731
+        base = [v[k] for k in v if k.startswith("SKYCVLB")]
+        ts = datetime.strptime(f[1] + " " + f[2], "%m/%d/%Y %H:%M").strftime("%Y-%m-%dT%H:%M")
+        rows.append([f[0], ts, f[3], g("T", 273.15), g("TD", 273.15), g("RH", 0, 0), g("DD", 0, 0), g("FF"), g("FFGUST"), g("VIS", 0, 0),
+                     round(min(base)) if base else "", g("SST", 273.15), g("SOLRAD", 0, 0)])
+        if "LAT" in v and "LON" in v:
+            meta[f[0]] = dict(provider=f[3], sub=f[4], lat=round(v["LAT"], 5), lon=round(v["LON"], 5), elev_m=round(v.get("ELEV", -999.0), 1), last=ts)
     os.makedirs(os.path.join(outdir, "stations"), exist_ok=True)
     by = {}
     for r in rows:
@@ -67,6 +84,9 @@ def stations(outdir, box, t):
             if new:
                 w.writerow(SFIELDS)
             w.writerows(rs)
+    mp = os.path.join(outdir, "stations_meta.json")
+    old = json.load(open(mp)) if os.path.exists(mp) else {}
+    old.update(meta); json.dump(old, open(mp, "w"), indent=0, sort_keys=True)
     return len(rows)
 
 

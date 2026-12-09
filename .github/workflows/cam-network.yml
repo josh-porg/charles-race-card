@@ -46,7 +46,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/main/relay/cameras.json" cameras.json
           old=$(date -u -d '2 days ago' +%F)
           for f in stations/*.csv; do [ -f "$f" ] && [[ "$(basename "$f" .csv)" < "$old" ]] && gzip -9 "$f"; done
-          git add -A net cameras.json; [ -d stations ] && git add -A stations
+          git add -A net cameras.json; [ -d stations ] && git add -A stations stations_meta.json
           git diff --cached --quiet && exit 0
           git commit --quiet -m "Camera network $(TZ=America/Los_Angeles date '+%F %H:%M')"
           for i in 1 2 3; do (git pull --quiet --rebase -X theirs origin cams-data 2>/dev/null; git push --quiet origin HEAD:cams-data) && exit 0; sleep 10; done
