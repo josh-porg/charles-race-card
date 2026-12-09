@@ -13,10 +13,15 @@ No image is kept. A camera whose image has not changed since the last pass is sk
 shown by several cameras at once (a 'camera not available' card); one that fails
 three times in a row rests for an hour. Requests go one at a time, the sources interleaved, so each server sees at most
 about one request every two seconds. Finished days are gzipped by the publish step.
+Once an hour it also saves the region's public surface stations (home weather stations via CWOP/APRS, road stations,
+airports, buoys; about 140) from NOAA MADIS's public viewer, one request for the box and the hour that ended an hour
+ago (reports reach MADIS late): OUTDIR/stations/<UTC date>.csv with station, time_utc, provider, t_c, td_c, rh,
+dd, ff_ms, gust_ms (values MADIS's checks failed are left blank). Station positions are not in that reply; they come
+from MADIS's station tables at analysis time.
 Standard library plus opencv-python-headless and numpy.
 """
-import csv, hashlib, json, os, sys, time, urllib.request
-from datetime import datetime
+import csv, hashlib, json, os, re, sys, time, urllib.request
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import cv2
@@ -29,6 +34,40 @@ PT = ZoneInfo("America/Los_Angeles")
 UA = {"User-Agent": "Fog camera network, research (github.com/josh-porg/charles-race-card); one image per camera per 10 min"}
 EVERY_S = 600
 FIELDS = ["t", "cam", "lum", "sat", "lamps"] + ["m%d" % i for i in range(NB)] + ["s%d" % i for i in range(NB)] + ["d%d" % i for i in range(NB)] + ["bytes"]
+
+
+MADIS = "https://madis-data.ncep.noaa.gov/madisPublic1/cgi-bin/madisXmlPublicDir"
+SFIELDS = ["station", "time_utc", "provider", "t_c", "td_c", "rh", "dd", "ff_ms", "gust_ms"]
+
+
+def stations(outdir, box, t):
+    """Surface stations in the box for the hour ending at t (UTC, on the hour): rows appended to stations/<date>.csv."""
+    q = ("?rdr=&time=%s&minbck=-59&minfwd=0&recwin=4&timefilter=0&dfltrsel=1&state=WA&latll=%.3f&lonll=%.3f&latur=%.3f&lonur=%.3f"
+         "&stanam=&stasel=0&pvdrsel=0&varsel=2&qctype=0&qcsel=0&xml=5&csvmiss=0&nvars=0" % (t.strftime("%Y%m%d_%H%M"), box[0], box[2], box[1], box[3]))
+    txt = urllib.request.urlopen(urllib.request.Request(MADIS + q, headers=UA), timeout=120).read().decode("latin-1")
+    rows = []
+
+    def val(v, flag, off=0.0, nd=1):                           # blank if missing, or rejected or questioned by MADIS's checks (X, Q, B)
+        if v.startswith("-99999") or flag in ("X", "Q", "B"):
+            return ""
+        return round(float(v) - off, nd)
+    for line in re.sub(r"<[^>]+>", chr(10), txt).splitlines():
+        f = [x.strip() for x in line.split(",")]               # STAID, date, time, provider, sub-provider, then TD,q RH,q T,q DD,q FF,q FFGUST,q ALTSE,q
+        if len(f) >= 18 and re.fullmatch(r"\d\d/\d\d/\d{4}", f[1] or "") and re.fullmatch(r"\d\d:\d\d", f[2] or ""):
+            ts = datetime.strptime(f[1] + " " + f[2], "%m/%d/%Y %H:%M").strftime("%Y-%m-%dT%H:%M")
+            rows.append([f[0], ts, f[3], val(f[9], f[10], 273.15), val(f[5], f[6], 273.15), val(f[7], f[8], 0, 0), val(f[11], f[12], 0, 0), val(f[13], f[14]), val(f[15], f[16])])
+    os.makedirs(os.path.join(outdir, "stations"), exist_ok=True)
+    by = {}
+    for r in rows:
+        by.setdefault(r[1][:10], []).append(r)
+    for d, rs in by.items():
+        path = os.path.join(outdir, "stations", d + ".csv"); new = not os.path.exists(path)
+        with open(path, "a", newline="") as fh:
+            w = csv.writer(fh)
+            if new:
+                w.writerow(SFIELDS)
+            w.writerows(rs)
+    return len(rows)
 
 
 def interleave(cams):
@@ -46,7 +85,7 @@ def interleave(cams):
 
 def run(outdir, minutes, on_save=None):
     here = os.path.dirname(os.path.abspath(__file__))
-    cams = interleave(json.load(open(os.path.join(here, "cameras.json")))["cameras"])
+    cat = json.load(open(os.path.join(here, "cameras.json"))); cams = interleave(cat["cameras"]); box = cat["box"]; st_done = None
     os.makedirs(os.path.join(outdir, "net"), exist_ok=True)
     end = time.time() + 60 * minutes; last, fails, rest = {}, {}, {}; saved = time.time(); npass = 0
     while time.time() < end:
@@ -85,6 +124,13 @@ def run(outdir, minutes, on_save=None):
                 w.writerow(FIELDS)
             w.writerows(rows)
         npass += 1
+        hr = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0, tzinfo=None) - timedelta(hours=1)
+        if hr != st_done and datetime.now(timezone.utc).minute >= 5:                  # the hour that ended an hour ago, once
+            try:
+                print("  stations for the hour to %s UTC: %d reports" % (hr.strftime("%m-%d %H:%M"), stations(outdir, box, hr)), flush=True)
+            except Exception as e:                                                     # noqa: BLE001
+                print("  stations failed:", str(e)[:100], flush=True)
+            st_done = hr
         print("%s pass %d: %d frames, %d failed, %.0f s" % (t.strftime("%m-%d %H:%M"), npass, len(rows), nfail, time.time() - t0), flush=True)
         if on_save and time.time() - saved > 3600:
             on_save(); saved = time.time()

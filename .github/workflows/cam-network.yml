@@ -1,6 +1,7 @@
 # Fog camera network: record ~500 public traffic cameras across greater Seattle (Puget Sound to SR 203) every 10
 # minutes (relay/cam_network.py, camera list relay/cameras.json) and keep only numbers, as net/<date>.csv on the
-# cams-data branch (finished days gzipped). No agency keeps an archive, so the history is built by recording.
+# cams-data branch (finished days gzipped), with the region's public weather stations once an hour (NOAA MADIS,
+# stations/<UTC date>.csv). About 3 MB a day. No agency keeps an archive, so the history is built by recording.
 # GitHub runs scheduled jobs only a few times a day, so each run records for about 5 h 40 min, publishing every
 # hour, and then starts the next run itself; the schedule below only restarts the chain if it breaks.
 # September-March only (the fog season).
@@ -43,7 +44,9 @@ jobs:
           today=$(TZ=America/Los_Angeles date +%F)
           for f in net/*.csv; do [ -f "$f" ] && [ "$(basename "$f" .csv)" != "$today" ] && gzip -9 "$f"; done
           cp "$GITHUB_WORKSPACE/main/relay/cameras.json" cameras.json
-          git add -A net cameras.json
+          old=$(date -u -d '2 days ago' +%F)
+          for f in stations/*.csv; do [ -f "$f" ] && [[ "$(basename "$f" .csv)" < "$old" ]] && gzip -9 "$f"; done
+          git add -A net cameras.json; [ -d stations ] && git add -A stations
           git diff --cached --quiet && exit 0
           git commit --quiet -m "Camera network $(TZ=America/Los_Angeles date '+%F %H:%M')"
           for i in 1 2 3; do (git pull --quiet --rebase -X theirs origin cams-data 2>/dev/null; git push --quiet origin HEAD:cams-data) && exit 0; sleep 10; done
