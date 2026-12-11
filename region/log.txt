@@ -14,3 +14,7 @@
 2026-12-11 12:47:00 1/7513 windows; last 2026-09-20 02:00:00: 275 station-hours, 138 stations with a position
 2026-12-11 13:05:19 20/7513 windows; last 2026-09-18 12:00:00: 271 station-hours, 137 stations with a position
 2026-12-11 13:11:19 25 minutes used: 26 windows this run, 7487 left
+2026-12-11 13:11:21 start: 7488 windows of 2 h to fetch (1014 done before), 15 s apart; kill switch /home/runner/work/charles-race-card/charles-race-card/sim/data/local/camnet/madis/STOP
+2026-12-11 13:11:49 1/7488 windows; last 2026-12-11 12:00:00: 279 station-hours, 140 stations with a position
+2026-12-11 13:30:31 20/7488 windows; last 2026-09-16 10:00:00: 268 station-hours, 134 stations with a position
+2026-12-11 13:36:35 25 minutes used: 26 windows this run, 7462 left
