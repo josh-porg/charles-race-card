@@ -1,0 +1,67 @@
+# Station history pull: every public surface station's past readings from NOAA MADIS's public archive, for the fog
+# camera network's box and for Lake Sammamish's box, September/October-March back to 2023. The archive answers one
+# two-hour window per request in about 40 s, so the whole pull takes days; it ran on a laptop until 2026-12-10 and
+# kept dying there. The pull scripts are the simulator repository's own (research/lakes/camnet/madis_region.py,
+# research/lakes/madis_archive.py, run in slices by research/lakes/camnet/madis_cloud.py): one request at a time,
+# 10-15 s apart. Results go to the madis-data branch as small files (<which>/chunks/<month>.<stamp>.csv.gz) with the
+# progress lists beside them. Each run works for about 5 h 30 min and then starts the next run itself; the schedule
+# below only restarts the chain if it breaks. When both pulls have fetched every window the workflow disables itself.
+# To stop it: disable "Station history pull" in the repository's Actions tab (the chain cannot start a disabled
+# workflow), or `gh workflow disable madis-pull.yml -R josh-porg/charles-race-card`, or commit a file named STOP to
+# the root of the madis-data branch, or delete this file.
+name: Station history pull
+on:
+  schedule:
+    - cron: "7 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: madis-pull
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/checkout@v5
+        with:
+          repository: josh-porg/CoxswainSimulator_V_0
+          path: sim
+          sparse-checkout: research/lakes
+      - name: Pull
+        run: |
+          git clone --quiet --depth 1 --branch madis-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || (mkdir data && cd data && git init --quiet -b madis-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+          mkdir -p sim/data/local/sammamish && cp main/sammamish/lake.json sim/data/local/sammamish/lake.json
+          cat > publish.sh <<'EOS'
+          (
+            flock 9
+            cd "$GITHUB_WORKSPACE/data" || exit 0
+            git config user.name "lakes-relay"; git config user.email "lakes-relay@users.noreply.github.com"
+            git add -A
+            git diff --cached --quiet && exit 0
+            git commit --quiet -m "Station history $(date -u '+%F %H:%M') UTC"
+            for i in 1 2 3; do (git pull --quiet --rebase -X theirs origin madis-data 2>/dev/null; git push --quiet origin HEAD:madis-data) && exit 0; sleep 10; done
+          ) 9>/tmp/madis-publish.lock
+          EOS
+          python3 sim/research/lakes/camnet/madis_cloud.py region data 330 "bash $GITHUB_WORKSPACE/publish.sh" &
+          sleep 7
+          python3 sim/research/lakes/camnet/madis_cloud.py lake data 330 "bash $GITHUB_WORKSPACE/publish.sh" &
+          wait
+          bash publish.sh
+          cat more_region.txt more_lake.txt
+      - name: Start the next run, or switch off when finished
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(cat more_region.txt 2>/dev/null)" = "no" ] && [ "$(cat more_lake.txt 2>/dev/null)" = "no" ]; then
+            gh workflow disable madis-pull.yml -R ${{ github.repository }}
+          else
+            gh workflow run madis-pull.yml -R ${{ github.repository }} --ref ${{ github.ref_name }}
+          fi
