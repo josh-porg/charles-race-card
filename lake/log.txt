@@ -1,3 +1,6 @@
 2026-12-12 13:23:21 [sammamish] start: 0 first hours to fill, then 3590 windows of 3 h to fetch (2086 done before), 10 s apart; kill switch /home/runner/work/charles-race-card/charles-race-card/sim/data/local/madis/STOP
 2026-12-12 13:23:22 [sammamish] 2025-10-02 18:00:00 failed (no table in the reply (380 bytes)), 1 in a row
 2026-12-12 13:48:48 [sammamish] 25 minutes used: 16 windows this run, 3574 left
+2026-12-12 13:48:50 [sammamish] start: 0 first hours to fill, then 3574 windows of 3 h to fetch (2102 done before), 10 s apart; kill switch /home/runner/work/charles-race-card/charles-race-card/sim/data/local/madis/STOP
+2026-12-12 13:48:52 [sammamish] 2025-10-02 18:00:00 failed (no table in the reply (380 bytes)), 1 in a row
+2026-12-12 14:14:39 [sammamish] 25 minutes used: 16 windows this run, 3558 left
