@@ -1,0 +1,63 @@
+# Iowa camera pull: past fog seasons of Iowa DOT road-weather camera frames from the Iowa Environmental Mesonet archive,
+# measured as the Puget Sound camera network measures its frames (relay/wsdot_cam.measure) and kept as numbers only
+# (no images). The fog network's camera test on past seasons, so it need not wait for new fog nights (user, 2026-12-11).
+# Script: the simulator repository's research/lakes/camnet/iowa_cams.py with its list research/lakes/camnet/iowa_cameras.json
+# (33 views within 12 km of an Iowa airport). One request at a time, 1 s apart; one season (2024-25) is about 3 days of
+# runs. Results go to the iowa-cams branch as small files (<season>/chunks/<stamp>.csv.gz) with <season>/done.txt.
+# Each run works about 5 h 30 min and then starts the next run itself; the schedule only restarts a broken chain.
+# When the season is finished the workflow disables itself.
+# To stop it: disable "Iowa camera pull" in the repository's Actions tab (the chain cannot start a disabled workflow),
+# or `gh workflow disable iowa-cams.yml -R josh-porg/charles-race-card`, or commit a file named STOP to the root of the
+# iowa-cams branch, or delete this file.
+name: Iowa camera pull
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: iowa-cams
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/checkout@v5
+        with:
+          repository: josh-porg/CoxswainSimulator_V_0
+          path: sim
+          sparse-checkout: research/lakes
+      - name: Pull
+        run: |
+          pip install --quiet opencv-python-headless numpy
+          git clone --quiet --depth 1 --branch iowa-cams "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || (mkdir data && cd data && git init --quiet -b iowa-cams && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+          cat > publish.sh <<'EOS'
+          cd "$GITHUB_WORKSPACE/data" || exit 0
+          git config user.name "lakes-relay"; git config user.email "lakes-relay@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Iowa cameras $(date -u '+%F %H:%M') UTC"
+          for i in 1 2 3; do (git pull --quiet --rebase -X theirs origin iowa-cams 2>/dev/null; git push --quiet origin HEAD:iowa-cams) && exit 0; sleep 10; done
+          EOS
+          set +e
+          python3 sim/research/lakes/camnet/iowa_cams.py --season 2024 --branch data --relay main/relay --minutes 330 --publish "bash $GITHUB_WORKSPACE/publish.sh"
+          echo "exit $?"
+          bash publish.sh
+          cat more.txt
+      - name: Start the next run, or switch off when finished
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(cat more.txt 2>/dev/null)" = "no" ]; then
+            gh workflow disable iowa-cams.yml -R ${{ github.repository }}
+          else
+            gh workflow run iowa-cams.yml -R ${{ github.repository }} --ref ${{ github.ref_name }}
+          fi
