@@ -6,3 +6,5 @@
 2026-12-12 04:20:15 [sammamish] 25 minutes used: 17 windows this run, 3941 left
 2026-12-12 04:20:17 [sammamish] start: 0 first hours to fill, then 3941 windows of 3 h to fetch (1732 done before), 10 s apart; kill switch /home/runner/work/charles-race-card/charles-race-card/sim/data/local/madis/STOP
 2026-12-12 04:46:19 [sammamish] 25 minutes used: 17 windows this run, 3924 left
+2026-12-12 04:46:20 [sammamish] start: 0 first hours to fill, then 3924 windows of 3 h to fetch (1749 done before), 10 s apart; kill switch /home/runner/work/charles-race-card/charles-race-card/sim/data/local/madis/STOP
+2026-12-12 05:12:22 [sammamish] 25 minutes used: 17 windows this run, 3907 left
