@@ -107,6 +107,7 @@ td.n{text-align:right;font-family:var(--mono)}
   </div>
   <div class="alerts" id="alerts"></div>
   <div class="card" id="fog"><h2>Fog</h2><p class="muted">Loading the fog outlook…</p></div>
+  <div class="card" id="netfog" hidden></div>
   <div class="routes" id="routes"></div>
   <div class="card mapcard">
     <div style="position:relative"><div id="map" role="application" aria-label="Map of the lake coloured by chop or wind"></div>
@@ -639,6 +640,31 @@ function renderPractice(){
   box.appendChild(card);
 }
 function savePractice(){ try { localStorage.setItem("fogpractice" + location.pathname, JSON.stringify({min: PRACTICE.min, dur: PRACTICE.dur})); } catch (e) {} }
+// ---- second opinion: the airport-network model (research/lakes/camnet/network_live.py, run hourly by the site's
+// fog-network-live.yml into lakes-data/sammamish/network_fog.json). Boosted trees on the river station's weather, the
+// HRRR/GFS sky over the lake and all 13 Puget Sound airports' fog and visibility; fitted at the airports, not at the lake ----
+async function renderNetFog(){
+  const card = document.getElementById("netfog"); if (!RELAY) return;
+  let d; try { d = await getJSON(RELAY.replace("live.json", "network_fog.json") + "?t=" + Date.now()); } catch (e) { return; }
+  card.replaceChildren(); card.hidden = false;
+  card.appendChild(el("h2", null, "Fog: second opinion from the airport network"));
+  const L = d.latest, age = L ? (Date.now() - Date.parse(L.t)) / 3600e3 : 99;
+  if (!L || age > 3){ card.appendChild(el("p", "muted", L ? "No recent run (last for " + new Date(L.t).toLocaleString() + ")." : "No forecast now (out of season, or the river station is silent).")); return; }
+  const row = el("div"); row.style.cssText = "display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 10px";
+  d.leads_h.forEach((h, i) => { const b = el("div"); b.appendChild(el("b", "num", Math.round(100 * L.p[i]) + "%")); b.lastChild.style.fontSize = "22px";
+    b.appendChild(el("div", "muted", "fog within " + h + " h")); row.appendChild(b); });
+  card.appendChild(row);
+  const W = 288, H = 40, hs = d.hours, mx = Math.max(0.1, ...hs.map(x => x.p[1]));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 14)); svg.style.cssText = "width:100%;max-width:420px";
+  hs.forEach((x, i) => { const r = document.createElementNS(svg.namespaceURI, "rect"), bw = W / hs.length, bh = H * x.p[1] / mx;
+    r.setAttribute("x", i * bw + 1); r.setAttribute("width", Math.max(1, bw - 2)); r.setAttribute("y", H - bh); r.setAttribute("height", Math.max(0.5, bh)); r.setAttribute("rx", 2);
+    r.setAttribute("fill", "currentColor"); r.setAttribute("opacity", "0.55"); const t = document.createElementNS(svg.namespaceURI, "title");
+    t.textContent = new Date(x.t).toLocaleTimeString(undefined, {hour: "numeric"}) + ": " + Math.round(100 * x.p[1]) + "% fog within 2 h"; r.appendChild(t); svg.appendChild(r); });
+  const lab = document.createElementNS(svg.namespaceURI, "text"); lab.setAttribute("x", 0); lab.setAttribute("y", H + 12); lab.setAttribute("font-size", "10"); lab.setAttribute("fill", "currentColor");
+  lab.textContent = "past 24 h: chance of fog within 2 h, as forecast each hour (max " + Math.round(100 * mx) + "%)"; svg.appendChild(lab); card.appendChild(svg);
+  card.appendChild(el("p", "note", "A separate model from the one above, for comparison. It reads the river station by the north end (GW8062), the weather model's sky over the lake and what all 13 Puget Sound airports report (fog, visibility, cloud base), and gives the chance that fog forms at the north end within 1, 2 or 3 hours. Fitted at the airports: scored there on a test year, it warned of 74% of fog onsets and about 2 in 5 of its alert spells were followed by fog; at the lake it has only been checked against the camera on a few days. Updated hourly (" + new Date(d.updated).toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"}) + ")."));
+}
+
 function renderFog(airportNow){
   FOGAIR = airportNow || null;
   OPENNOW = openNow(FOGAIR);
@@ -1074,7 +1100,7 @@ async function start(){
     document.getElementById("updated").textContent = "Forecast loaded " + new Date().toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"})
       + (ap ? " · " + CFG.airport.name + " now " + Math.round(ap.speed * MS_MPH) + " mph " + (ap.dir != null ? "from " + compass(ap.dir) : "") + (ap.gust ? ", gusts " + Math.round(ap.gust * MS_MPH) : "") : "");
     setHour(0); loadAlerts(); renderStations(stationList);
-    try { FOG = await loadFog(); } catch (e) { FOG = null; } renderFog(ap);
+    try { FOG = await loadFog(); } catch (e) { FOG = null; } renderFog(ap); renderNetFog();
   } catch (e) {
     document.getElementById("updated").textContent = "Could not load the forecast (" + e.message + "). Check the connection and reload.";
   }
@@ -1086,7 +1112,7 @@ document.querySelectorAll("[data-layer]").forEach(b => b.addEventListener("click
 start();
 setInterval(async () => { try { WXRAW = await loadWeather(); const list = await loadStations(); NOW = nowcast(list); applyNowcast();
   setHour(Math.min(hour, WX[0].time.length - 1)); renderStations(list);
-  try { FOG = await loadFog(); renderFog(await loadAirport()); } catch (e) {} } catch (e) {} }, 15 * 60 * 1000);
+  try { FOG = await loadFog(); renderFog(await loadAirport()); } catch (e) {} renderNetFog(); } catch (e) {} }, 15 * 60 * 1000);
 })();
 </script>
 </body>

@@ -1,0 +1,46 @@
+# Fog network model, live: every hour, P(fog within 1/2/3 h) at the north end of Lake Sammamish from the river station,
+# the weather model's sky and the 13 Puget Sound airports, for the page's second-opinion fog card. Script: the simulator
+# repository's research/lakes/camnet/network_live.py with the fitted model sammamish/network_model.pkl (retrain on the
+# laptop: network_live.py train). Writes sammamish/network_fog.json on the lakes-data branch (as the stations relay).
+# Three requests an hour (IEM, findu.com, Open-Meteo). To stop it: disable "Fog network live" in the repository's
+# Actions tab, or `gh workflow disable fog-network-live.yml -R josh-porg/charles-race-card`, or delete this file.
+name: Fog network live
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fog-network-live
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/checkout@v5
+        with:
+          repository: josh-porg/CoxswainSimulator_V_0
+          path: sim
+          sparse-checkout: research/lakes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Forecast
+        run: |
+          pip install --quiet "scikit-learn==1.9.1" "numpy==2.5.2"
+          git clone --quiet --depth 1 --branch lakes-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          python3 sim/research/lakes/camnet/network_live.py live main/sammamish/network_model.pkl data/sammamish/network_fog.json
+      - name: Publish
+        run: |
+          cd data
+          git config user.name "lakes-relay"; git config user.email "lakes-relay@users.noreply.github.com"
+          git add sammamish/network_fog.json
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Fog network $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do (git pull --quiet --rebase origin lakes-data && git push --quiet origin HEAD:lakes-data) && exit 0; sleep 10; done
+          exit 1
