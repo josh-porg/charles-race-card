@@ -1,0 +1,60 @@
+# Fog network model, refit: once a week in the fog season (September-March), refit the model behind the Sammamish page's
+# second-opinion fog card on every airport report and model-sky hour up to now, and commit sammamish/network_model.pkl
+# (read hourly by fog-network-live.yml). Weekly because a week adds a few fog nights to a six-season record; more often
+# would change nothing measurable. Data: the simulator repository's research/lakes/camnet/fetch_airports.py (IEM,
+# paced 6 s) and fetch_column.py (Open-Meteo archive, paced 40 s), kept between runs in the Actions cache so each run
+# only refreshes the current season (the first run fetches everything, about 2 h). Fit: network_live.py train.
+# If a fetch fails, the old model stays. To stop it: disable "Fog network refit" in the repository's Actions tab, or
+# `gh workflow disable fog-network-retrain.yml -R josh-porg/charles-race-card`, or delete this file.
+name: Fog network refit
+on:
+  schedule:
+    - cron: "17 10 * 9-12,1-3 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fog-network-retrain
+  cancel-in-progress: false
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/checkout@v5
+        with:
+          repository: josh-porg/CoxswainSimulator_V_0
+          path: sim
+          sparse-checkout: research/lakes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache/restore@v4
+        with:
+          path: sim/data/local/camnet
+          key: fog-network-data-${{ github.run_id }}
+          restore-keys: fog-network-data-
+      - name: Refresh the airport reports and the model sky
+        run: |
+          pip install --quiet "scikit-learn==1.9.1" "numpy==2.5.2" psutil
+          python3 sim/research/lakes/camnet/fetch_airports.py
+          python3 sim/research/lakes/camnet/fetch_column.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: sim/data/local/camnet
+          key: fog-network-data-${{ github.run_id }}
+      - name: Refit and publish
+        run: |
+          python3 sim/research/lakes/camnet/network_live.py train main/sammamish/network_model.pkl
+          python3 sim/research/lakes/camnet/network_live.py live main/sammamish/network_model.pkl check.json
+          cd main
+          git config user.name "lakes-relay"; git config user.email "lakes-relay@users.noreply.github.com"
+          git add sammamish/network_model.pkl
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Fog network model refit $(date -u +%F)"
+          for i in 1 2 3; do (git pull --quiet --rebase origin main && git push --quiet origin HEAD:main) && exit 0; sleep 10; done
+          exit 1
